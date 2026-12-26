@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>CPX Research - NomarteMZ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        html, body {
+            height: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: #0A0F1A;
+            color: #EFF3F8;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            /* header + bottom nav ocupam espaço; o meio fica para o iframe */
+        }
+
+        .header {
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #1A2539, #0F1C2E);
+            padding: 10px 14px;
+            padding-top: max(10px, env(safe-area-inset-top));
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #252B36;
+            min-height: 52px;
+            z-index: 20;
+        }
+        .header .back {
+            color: #A0AEC0;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.06);
+            white-space: nowrap;
+        }
+        .header .logo {
+            font-size: 1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFD966, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .header .badge {
+            margin-left: auto;
+            background: rgba(255, 184, 0, 0.15);
+            color: #FFB800;
+            font-size: 0.6rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 184, 0, 0.25);
+            white-space: nowrap;
+        }
+
+        /* Zona do iframe: preenche tudo entre header e bottom-nav */
+        .iframe-wrapper {
+            flex: 1 1 auto;
+            position: relative;
+            min-height: 0;
+            width: 100%;
+            background: #0A0F1A;
+            /* espaço para a bottom-nav fixa */
+            margin-bottom: 0;
+        }
+
+        #cpx-loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            background: #0A0F1A;
+            padding: 20px;
+            text-align: center;
+        }
+        #cpx-loading .spinner {
+            width: 44px;
+            height: 44px;
+            border: 4px solid #252B36;
+            border-top-color: #FFB800;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 14px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        #cpx-loading p { color: #94A3B8; font-size: 0.9rem; }
+
+        #cpx-iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: #0A0F1A;
+            display: none;
+            z-index: 5;
+            /* permite scroll dentro do iframe em mobile */
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Bottom nav fixa — sem rodapé grande nesta página */
+        .bottom-nav {
+            flex-shrink: 0;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            background: #16263d;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px max(10px, env(safe-area-inset-bottom));
+            border-top: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 -8px 20px rgba(0,0,0,0.3);
+        }
+        .bottom-nav button {
+            flex: 1;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            color: #cfd8e3;
+            font-weight: 600;
+            font-family: inherit;
+            padding: 6px 2px;
+            border-radius: 10px;
+            font-size: inherit;
+        }
+        .bottom-nav button .bn-icon { font-size: 1.15rem; line-height: 1; }
+        .bottom-nav button .bn-label { font-size: 0.62rem; }
+        .bottom-nav button.bn-active {
+            color: #FFB800;
+            background: rgba(255,184,0,0.1);
+        }
+
+        /* Reserva espaço para a nav no fim do flex */
+        .nav-spacer {
+            flex-shrink: 0;
+            height: calc(62px + env(safe-area-inset-bottom));
+        }
+
+        @media (max-width: 480px) {
+            .header .logo { font-size: 0.92rem; }
+            .header .badge { font-size: 0.55rem; padding: 3px 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="offerwalls.html" class="back">← Voltar</a>
+        <span class="logo">💰 CPX Research</span>
+        <span class="badge">🔒 Seguro</span>
+    </div>
+
+    <div class="iframe-wrapper">
+        <div id="cpx-loading">
+            <div class="spinner"></div>
+            <p>A carregar ofertas...</p>
+        </div>
+        <iframe id="cpx-iframe"
+            title="CPX Research"
+            allow="fullscreen"
+            allowfullscreen
+            playsinline
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <div class="nav-spacer" aria-hidden="true"></div>
+
+    <nav class="bottom-nav">
+        <button class="bn-active" type="button" onclick="location.href='dashboard.html'"><span class="bn-icon">📋</span><span class="bn-label">Tarefas</span></button>
+        <button type="button" onclick="location.href='ganhos.html'"><span class="bn-icon">➕</span><span class="bn-label">Ganhos</span></button>
+        <button type="button" onclick="location.href='ads.html'"><span class="bn-icon">📢</span><span class="bn-label">Ads</span></button>
+        <button type="button" onclick="location.href='chatmz.html'"><span class="bn-icon">💬</span><span class="bn-label">ChatMZ</span></button>
+        <button type="button" onclick="location.href='perfil.html'"><span class="bn-icon">👤</span><span class="bn-label">Perfil</span></button>
+    </nav>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDarJP3MngONYBSfXbt8JeT4e4aUXEWFIo",
+            authDomain: "nomartemz.firebaseapp.com",
+            projectId: "nomartemz",
+            storageBucket: "nomartemz.firebasestorage.app",
+            messagingSenderId: "1018600526778",
+            appId: "1:1018600526778:web:ef96916cbe30dbcb8f4383"
+        };
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        function mostrarErro(html) {
+            var loading = document.getElementById('cpx-loading');
+            loading.innerHTML = html;
+            loading.style.display = 'flex';
+            document.getElementById('cpx-iframe').style.display = 'none';
+        }
+
+        auth.onAuthStateChanged(function (user) {
+            var loading = document.getElementById('cpx-loading');
+            var iframe = document.getElementById('cpx-iframe');
+
+            if (!user) {
+                mostrarErro(
+                    '<p style="color:#E74C3C;font-size:1rem;font-weight:700;">❌ Precisas de iniciar sessão</p>' +
+                    '<p style="margin-top:12px;"><a href="login.html" style="color:#FFB800;font-weight:700;text-decoration:none;">Ir para o login →</a></p>'
+                );
+                return;
+            }
+
+            var userId = user.uid;
+            var userEmail = user.email || '';
+            var userName = user.displayName || (userEmail ? userEmail.split('@')[0] : 'Utilizador');
+            var appId = 33821;
+            var cpxUrl = 'https://offers.cpx-research.com/index.php?app_id=' + appId +
+                '&ext_user_id=' + encodeURIComponent(userId) +
+                '&username=' + encodeURIComponent(userName) +
+                '&email=' + encodeURIComponent(userEmail) +
+                '&subid_1=&subid_2=';
+
+            // Timeout se o iframe não carregar
+            var timedOut = false;
+            var to = setTimeout(function () {
+                timedOut = true;
+                if (iframe.style.display === 'none') {
+                    loading.innerHTML =
+                        '<p style="color:#FFD966;font-weight:700;">A demorar a carregar…</p>' +
+                        '<p style="margin-top:10px;font-size:0.85rem;color:#94A3B8;">Se ficar em branco, toca abaixo.</p>' +
+                        '<p style="margin-top:14px;"><a href="' + cpxUrl + '" target="_blank" rel="noopener" style="color:#FFB800;font-weight:700;">Abrir CPX noutra janela →</a></p>';
+                }
+            }, 12000);
+
+            iframe.onload = function () {
+                clearTimeout(to);
+                iframe.style.display = 'block';
+                loading.style.display = 'none';
+            };
+
+            iframe.onerror = function () {
+                clearTimeout(to);
+                mostrarErro(
+                    '<p style="color:#E74C3C;font-weight:700;">Não foi possível carregar o CPX.</p>' +
+                    '<p style="margin-top:12px;"><a href="' + cpxUrl + '" target="_blank" rel="noopener" style="color:#FFB800;font-weight:700;">Abrir noutra janela →</a></p>'
+                );
+            };
+
+            iframe.src = cpxUrl;
+            // Mostra o iframe mesmo se onload falhar em alguns browsers mobile
+            setTimeout(function () {
+                if (timedOut) return;
+                if (iframe.src) {
+                    iframe.style.display = 'block';
+                    loading.style.display = 'none';
+                }
+            }, 2500);
+        });
+    </script>
+</body>
+</html>

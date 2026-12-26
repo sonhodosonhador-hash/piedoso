@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ChatMZ - NomarteMZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html, body {
+  margin: 0; padding: 0;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: #0F1C2E;
+  color: #EFF3F8;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  height: 100dvh;
+  max-width: 640px;
+  margin: 0 auto;
+  position: relative;
+}
+.top {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  background: #16263d;
+  border-bottom: 1px solid rgba(255,184,0,.12);
+  position: relative;
+}
+.top .back {
+  width: 40px; height: 40px; border: 0; border-radius: 12px;
+  background: rgba(255,255,255,.08); color: #fff; font-size: 18px; cursor: pointer;
+  transition: 0.2s;
+}
+.top .back:active { transform: scale(0.92); }
+.top-info { flex: 1; }
+.top h1 { font-size: 1.05rem; margin: 0; font-weight: 700; }
+.top .sub { font-size: .7rem; color: #8892a4; display: flex; align-items: center; gap: 6px; }
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #4cd964;
+  box-shadow: 0 0 8px rgba(76,217,100,0.6);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.online-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(76,217,100,.12);
+  border: 1px solid rgba(76,217,100,.25);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #4cd964;
+  margin-left: auto;
+  transition: 0.3s;
+}
+.online-badge .live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #4cd964;
+  box-shadow: 0 0 6px rgba(76,217,100,0.8);
+  animation: livePulse 1.5s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.6; }
+}
+.online-badge.zero {
+  background: rgba(136,146,164,.12);
+  border-color: rgba(136,146,164,.2);
+  color: #8892a4;
+}
+.online-badge.zero .live-dot { background: #8892a4; box-shadow: none; animation: none; }
+.unread-badge {
+  display: none;
+  min-width: 20px; height: 20px; padding: 0 6px;
+  border-radius: 10px; background: #e74c3c; color: #fff;
+  font-size: 0.7rem; font-weight: 800;
+  align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(231,76,60,0.45);
+  margin-left: 6px;
+  animation: badgePop 0.25s ease;
+}
+.unread-badge.show { display: inline-flex; }
+@keyframes badgePop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.fab-unread {
+  display: none;
+  position: absolute;
+  right: 14px; bottom: 12px;
+  z-index: 5;
+  border: 0; border-radius: 24px;
+  padding: 8px 14px;
+  background: linear-gradient(90deg, #FFB347, #FF8C00);
+  color: #0A0C10; font-weight: 800; font-size: 0.78rem;
+  font-family: inherit; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+}
+.fab-unread.show { display: inline-flex; align-items: center; gap: 6px; }
+.msgs { position: relative; }
+.msgs {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 14px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overscroll-behavior: contain;
+}
+.msg-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: slideIn 0.3s ease;
+}
+.msg-wrap.mine { flex-direction: row-reverse; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 0.9rem; color: #0A0C10;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  border: 2px solid rgba(255,255,255,0.1);
+  position: relative;
+}
+.avatar .online-indicator {
+  position: absolute; bottom: -1px; right: -1px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #4cd964; border: 2px solid #16263d;
+}
+.msg {
+  max-width: 76%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: .88rem;
+  line-height: 1.45;
+  word-break: break-word;
+  white-space: pre-wrap;
+  position: relative;
+}
+.msg.me {
+  background: linear-gradient(135deg, #2D6A4F, #1B4D3E);
+  border-bottom-right-radius: 4px;
+}
+.msg.other {
+  background: #16263d;
+  border: 1px solid rgba(255,255,255,.06);
+  border-bottom-left-radius: 4px;
+}
+.msg.oficial {
+  background: linear-gradient(135deg, rgba(255,184,0,.18), rgba(255,140,0,.1));
+  border: 1px solid rgba(255,184,0,.35);
+  border-bottom-left-radius: 4px;
+  max-width: 90%;
+}
+.msg .who { font-size: .68rem; font-weight: 700; color: #FFB800; margin-bottom: 3px; }
+.msg.oficial .who { color: #FFD966; }
+.msg .when { font-size: .6rem; color: #8892a4; margin-top: 4px; text-align: right; }
+.msg img.chat-img { max-width: 100%; border-radius: 10px; margin-top: 6px; display: block; }
+.msg .reply-preview {
+  background: rgba(255,255,255,.06);
+  border-left: 3px solid #FFB800;
+  padding: 6px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  color: #8892a4;
+}
+.msg .reply-preview strong { color: #FFB800; display: block; margin-bottom: 2px; }
+.reactions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.reaction {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 3px;
+  transition: 0.2s; user-select: none;
+}
+.reaction:active { transform: scale(0.92); }
+.reaction.mine { background: rgba(255,184,0,.2); border-color: rgba(255,184,0,.4); }
+.reaction .count { color: #EFF3F8; font-weight: 600; }
+.typing {
+  padding: 4px 14px;
+  font-size: 0.72rem;
+  color: #8892a4;
+  font-style: italic;
+  min-height: 18px;
+  display: flex; align-items: center; gap: 6px;
+}
+.typing .dots { display: inline-flex; gap: 2px; }
+.typing .dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: #8892a4;
+  animation: typingBounce 1.4s infinite;
+}
+.typing .dot:nth-child(2) { animation-delay: 0.2s; }
+.typing .dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.emoji-bar {
+  display: flex; gap: 4px;
+  padding: 8px 12px; padding-bottom: 4px;
+  background: #16263d;
+  border-top: 1px solid rgba(255,255,255,.04);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.emoji-bar::-webkit-scrollbar { display: none; }
+.emoji-bar button {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 50%;
+  width: 36px; height: 36px;
+  font-size: 1.2rem; cursor: pointer; flex-shrink: 0;
+  transition: 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.emoji-bar button:active { transform: scale(0.9); background: rgba(255,184,0,.15); }
+.reply-bar {
+  display: none;
+  align-items: center; gap: 8px;
+  padding: 8px 14px;
+  background: rgba(255,184,0,.06);
+  border-left: 3px solid #FFB800;
+  border-top: 1px solid rgba(255,184,0,.1);
+  font-size: 0.78rem;
+}
+.reply-bar.active { display: flex; }
+.reply-bar .reply-info { flex: 1; overflow: hidden; }
+.reply-bar .reply-info strong { color: #FFB800; display: block; font-size: 0.7rem; }
+.reply-bar .reply-info span { color: #8892a4; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reply-bar .close-reply { background: transparent; border: 0; color: #8892a4; font-size: 1.1rem; cursor: pointer; padding: 4px; }
+.composer {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 10px 10px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  background: #16263d;
+  border-top: 1px solid rgba(255,255,255,.08);
+  align-items: center;
+  min-height: 56px;
+  box-sizing: border-box;
+  width: 100%;
+}
+.composer .btn-img {
+  width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.06); color: #FFD966; font-size: 1.15rem;
+  cursor: pointer; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.composer input[type=text] {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 1px solid rgba(255,255,255,.1);
+  background: #0F1C2E;
+  color: #fff;
+  border-radius: 24px;
+  padding: 11px 14px;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition: 0.2s;
+}
+.composer input[type=text]:focus { border-color: rgba(255,184,0,.4); }
+.composer button.send {
+  border: 0; border-radius: 24px;
+  padding: 0 14px;
+  height: 40px;
+  min-width: 72px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #FFB347, #FF8C00);
+  color: #0A0C10; font-weight: 800; font-size: .82rem;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: 0.2s;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.composer button.send:active { transform: scale(0.95); }
+.composer button.send:disabled { opacity: .5; }
+.img-preview-bar {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(255,184,0,.08);
+  border-top: 1px solid rgba(255,184,0,.15);
+  font-size: 0.78rem;
+}
+.img-preview-bar.show { display: flex; }
+.img-preview-bar img {
+  width: 48px; height: 48px; object-fit: cover; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.15);
+}
+.img-preview-bar .info { flex: 1; color: #A0AEC0; min-width: 0; }
+.img-preview-bar .info strong { color: #FFD966; display: block; font-size: 0.75rem; }
+.img-preview-bar .info span { font-size: 0.7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.img-preview-bar .btn-rm {
+  border: 0; background: rgba(231,76,60,.2); color: #e74c3c;
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem;
+  flex-shrink: 0;
+}
+.empty { text-align: center; color: #718096; margin: auto; padding: 24px; font-size: .9rem; }
+.error-box { text-align: center; color: #e74c3c; padding: 20px; font-size: .85rem; }
+.ctx-menu {
+  position: fixed; background: #1e2e45;
+  border: 1px solid rgba(255,184,0,.2);
+  border-radius: 14px; padding: 6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  z-index: 9999; display: none; min-width: 180px;
+}
+.ctx-menu.active { display: block; animation: fadeIn 0.15s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.ctx-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 10px;
+  cursor: pointer; font-size: 0.85rem; color: #EFF3F8;
+  transition: 0.15s;
+}
+.ctx-item:active { background: rgba(255,184,0,.15); }
+.ctx-item .emoji { font-size: 1.1rem; }
+.envios-bar {
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(15,28,46,.95);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  font-size: 0.78rem;
+}
+.envios-bar .left { color: #A0AEC0; }
+.envios-bar .left strong { color: #FFD966; font-size: 0.95rem; }
+.envios-bar .btn-buy {
+  border: 0; border-radius: 20px;
+  padding: 8px 14px;
+  background: linear-gradient(90deg, #4cd964, #2ecc71);
+  color: #0a1a0f; font-weight: 800; font-size: 0.72rem;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+}
+.envios-bar .btn-buy:active { transform: scale(0.96); }
+.envios-bar .btn-buy:disabled { opacity: 0.5; cursor: not-allowed; }
+.modal-envios {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.7); z-index: 10000;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.modal-envios.show { display: flex; }
+.modal-envios .box {
+  background: #16263d;
+  border: 1px solid rgba(255,184,0,.25);
+  border-radius: 18px; padding: 22px;
+  max-width: 340px; width: 100%; text-align: center;
+}
+.modal-envios h3 { margin: 0 0 8px; color: #FFD966; font-size: 1.1rem; }
+.modal-envios p { color: #A0AEC0; font-size: 0.85rem; line-height: 1.5; margin: 0 0 14px; }
+.modal-envios .saldo-line { font-size: 0.8rem; color: #8892a4; margin-bottom: 14px; }
+.modal-envios .saldo-line strong { color: #4cd964; }
+.modal-envios .actions { display: flex; gap: 8px; }
+.modal-envios .actions button {
+  flex: 1; border: 0; border-radius: 12px; padding: 12px;
+  font-weight: 800; font-family: inherit; cursor: pointer;
+}
+.modal-envios .btn-ok { background: linear-gradient(90deg,#4cd964,#2ecc71); color: #0a1a0f; }
+.modal-envios .btn-cancel { background: rgba(255,255,255,.08); color: #cfd8e3; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button type="button" class="back" id="btnBack" aria-label="Voltar">←</button>
+    <div class="top-info">
+      <h1>💬 ChatMZ <span class="unread-badge" id="unreadBadge">0</span></h1>
+      <div class="sub">
+        <span class="status-dot"></span>
+        <span id="onlineText">A carregar...</span>
+      </div>
+    </div>
+    <div class="online-badge" id="onlineBadge">
+      <span class="live-dot"></span>
+      <span id="onlineCount">0</span> online
+    </div>
+  </div>
+
+  <div class="envios-bar" id="enviosBar">
+    <div class="left">Envios restantes: <strong id="enviosCount">—</strong></div>
+    <button type="button" class="btn-buy" id="btnBuyEnvios" onclick="abrirCompraEnvios()">+ 50 envios · 1 MT</button>
+  </div>
+
+  <div class="msgs" id="msgs" style="position:relative">
+    <div class="empty">A carregar...</div>
+  </div>
+  <button type="button" class="fab-unread" id="fabUnread" onclick="irParaNovas()">↓ <span id="fabUnreadCount">0</span> novas</button>
+
+  <div class="typing" id="typingBox"></div>
+
+  <div class="reply-bar" id="replyBar">
+    <div class="reply-info">
+      <strong id="replyAutor">—</strong>
+      <span id="replyTexto">—</span>
+    </div>
+    <button class="close-reply" onclick="cancelarReply()">✕</button>
+  </div>
+
+  <div class="emoji-bar">
+    <button type="button" onclick="addEmoji('😀')">😀</button>
+    <button type="button" onclick="addEmoji('😂')">😂</button>
+    <button type="button" onclick="addEmoji('❤️')">❤️</button>
+    <button type="button" onclick="addEmoji('👍')">👍</button>
+    <button type="button" onclick="addEmoji('🔥')">🔥</button>
+    <button type="button" onclick="addEmoji('🎉')">🎉</button>
+    <button type="button" onclick="addEmoji('🙏')">🙏</button>
+    <button type="button" onclick="addEmoji('😍')">😍</button>
+    <button type="button" onclick="addEmoji('👏')">👏</button>
+    <button type="button" onclick="addEmoji('💯')">💯</button>
+  </div>
+
+  <div class="img-preview-bar" id="imgPreviewBar">
+    <img id="imgPreviewThumb" src="" alt="preview">
+    <div class="info">
+      <strong>Imagem pronta</strong>
+      <span id="imgPreviewName">—</span>
+    </div>
+    <button type="button" class="btn-rm" id="btnRmImg" title="Remover">✕</button>
+  </div>
+
+  <div id="chatLockBanner" style="display:none;background:rgba(231,76,60,.15);border:1px solid rgba(231,76,60,.4);border-radius:12px;padding:12px 14px;margin:8px 10px;text-align:center;color:#ffb4b4;font-size:.85rem;line-height:1.45">
+    🔒 <strong>Chat em modo leitura</strong><br>
+    O envio de mensagens está temporariamente desativado durante a atualização do site.<br>
+    Continuas a ver as mensagens da equipa. Suporte: <b>contacto@nomartemz.com</b>
+  </div>
+  <div class="composer" id="composerBox">
+    <input type="file" id="inputImg" accept="image/*" style="display:none">
+    <button type="button" class="btn-img" id="btnPickImg" title="Anexar imagem">📎</button>
+    <input id="txt" type="text" maxlength="300" placeholder="Escreva uma mensagem..." autocomplete="off" enterkeyhint="send">
+    <button type="button" class="send" id="btnSend">Enviar</button>
+  </div>
+</div>
+
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-item" onclick="ctxReagir('❤️')"><span class="emoji">❤️</span> Gostei</div>
+  <div class="ctx-item" onclick="ctxReagir('😂')"><span class="emoji">😂</span> Engraçado</div>
+  <div class="ctx-item" onclick="ctxReagir('🔥')"><span class="emoji">🔥</span> Incrível</div>
+  <div class="ctx-item" onclick="ctxResponder()"><span class="emoji">↩️</span> Responder</div>
+</div>
+
+<div class="modal-envios" id="modalEnvios">
+  <div class="box">
+    <h3>Comprar envios</h3>
+    <p><strong style="color:#4cd964">1 MT = 50 envios</strong><br>O valor é descontado do seu saldo NomarteMZ.</p>
+    <div class="saldo-line">Saldo atual: <strong id="modalSaldo">—</strong></div>
+    <div class="actions">
+      <button type="button" class="btn-cancel" onclick="fecharCompraEnvios()">Cancelar</button>
+      <button type="button" class="btn-ok" id="btnConfirmBuy" onclick="comprarEnvios()">Comprar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/firebase-config.js"></script>
+<script>
+(function () {
+  // ============================================================
+  // CONFIGURAÇÃO SUPABASE
+  // ============================================================
+  var SUPABASE_URL = "https://blcxcnqssycmmefoiasl.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_7NgvFTW28z8GfvcrEIYyCA__OLvvY2s";
+
+  var CHAT_SO_LEITURA = true; // true = utilizadores nao enviam (manutencao)
+
+  function aplicarModoLeituraChat() {
+    if (!CHAT_SO_LEITURA) return;
+    var ban = document.getElementById('chatLockBanner');
+    var box = document.getElementById('composerBox');
+    var txt = document.getElementById('txt');
+    var btn = document.getElementById('btnSend');
+    var pick = document.getElementById('btnPickImg');
+    if (ban) ban.style.display = 'block';
+    if (box) { box.style.opacity = '0.45'; box.style.pointerEvents = 'none'; }
+    if (txt) { txt.disabled = true; txt.placeholder = 'Chat em modo leitura — envio desativado'; }
+    if (btn) btn.disabled = true;
+    if (pick) pick.disabled = true;
+  }
+  document.addEventListener('DOMContentLoaded', aplicarModoLeituraChat);
+  setTimeout(aplicarModoLeituraChat, 400);
+  setTimeout(aplicarModoLeituraChat, 1500);
+
+  var me = null, nome = 'User', chatEnvios = 0, saldoMZN = 0, userRef = null, TAXA = 63.9, CUSTO_PACOTE_MT = 1, PACOTE_ENVIOS = 50;
+  var box = document.getElementById('msgs');
+  var input = document.getElementById('txt');
+  var btn = document.getElementById('btnSend');
+  var stickBottom = true;
+  var unreadCount = 0;
+  var LAST_SEEN_KEY = 'chatmz_last_seen_em';
+  var lastSeenEm = 0;
+  try { lastSeenEm = parseInt(localStorage.getItem(LAST_SEEN_KEY) || '0', 10) || 0; } catch (e) { lastSeenEm = 0; }
+
+  function salvarLastSeen(em) {
+    if (!em) em = Date.now();
+    if (em > lastSeenEm) lastSeenEm = em;
+    try { localStorage.setItem(LAST_SEEN_KEY, String(lastSeenEm)); } catch (e) {}
+  }
+  function marcarComoLido() {
+    unreadCount = 0;
+    atualizarBadgeUnread();
+    // marca a última mensagem conhecida
+    if (ultimasMensagens && ultimasMensagens.length) {
+      var last = ultimasMensagens[ultimasMensagens.length - 1];
+      var tem = last.em ? new Date(last.em).getTime() : Date.now();
+      salvarLastSeen(tem);
+    } else {
+      salvarLastSeen(Date.now());
+    }
+  }
+  function atualizarBadgeUnread() {
+    var b = document.getElementById('unreadBadge');
+    var fab = document.getElementById('fabUnread');
+    var fabN = document.getElementById('fabUnreadCount');
+    var n = unreadCount > 99 ? '99+' : String(unreadCount);
+    if (b) {
+      b.textContent = n;
+      if (unreadCount > 0) b.classList.add('show'); else b.classList.remove('show');
+    }
+    if (fab) {
+      if (fabN) fabN.textContent = n;
+      if (unreadCount > 0 && !stickBottom) fab.classList.add('show');
+      else fab.classList.remove('show');
+    }
+  }
+  window.irParaNovas = function () {
+    stickBottom = true;
+    box.scrollTop = box.scrollHeight;
+    marcarComoLido();
+  };
+  var respondendo = null;
+  var msgSelecionada = null;
+  var typingTimeout = null;
+  var typingUsers = {};
+  var usuariosOnline = [];
+  var heartbeatInterval = null;
+  var supabase = null;
+  var canalChat = null;
+  var ultimasMensagens = [];
+
+  // ============================================================
+  // AVATAR / UTILS
+  // ============================================================
+  function getCor(uid) {
+    var cores = ['#FF6B6B', '#4ECDC4', '#FFD93D', '#A8E6CF', '#C7B3FF', '#FFB347', '#87CEEB', '#FF8FAB'];
+    var hash = 0;
+    for (var i = 0; i < uid.length; i++) hash = uid.charCodeAt(i) + ((hash << 5) - hash);
+    return cores[Math.abs(hash) % cores.length];
+  }
+  function getInicial(n) { return (n || 'U').charAt(0).toUpperCase(); }
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  document.getElementById('btnBack').onclick = function () {
+    if (history.length > 1) history.back();
+    else location.href = 'dashboard.html';
+  };
+
+  box.addEventListener('scroll', function () {
+    var dist = box.scrollHeight - box.scrollTop - box.clientHeight;
+    stickBottom = dist < 80;
+    if (stickBottom && unreadCount > 0) marcarComoLido();
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && stickBottom) marcarComoLido();
+  });
+
+  window.addEmoji = function(e) {
+    input.value += e; input.focus(); notificarDigitando();
+  };
+
+  window.responderMsg = function(msgId, autor, texto) {
+    respondendo = { msgId: msgId, autor: autor, texto: texto };
+    document.getElementById('replyAutor').textContent = '↩️ ' + autor;
+    document.getElementById('replyTexto').textContent = texto.slice(0, 80);
+    document.getElementById('replyBar').classList.add('active');
+    input.focus();
+  };
+  window.cancelarReply = function() {
+    respondendo = null;
+    document.getElementById('replyBar').classList.remove('active');
+  };
+
+  // ============================================================
+  // REAÇÕES (Supabase)
+  // ============================================================
+  window.toggleReacao = async function(msgId, emoji) {
+    if (!me || !supabase) return;
+    try {
+      var { data, error } = await supabase.from('mensagens').select('reacoes').eq('id', msgId).single();
+      if (error) { console.warn(error); return; }
+      var reacoes = (data && data.reacoes) || {};
+      if (reacoes[me.uid] === emoji) delete reacoes[me.uid];
+      else reacoes[me.uid] = emoji;
+      await supabase.from('mensagens').update({ reacoes: reacoes }).eq('id', msgId);
+      var msgLocal = ultimasMensagens.find(function(m){ return String(m.id) === String(msgId); });
+      if (msgLocal) msgLocal.reacoes = reacoes;
+      render(ultimasMensagens);
+    } catch (e) { console.warn('Erro reação:', e); }
+  };
+
+  // ============================================================
+  // MENU CONTEXTUAL
+  // ============================================================
+  window.abrirMenu = function(e, msgId, autor, texto) {
+    e.preventDefault();
+    msgSelecionada = { msgId: msgId, autor: autor, texto: texto };
+    var menu = document.getElementById('ctxMenu');
+    menu.classList.add('active');
+    var x = Math.min(e.clientX || (e.touches && e.touches[0].clientX) || 100, window.innerWidth - 200);
+    var y = Math.min(e.clientY || (e.touches && e.touches[0].clientY) || 100, window.innerHeight - 200);
+    menu.style.left = x + 'px';
+    menu.style.top = y + 'px';
+    setTimeout(function() {
+      document.addEventListener('click', fecharMenu, { once: true });
+    }, 100);
+  };
+  function fecharMenu() { document.getElementById('ctxMenu').classList.remove('active'); }
+  window.ctxReagir = function(emoji) {
+    if (msgSelecionada) toggleReacao(msgSelecionada.msgId, emoji);
+    fecharMenu();
+  };
+  window.ctxResponder = function() {
+    if (msgSelecionada) responderMsg(msgSelecionada.msgId, msgSelecionada.autor, msgSelecionada.texto);
+    fecharMenu();
+  };
+
+ // ============================================================
+  // DIGITANDO (Broadcast)
+  // ============================================================
+  function notificarDigitando() {
+    if (!me || !canalChat) return;
+    canalChat.send({
+      type: 'broadcast', event: 'typing',
+      payload: { uid: me.uid, nome: nome, em: Date.now() }
+    });
+    clearTimeout(typingTimeout);
+    typingTimeout = setTimeout(function() {
+      canalChat.send({
+        type: 'broadcast', event: 'typing-stop',
+        payload: { uid: me.uid }
+      });
+    }, 2500);
+  }
+  function atualizarDigitando() {
+    var agora = Date.now();
+    var ativos = [];
+    for (var uid in typingUsers) {
+      if (agora - typingUsers[uid].em < 3000 && uid !== me.uid) ativos.push(typingUsers[uid].nome);
+    }
+    var el = document.getElementById('typingBox');
+    if (ativos.length === 0) el.innerHTML = '';
+    else if (ativos.length === 1) el.innerHTML = '<span>' + esc(ativos[0]) + ' está a escrever</span><span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>';
+    else el.innerHTML = '<span>' + ativos.length + ' pessoas estão a escrever</span><span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>';
+  }
+
+  // ============================================================
+  // ONLINE (Broadcast)
+  // ============================================================
+  function iniciarPresenca() {
+    if (!me || !canalChat) return;
+    function anunciar() {
+      canalChat.send({
+        type: 'broadcast', event: 'presence',
+        payload: { uid: me.uid, nome: nome, em: Date.now() }
+      });
+    }
+    anunciar();
+    heartbeatInterval = setInterval(anunciar, 20000);
+    window.addEventListener('beforeunload', function() {
+      if (canalChat) canalChat.send({ type: 'broadcast', event: 'presence-leave', payload: { uid: me.uid } });
+    });
+  }
+  function atualizarOnline() {
+    var agora = Date.now();
+    usuariosOnline = usuariosOnline.filter(function(u){ return agora - u.em < 40000; });
+    var count = usuariosOnline.length;
+    document.getElementById('onlineCount').textContent = count;
+    var badge = document.getElementById('onlineBadge');
+    if (count === 0) badge.classList.add('zero'); else badge.classList.remove('zero');
+    var texto = document.getElementById('onlineText');
+    if (count === 0) texto.textContent = 'Ninguém online';
+    else if (count === 1) texto.textContent = '1 utilizador online';
+    else texto.textContent = count + ' utilizadores online';
+    if (ultimasMensagens.length) render(ultimasMensagens);
+  }
+  setInterval(atualizarOnline, 5000);
+  setInterval(atualizarDigitando, 1000);
+
+  // ============================================================
+  // RENDER
+  // ============================================================
+  function estaOnline(uid) { return usuariosOnline.some(function(u) { return u.uid === uid; }); }
+
+  function render(docs) {
+    ultimasMensagens = docs;
+    if (!docs.length) {
+      box.innerHTML = '<div class="empty">Ainda sem mensagens.<br>Seja o primeiro a escrever!</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < docs.length; i++) {
+      var m = docs[i];
+      var id = m.id;
+      var isOficial = !!m.oficial || m.uid === 'nomartemz_oficial';
+      var mine = me && m.uid === me.uid && !isOficial;
+      var cls = isOficial ? 'oficial' : (mine ? 'me' : 'other');
+      var t = m.em ? new Date(m.em) : null;
+      var hora = t ? t.toLocaleTimeString('pt', { hour: '2-digit', minute: '2-digit' }) : '';
+      var who = isOficial ? 'NomarteMZ' : (m.nome || 'User');
+      var cor = getCor(m.uid || 'x');
+      var inicial = getInicial(who);
+      var online = estaOnline(m.uid);
+
+      var reacoesHtml = '';
+      if (m.reacoes && Object.keys(m.reacoes).length > 0) {
+        var contagem = {};
+        for (var uid in m.reacoes) {
+          var emoji = m.reacoes[uid];
+          contagem[emoji] = (contagem[emoji] || 0) + 1;
+        }
+        reacoesHtml = '<div class="reactions">';
+        for (var emoji in contagem) {
+          var minha = me && m.reacoes[me.uid] === emoji;
+          reacoesHtml += '<div class="reaction' + (minha ? ' mine' : '') + '" onclick="toggleReacao(\'' + id + '\',\'' + emoji + '\')">' + emoji + ' <span class="count">' + contagem[emoji] + '</span></div>';
+        }
+        reacoesHtml += '</div>';
+      }
+
+      var replyHtml = '';
+      if (m.resposta_a) {
+        replyHtml = '<div class="reply-preview"><strong>↩️ ' + esc(m.resposta_a.autor) + '</strong>' + esc((m.resposta_a.texto || '').slice(0, 60)) + '</div>';
+      }
+
+      var avatarHtml = '';
+      if (!mine) {
+        var onlineIndicator = online ? '<span class="online-indicator"></span>' : '';
+        avatarHtml = '<div class="avatar" style="background:' + cor + '">' + esc(inicial) + onlineIndicator + '</div>';
+      }
+
+      var imgHtml = '';
+      if (m.imagem_url) {
+        imgHtml = '<img class="chat-img" src="' + esc(m.imagem_url) + '" alt="imagem" loading="lazy">';
+      }
+
+      html += '<div class="msg-wrap' + (mine ? ' mine' : '') + '">';
+      html += avatarHtml;
+      html += '<div class="msg ' + cls + '" data-id="' + id + '" data-autor="' + esc(who) + '" data-texto="' + esc(m.texto || '') + '">';
+      if (!mine) html += '<div class="who">' + esc(who) + '</div>';
+      html += replyHtml;
+      if (m.texto) html += esc(m.texto);
+      html += imgHtml;
+      html += reacoesHtml;
+      html += '<div class="when">' + hora + '</div>';
+      html += '</div></div>';
+    }
+    box.innerHTML = html;
+    if (stickBottom) {
+      box.scrollTop = box.scrollHeight;
+      marcarComoLido();
+    } else {
+      atualizarBadgeUnread();
+    }
+
+    setTimeout(function() {
+      var msgs = box.querySelectorAll('.msg');
+      msgs.forEach(function(el) {
+        var pressTimer;
+        var startPress = function(e) {
+          pressTimer = setTimeout(function() {
+            abrirMenu(e, el.dataset.id, el.dataset.autor, el.dataset.texto);
+          }, 500);
+        };
+        var cancelPress = function() { clearTimeout(pressTimer); };
+        el.addEventListener('mousedown', startPress);
+        el.addEventListener('touchstart', startPress, { passive: true });
+        el.addEventListener('mouseup', cancelPress);
+        el.addEventListener('touchend', cancelPress);
+        el.addEventListener('mouseleave', cancelPress);
+        el.addEventListener('touchcancel', cancelPress);
+      });
+    }, 100);
+  }
+
+  // ============================================================
+  // HISTÓRICO (Supabase)
+  // ============================================================
+  async function carregarHistorico(silencioso) {
+    try {
+      // Leitura via REST + chave pública (igual ao admin).
+      // Assim as mensagens NomarteMZ aparecem sempre, independentemente do JWT Firebase/RLS.
+      var url = SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/mensagens?select=*&order=em.desc&limit=250";
+      var res = await fetch(url, {
+        method: "GET",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY,
+          "Content-Type": "application/json"
+        }
+      });
+      var text = await res.text();
+      var lista = [];
+      try { lista = text ? JSON.parse(text) : []; } catch (e) { lista = []; }
+      if (!res.ok) {
+        var msg = (lista && lista.message) || text || ("HTTP " + res.status);
+        if (!silencioso) {
+          box.innerHTML = '<div class="error-box">Erro no chat.<br><small>' + esc(String(msg)) + '</small></div>';
+        }
+        console.error("ChatMZ carregarHistorico:", msg);
+        return;
+      }
+      if (!Array.isArray(lista)) lista = [];
+
+      // Ordenar por data (em)
+      lista.sort(function (a, b) {
+        var ta = a && a.em ? new Date(a.em).getTime() : 0;
+        var tb = b && b.em ? new Date(b.em).getTime() : 0;
+        return ta - tb;
+      });
+
+      unreadCount = 0;
+      for (var i = 0; i < lista.length; i++) {
+        var m = lista[i];
+        var tem = m.em ? new Date(m.em).getTime() : 0;
+        var isMine = me && m.uid === me.uid;
+        if (!isMine && tem > lastSeenEm) unreadCount++;
+      }
+      atualizarBadgeUnread();
+      render(lista);
+      if (stickBottom) marcarComoLido();
+    } catch (e) {
+      console.error(e);
+      if (!silencioso) {
+        box.innerHTML = '<div class="error-box">Erro: ' + esc(e.message) + '</div>';
+      }
+    }
+  }
+
+  // ============================================================
+  // ENVIOS (Firebase — mantido)
+  // ============================================================
+  function atualizarUIEnvios() {
+    var el = document.getElementById('enviosCount');
+    if (el) el.textContent = String(chatEnvios);
+  }
+  window.abrirCompraEnvios = function () {
+    var m = document.getElementById('modalEnvios');
+    var s = document.getElementById('modalSaldo');
+    if (s) s.textContent = saldoMZN.toFixed(2) + ' MT';
+    if (m) m.classList.add('show');
+  };
+  window.fecharCompraEnvios = function () {
+    var m = document.getElementById('modalEnvios');
+    if (m) m.classList.remove('show');
+  };
+  window.comprarEnvios = async function () {
+    if (!userRef || !me) return;
+    var b = document.getElementById('btnConfirmBuy');
+    if (b) b.disabled = true;
+    try {
+      await firebase.firestore().runTransaction(async function (tx) {
+        var snap = await tx.get(userRef);
+        if (!snap.exists) throw new Error('Conta não encontrada');
+        var d = snap.data() || {};
+        var mzn = parseFloat(d.saldoMZN);
+        if (isNaN(mzn)) mzn = (parseFloat(d.saldoUSD) || 0) * TAXA;
+        if (mzn < CUSTO_PACOTE_MT) throw new Error('Saldo insuficiente (precisa de 1 MT)');
+        var envios = parseInt(d.chatEnvios, 10) || 0;
+        var novoMzn = mzn - CUSTO_PACOTE_MT;
+        var reg = {
+          valorUSD: -parseFloat((CUSTO_PACOTE_MT / TAXA).toFixed(4)),
+          valorMZN: -CUSTO_PACOTE_MT,
+          data: new Date().toISOString(),
+          tipo: 'outros',
+          descricao: 'Compra de ' + PACOTE_ENVIOS + ' envios ChatMZ'
+        };
+        tx.update(userRef, {
+          saldoMZN: novoMzn,
+          saldoUSD: novoMzn / TAXA,
+          chatEnvios: envios + PACOTE_ENVIOS,
+          historico: firebase.firestore.FieldValue.arrayUnion(reg)
+        });
+      });
+      fecharCompraEnvios();
+      alert('+50 envios creditados!');
+    } catch (e) { alert(e.message || 'Erro na compra'); }
+    if (b) b.disabled = false;
+  };
+  async function consumirEnvio() {
+    if (!userRef) return false;
+    try {
+      await firebase.firestore().runTransaction(async function (tx) {
+        var snap = await tx.get(userRef);
+        if (!snap.exists) throw new Error('Sem conta');
+        var d = snap.data() || {};
+        var envios = parseInt(d.chatEnvios, 10) || 0;
+        if (envios < 1) throw new Error('Sem envios');
+        tx.update(userRef, { chatEnvios: envios - 1 });
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+  
+    // ============================================================
+  // ENVIAR (Supabase)
+  // ============================================================
+
+  function notificarChatMz(msg) {
+    try {
+      if (!msg || !firebase || !firebase.apps.length) return;
+      var db = firebase.firestore();
+      var texto = String(msg.texto || '').trim();
+      if (!texto && msg.imagem_url) texto = '[imagem]';
+      if (!texto && msg.video_url) texto = '[vídeo]';
+      if (!texto) texto = 'Nova mensagem';
+      var payload = {
+        alvo: 'chat',
+        titulo: '💬 ChatMZ',
+        mensagem: (msg.nome || 'Alguém') + ': ' + texto.slice(0, 100),
+        tipo: 'chat',
+        link: 'chatmz.html',
+        fromUid: msg.uid || null,
+        criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
+        criadoEmMs: Date.now(),
+        criadoEmISO: new Date().toISOString()
+      };
+      db.collection('notificacoes').add(payload).catch(function (e) {
+        console.warn('notif chat', e);
+      });
+    } catch (e) { console.warn(e); }
+  }
+
+  async function enviar() {
+    if (typeof CHAT_SO_LEITURA !== 'undefined' && CHAT_SO_LEITURA) {
+      alert('Chat em modo leitura. O envio de mensagens está temporariamente desativado.\nContacto: contacto@nomartemz.com');
+      return;
+    }
+    var texto = (input.value || '').trim();
+    var temImg = !!pendingImageFile;
+    if ((!texto && !temImg) || !me || !supabase) return;
+    if (chatEnvios < 1) {
+      alert('Sem envios. Compre o pacote: 1 MT = 50 envios.');
+      abrirCompraEnvios();
+      return;
+    }
+    btn.disabled = true;
+    stickBottom = true;
+
+    var ok = await consumirEnvio();
+    if (!ok) {
+      alert('Sem envios. Compre o pacote: 1 MT = 50 envios.');
+      btn.disabled = false;
+      abrirCompraEnvios();
+      return;
+    }
+
+    try {
+      var imagem_url = null;
+      if (temImg) {
+        imagem_url = await enviarComImagemSeHouver(texto);
+      }
+
+      var novaMsg = {
+        uid: me.uid,
+        nome: nome,
+        texto: (texto || '').slice(0, 300),
+        oficial: false
+      };
+      if (imagem_url) novaMsg.imagem_url = imagem_url;
+      if (respondendo) {
+        novaMsg.resposta_a = {
+          msgId: respondendo.msgId,
+          texto: respondendo.texto.slice(0, 80),
+          autor: respondendo.autor
+        };
+      }
+
+      var { data, error } = await supabase.from('mensagens').insert(novaMsg).select().single();
+      if (error) { alert('Erro: ' + error.message); return; }
+      input.value = '';
+      cancelarReply();
+      if (data) {
+        ultimasMensagens.push(data);
+        render(ultimasMensagens);
+        // Notificação global (outros utilizadores veem no sino)
+        notificarChatMz(data);
+      }
+      if (canalChat) {
+        canalChat.send({
+          type: 'broadcast', event: 'nova-mensagem',
+          payload: data
+        });
+      }
+    } catch (e) {
+      alert('Erro: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      input.focus();
+    }
+  }
+
+  btn.addEventListener('click', function (e) { e.preventDefault(); enviar(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); enviar(); }
+  });
+  input.addEventListener('input', function () { notificarDigitando(); });
+
+  // ============================================================
+  // IMAGEM (pré-visualizar → texto opcional → Enviar)
+  // ============================================================
+  var pendingImageFile = null;
+  var pendingImageUrl = null;
+
+  function limparImagemPendente() {
+    pendingImageFile = null;
+    if (pendingImageUrl) {
+      try { URL.revokeObjectURL(pendingImageUrl); } catch (e) {}
+      pendingImageUrl = null;
+    }
+    var bar = document.getElementById('imgPreviewBar');
+    if (bar) bar.classList.remove('show');
+    var inp = document.getElementById('inputImg');
+    if (inp) inp.value = '';
+  }
+
+  function selecionarImagem(ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    if (!file.type || file.type.indexOf('image/') !== 0) {
+      alert('Selecione uma imagem.');
+      ev.target.value = '';
+      return;
+    }
+    // Máximo ~5 MB
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Imagem demasiado grande (máx. 5 MB).');
+      ev.target.value = '';
+      return;
+    }
+    limparImagemPendente();
+    pendingImageFile = file;
+    pendingImageUrl = URL.createObjectURL(file);
+    var thumb = document.getElementById('imgPreviewThumb');
+    var nameEl = document.getElementById('imgPreviewName');
+    var bar = document.getElementById('imgPreviewBar');
+    if (thumb) thumb.src = pendingImageUrl;
+    if (nameEl) nameEl.textContent = file.name || 'imagem';
+    if (bar) bar.classList.add('show');
+    input.focus();
+  }
+
+  document.getElementById('btnPickImg').onclick = function () {
+    document.getElementById('inputImg').click();
+  };
+  document.getElementById('inputImg').onchange = selecionarImagem;
+  document.getElementById('btnRmImg').onclick = function () {
+    limparImagemPendente();
+  };
+
+  async function enviarComImagemSeHouver(textoBase) {
+    if (!pendingImageFile || !me || !supabase) return null;
+    var file = pendingImageFile;
+    var ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+    var path = me.uid + '/' + Date.now() + '.' + ext;
+    var { error: upErr } = await supabase.storage
+      .from('chat-images')
+      .upload(path, file, { cacheControl: '3600', upsert: false });
+    if (upErr) throw new Error('Erro upload: ' + upErr.message);
+    var { data: pub } = supabase.storage.from('chat-images').getPublicUrl(path);
+    var url = pub && pub.publicUrl;
+    limparImagemPendente();
+    return url;
+  }
+
+
+  // ============================================================
+  // INICIALIZAR
+  // ============================================================
+  firebase.auth().onAuthStateChanged(function (user) {
+    if (!user) { location.href = 'login.html'; return; }
+    me = user;
+
+    // Criar cliente Supabase com token do Firebase
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      accessToken: async function() {
+        var u = firebase.auth().currentUser;
+        if (!u) return null;
+        try { return await u.getIdToken(false); } catch (e) { return null; }
+      }
+    });
+
+    userRef = firebase.firestore().collection('users').doc(user.uid);
+    userRef.onSnapshot(function (s) {
+      if (s.exists) {
+        var d = s.data() || {};
+        nome = d.nome || d.email || user.email || 'User';
+        chatEnvios = parseInt(d.chatEnvios, 10) || 0;
+        saldoMZN = parseFloat(d.saldoMZN);
+        if (isNaN(saldoMZN)) saldoMZN = (parseFloat(d.saldoUSD) || 0) * TAXA;
+        atualizarUIEnvios();
+      } else {
+        nome = user.email || 'User';
+        chatEnvios = 0;
+        atualizarUIEnvios();
+      }
+    });
+
+    // Canal Supabase Realtime
+    canalChat = supabase.channel('chat-mz', { config: { broadcast: { self: false } } });
+
+    canalChat
+      .on('broadcast', { event: 'nova-mensagem' }, function(payload) {
+        if (payload && payload.payload) {
+          var m = payload.payload;
+          var existe = ultimasMensagens.some(function(x){ return String(x.id) === String(m.id); });
+          if (!existe) {
+            ultimasMensagens.push(m);
+            var isMine = me && m.uid === me.uid;
+            var pageHidden = document.hidden;
+            if (!isMine && (!stickBottom || pageHidden)) {
+              unreadCount += 1;
+              atualizarBadgeUnread();
+            }
+            // Se não estou no chat visível, reforça notificação no sino
+            if (!isMine && (pageHidden || document.visibilityState === 'hidden')) {
+              notificarChatMz(m);
+            }
+            render(ultimasMensagens);
+          }
+        }
+      })
+      .on('broadcast', { event: 'typing' }, function(payload) {
+        if (payload && payload.payload && payload.payload.uid !== me.uid) {
+          typingUsers[payload.payload.uid] = payload.payload;
+          atualizarDigitando();
+        }
+      })
+      .on('broadcast', { event: 'typing-stop' }, function(payload) {
+        if (payload && payload.payload) {
+          delete typingUsers[payload.payload.uid];
+          atualizarDigitando();
+        }
+      })
+      .on('broadcast', { event: 'presence' }, function(payload) {
+        if (payload && payload.payload) {
+          var p = payload.payload;
+          var existe = usuariosOnline.some(function(u){ return u.uid === p.uid; });
+          if (!existe) usuariosOnline.push(p);
+          else {
+            var idx = usuariosOnline.findIndex(function(u){ return u.uid === p.uid; });
+            if (idx >= 0) usuariosOnline[idx] = p;
+          }
+          atualizarOnline();
+        }
+      })
+      .on('broadcast', { event: 'presence-leave' }, function(payload) {
+        if (payload && payload.payload) {
+          usuariosOnline = usuariosOnline.filter(function(u){ return u.uid !== payload.payload.uid; });
+          atualizarOnline();
+        }
+      })
+      
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'mensagens' }, function (payload) {
+        try {
+          var m = payload && payload.new ? payload.new : null;
+          if (!m) return;
+          var existe = ultimasMensagens.some(function(x){ return String(x.id) === String(m.id); });
+          if (!existe) {
+            ultimasMensagens.push(m);
+            ultimasMensagens.sort(function (a, b) {
+              var ta = a && a.em ? new Date(a.em).getTime() : 0;
+              var tb = b && b.em ? new Date(b.em).getTime() : 0;
+              return ta - tb;
+            });
+            // manter no máximo 250
+            if (ultimasMensagens.length > 250) ultimasMensagens = ultimasMensagens.slice(-250);
+            render(ultimasMensagens);
+          }
+        } catch (e) { console.warn('realtime insert', e); }
+      })
+.subscribe(function(status) {
+        if (status === 'SUBSCRIBED') {
+          iniciarPresenca();
+          carregarHistorico();
+          if (window.__nmzChatPoll) clearInterval(window.__nmzChatPoll);
+          window.__nmzChatPoll = setInterval(function () {
+            carregarHistorico(true);
+          }, 8000);
+        }
+      });
+  });
+})();
+</script>
+<script src="js/notificacoes.js"></script>
+</body>
+</html>

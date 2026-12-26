@@ -1,0 +1,162 @@
+body{
+    margin:0;
+    background:#0F1C2E;
+    font-family:'Poppins',sans-serif;
+}
+
+/* HEADER */
+
+.nomarte-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 30px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo{
+    color:#fff;
+    font-size:28px;
+    font-weight:700;
+}
+
+.header-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.header-buttons a{
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:12px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-login{
+    background:#fff;
+    color:#0F1C2E;
+}
+
+.btn-register{
+    background:#FFB800;
+    color:#000;
+}
+
+.header-buttons a:hover{
+    transform:translateY(-2px);
+}
+
+/* HERO + SECTIONS */
+
+.nomarte-hero,
+.nomarte-section{
+    width:100%;
+}
+
+.nomarte-container,
+.nomarte-content{
+    max-width:1100px;
+    margin:auto;
+    padding:30px 20px;
+    text-align:center;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:25px;
+}
+
+/* TEXTOS */
+
+.nomarte-texto h1,
+.texto h2{
+    color:#fff;
+    font-size:42px;
+    line-height:1.5;
+    margin:0;
+}
+
+.nomarte-texto span,
+.texto span{
+    color:#FFB800;
+}
+
+.nomarte-texto p{
+    color:#cfd8e3;
+    font-size:18px;
+    line-height:1.8;
+    margin:0;
+    max-width:800px;
+}
+
+/* IMAGENS */
+
+.nomarte-content img{
+    width:100%;
+    max-width:750px;
+    height:auto;
+    border-radius:20px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+    display:block;
+}
+
+/* ESPAÇAMENTO ENTRE SEÇÕES */
+
+.nomarte-section{
+    padding-bottom:10px;
+}
+
+/* BOTÃO FIXO */
+
+.fixed-register{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#FFB800;
+    color:#000;
+    padding:16px 35px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:700;
+    z-index:999;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.fixed-register:hover{
+    transform:translateX(-50%) translateY(-2px);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+    .nomarte-header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .header-buttons{
+        width:100%;
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .nomarte-texto h1,
+    .texto h2{
+        font-size:28px;
+    }
+
+    .nomarte-texto p{
+        font-size:16px;
+    }
+
+    .fixed-register{
+        width:85%;
+        text-align:center;
+    }
+
+}

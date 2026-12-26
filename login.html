@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Login - NomarteMZ</title>
+    <link rel="manifest" href="/manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0F1C2E;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .login-container { width: 100%; max-width: 400px; }
+        .login-box {
+            background: #1A2539;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .logo-container { margin-bottom: 25px; display: flex; justify-content: center; }
+        .logo { width: 80px; height: 80px; object-fit: contain; border-radius: 20px; }
+        .login-box h1 { color: #fff; font-size: 28px; margin-bottom: 15px; }
+        .login-box span { color: #FFB800; }
+        .login-box p { color: #C9D1D9; font-size: 15px; margin-bottom: 30px; }
+        .google-btn {
+            width: 100%;
+            background: #fff;
+            color: #000;
+            padding: 15px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            border: none;
+            transition: 0.2s;
+        }
+        .google-btn:hover { transform: scale(1.02); }
+        .google-btn img { width: 22px; height: 22px; }
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #6c757d;
+            font-size: 14px;
+            margin: 20px 0;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #2d3748;
+        }
+        .divider::before { margin-right: 10px; }
+        .divider::after { margin-left: 10px; }
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #2d3748;
+            gap: 10px;
+        }
+        .tab {
+            flex: 1;
+            padding: 10px;
+            background: none;
+            border: none;
+            color: #6c757d;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.2s;
+        }
+        .tab.active { color: #FFB800; border-bottom: 2px solid #FFB800; margin-bottom: -2px; }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+            position: relative;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 14px 45px 14px 16px;
+            background: #0F1C2E;
+            border: 1px solid #2d3748;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.2s;
+        }
+        .input-group input:focus { outline: none; border-color: #FFB800; }
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #6c757d;
+            font-size: 20px;
+            background: none;
+            border: none;
+        }
+        .email-btn {
+            width: 100%;
+            background: #FFB800;
+            color: #0F1C2E;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        .email-btn:hover { opacity: 0.9; }
+        #regCodigoRef:not(:placeholder-shown) {
+            border-color: #4cd964;
+            background: rgba(76, 217, 100, 0.08);
+        }
+        .forgot-link {
+            color: #6c757d;
+            font-size: 12px;
+            text-align: right;
+            margin-top: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .forgot-link:hover { color: #FFB800; }
+        .toast-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            color: white;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+        .toast-success { background: #28a745; }
+        .toast-error { background: #dc3545; }
+        .toast-info { background: #17a2b8; }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #0F1C2E;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Estilo para a nova Checkbox de Termos */
+        .terms-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 15px 0 20px;
+            text-align: left;
+        }
+        .terms-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            cursor: pointer;
+            accent-color: #FFB800;
+        }
+        .terms-group label {
+            color: #C9D1D9;
+            font-size: 13px;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+        .terms-group a {
+            color: #FFB800;
+            text-decoration: underline;
+        }
+    </style>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-container">
+                <img src="Assets/images/logo.png" alt="Logo" class="logo" onerror="this.src='https://via.placeholder.com/80?text=Logo'">
+            </div>
+            <h1>Bem-vindo à <span>NomarteMZ</span></h1>
+            <p>Entre e comece a ganhar dinheiro online.</p>
+
+            <button class="google-btn" id="googleLogin">
+                <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google"> Entrar com Google
+            </button>
+
+            <div class="divider">ou</div>
+
+            <div class="tabs">
+                <button class="tab active" id="tabLogin">Login</button>
+                <button class="tab" id="tabRegister">Cadastro</button>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="email" id="loginEmail" placeholder="Seu email" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder="Sua senha" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">👁️</button>
+                </div>
+                <button type="submit" class="email-btn" id="loginBtn">Entrar</button>
+                <div class="forgot-link" id="forgotPassword">Esqueceu a senha?</div>
+            </form>
+
+            <form id="registerForm" style="display:none">
+                <div class="input-group">
+                    <input type="email" id="regEmail" placeholder="Seu email" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="regPassword" placeholder="Senha (mínimo 6)" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('regPassword')">👁️</button>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="confirmPassword" placeholder="Confirmar senha" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">👁️</button>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="regCodigoRef" placeholder="Código de convite (opcional)" maxlength="16" autocomplete="off" style="text-transform:uppercase">
+                </div>
+                <p style="font-size:0.75rem;color:#8892a4;margin:-4px 0 12px;text-align:left">Se um amigo te convidou, coloca aqui o código dele (ex: NOM-A3K9).</p>
+                
+                <!-- CHECKBOX OBRIGATÓRIA DE TERMOS E PRIVACIDADE (Requisito TheoremReach) -->
+                <div class="terms-group">
+                    <input type="checkbox" id="aceiteTermos" required>
+                    <label for="aceiteTermos">
+                        Eu li e aceito os <a href="termos.html" target="_blank">Termos de Serviço</a> e a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.
+                    </label>
+                </div>
+
+                <div style="margin:12px 0;display:flex;justify-content:center">
+                    <div class="cf-turnstile" data-sitekey="0x4AAAAAAForfGbqi7CZB33f" data-theme="dark" data-callback="nmzTurnstileOk" data-expired-callback="nmzTurnstileExpired" data-error-callback="nmzTurnstileError"></div>
+                </div>
+                <p id="turnstileHint" style="font-size:0.72rem;color:#8892a4;margin:0 0 8px;text-align:left">Confirma que não és um robô antes de criar a conta.</p>
+                <button type="submit" class="email-btn" id="registerBtn">Criar Conta</button>
+            </form>
+        </div>
+    </div>
+    <div id="toast"></div>
+
+    <script>
+        // Callbacks globais do Cloudflare Turnstile
+        window.__nmzTurnstileToken = '';
+        window.nmzTurnstileOk = function (token) {
+            window.__nmzTurnstileToken = token || '';
+        };
+        window.nmzTurnstileExpired = function () {
+            window.__nmzTurnstileToken = '';
+        };
+        window.nmzTurnstileError = function () {
+            window.__nmzTurnstileToken = '';
+        };
+        window.nmzResetTurnstile = function () {
+            window.__nmzTurnstileToken = '';
+            try {
+                if (window.turnstile) {
+                    var el = document.querySelector('.cf-turnstile');
+                    if (el) turnstile.reset(el);
+                }
+            } catch (e) {}
+        };
+    </script>
+    <script type="module">
+        // ===== IMPORTAÇÕES FIREBASE =====
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { 
+            getAuth, 
+            setPersistence,
+            browserLocalPersistence,
+            GoogleAuthProvider, 
+            signInWithPopup,
+            signInWithRedirect,
+            getRedirectResult,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            sendPasswordResetEmail,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            getDoc,
+            getDocs,
+            updateDoc,
+            collection,
+            query,
+            where,
+            limit,
+            arrayUnion,
+            serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // ===== CONFIGURAÇÃO FIREBASE =====
+        const firebaseConfig = {
+            apiKey: "AIzaSyDarJP3MngONYBSfXbt8JeT4e4aUXEWFIo",
+            authDomain: "nomartemz.firebaseapp.com",
+            projectId: "nomartemz",
+            storageBucket: "nomartemz.firebasestorage.app",
+            messagingSenderId: "1018600526778",
+            appId: "1:1018600526778:web:ef96916cbe30dbcb8f4383"
+        };
+
+        // ===== INICIALIZAÇÃO =====
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        
+        async function nmzRegistarAcesso(user) {
+            try {
+                await setDoc(doc(db, "users", user.uid), {
+                    ultimoAcesso: new Date().toISOString(),
+                    lastLogin: new Date().toISOString()
+                }, { merge: true });
+            } catch (e) { console.warn(e); }
+        }
+        async function nmzVerificarBloqueio(user) {
+            try {
+                const snap = await getDoc(doc(db, "users", user.uid));
+                if (snap.exists() && (snap.data().bloqueado === true || snap.data().bloqueado === "true")) {
+                    const d = snap.data();
+                    alert((d.avisoBloqueioTexto || d.motivoBloqueio || "A tua conta está bloqueada.") + "\n\nContacta contacto@nomartemz.com");
+                    await signOut(auth);
+                    return true;
+                }
+            } catch (e) { console.warn("bloqueio login", e); }
+            return false;
+        }
+
+        const provider = new GoogleAuthProvider();
+
+        setPersistence(auth, browserLocalPersistence)
+            .then(() => console.log('✅ Sessão persistente ativada!'))
+            .catch((error) => console.error('❌ Erro ao definir persistência:', error));
+
+        provider.setCustomParameters({
+            prompt: 'select_account'
+        });
+
+        // ===== FUNÇÕES AUXILIARES =====
+        function showToast(msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.innerHTML = `<div class="toast-message toast-${type}">${msg}</div>`;
+            setTimeout(() => toast.innerHTML = '', 4000);
+        }
+
+        function setLoading(btn, loading) {
+            if (loading) { 
+                btn.disabled = true; 
+                btn.innerHTML = 'Aguarde... <span class="loading"></span>'; 
+            } else { 
+                btn.disabled = false; 
+                btn.innerHTML = btn.id === 'registerBtn' ? 'Criar Conta' : 'Entrar'; 
+            }
+        }
+
+        // ===== FUNÇÃO PARA OBTER IP =====
+        async function obterIP() {
+            try {
+                const resp = await fetch('https://api.ipify.org?format=json');
+                const dados = await resp.json();
+                return dados.ip || 'desconhecido';
+            } catch(e) {
+                console.warn('Não foi possível obter IP:', e);
+                return 'desconhecido';
+            }
+        }
+
+        // ===== FUNÇÃO PARA SALVAR USUÁRIO =====
+        async function salvarUsuario(user, isNew = false) {
+            try {
+                const userRef = doc(db, "users", user.uid);
+                const userSnap = await getDoc(userRef);
+
+                if (!userSnap.exists() || isNew) {
+                    const ip = await obterIP();
+
+                    await setDoc(userRef, {
+                        uid: user.uid,
+                        email: user.email,
+                        nome: user.displayName || user.email?.split('@')[0] || "Usuário",
+                        foto: user.photoURL || "",
+                        saldoUSD: 0,
+                        saldoMZN: 0,
+                        totalGanhosUSD: 0,
+                        onboardingCompleted: false,
+                        pais: "Moçambique",
+                        ipCadastro: ip,
+                        dataCadastro: serverTimestamp(),
+                        ultimoLogin: serverTimestamp()
+                    });
+
+                    // --- Código de referência (opcional) ---
+                    try {
+                        let codigoUsado = (document.getElementById('regCodigoRef')?.value || '').trim().toUpperCase();
+                        if (!codigoUsado) {
+                            try { codigoUsado = (localStorage.getItem('nmz_ref') || '').toUpperCase(); } catch(_){}
+                        }
+                        if (!codigoUsado) {
+                            try { codigoUsado = (new URLSearchParams(location.search).get('ref') || '').toUpperCase(); } catch(_){}
+                        }
+                        // Código próprio (compatível com Missão Especial / Convite)
+                        let base = (user.uid || '').replace(/[^a-zA-Z0-9]/g,'').slice(-6).toUpperCase();
+                        if (base.length < 4) base = Math.random().toString(36).slice(2, 8).toUpperCase();
+                        let meuCodigo = 'NMZ' + base;
+                        // Se já tinha codigoRef, mantém
+                        const existente = userSnap.exists() ? (userSnap.data().codigoRef || userSnap.data().codigoConvite) : null;
+                        if (existente) meuCodigo = existente;
+                        await setDoc(userRef, { codigoRef: meuCodigo, codigoConvite: meuCodigo }, { merge: true });
+
+                        if (codigoUsado && codigoUsado !== meuCodigo) {
+                            // Procurar por codigoRef ou codigoConvite
+                            let refDocSnap = null;
+                            const q1 = query(collection(db, 'users'), where('codigoRef', '==', codigoUsado), limit(1));
+                            const s1 = await getDocs(q1);
+                            if (!s1.empty) refDocSnap = s1.docs[0];
+                            if (!refDocSnap) {
+                                const q2 = query(collection(db, 'users'), where('codigoConvite', '==', codigoUsado), limit(1));
+                                const s2 = await getDocs(q2);
+                                if (!s2.empty) refDocSnap = s2.docs[0];
+                            }
+                            if (refDocSnap && refDocSnap.id !== user.uid) {
+                                await setDoc(userRef, {
+                                    indicadoPor: codigoUsado,
+                                    indicadoPorUid: refDocSnap.id
+                                }, { merge: true });
+                                const prevData = refDocSnap.data() || {};
+                                const prev = typeof prevData.referidosCount === 'number' ? prevData.referidosCount
+                                    : (Array.isArray(prevData.referidos) ? prevData.referidos.length : 0);
+                                const total = typeof prevData.totalReferidos === 'number' ? prevData.totalReferidos : prev;
+                                await updateDoc(refDocSnap.ref, {
+                                    referidos: arrayUnion(user.uid),
+                                    referidosCount: prev + 1,
+                                    totalReferidos: total + 1
+                                });
+                                console.log('✅ Referência ligada a', refDocSnap.id);
+                            } else {
+                                console.warn('Código de convite não encontrado:', codigoUsado);
+                            }
+                        }
+                        try { localStorage.removeItem('nmz_ref'); } catch(_){}
+                    } catch (refErr) { console.warn('Referência:', refErr); }
+
+                } else {
+                    await setDoc(userRef, { 
+                        ultimoLogin: serverTimestamp() 
+                    }, { merge: true });
+                }
+                return true;
+            } catch(e) {
+                console.error('Erro ao salvar usuario:', e);
+                showToast("Erro ao salvar dados: " + e.message, "error");
+                return false;
+            }
+        }
+
+        // ===== LOGIN COM GOOGLE (POPUP + FALLBACK REDIRECT) =====
+        document.getElementById("googleLogin").addEventListener("click", async () => {
+            try {
+                const result = await signInWithPopup(auth, provider);
+                const salvou = await salvarUsuario(result.user);
+                if (salvou) {
+                    showToast("Login realizado com sucesso!", "success");
+                    setTimeout(async () => { if (auth.currentUser && await nmzVerificarBloqueio(auth.currentUser)) return; if (auth.currentUser) await nmzRegistarAcesso(auth.currentUser); window.location.href = "dashboard.html"; }, 1500);
+                }
+            } catch (e) {
+                console.error('Erro Google:', e);
+                // Se o popup for bloqueado, tenta com redirect
+                if (e.code === 'auth/popup-blocked') {
+                    showToast("Popup bloqueado. A tentar com redirecionamento...", "info");
+                    try {
+                        await signInWithRedirect(auth, provider);
+                    } catch (redirectError) {
+                        console.error('Erro no redirect:', redirectError);
+                        showToast("Erro ao iniciar login. Tente novamente.", "error");
+                    }
+                } else {
+                    showToast("Erro: " + e.message, "error");
+                }
+            }
+        });
+
+        // ===== PROCESSAR RESULTADO DO REDIRECT (FALLBACK) =====
+        window.addEventListener('load', async () => {
+            try {
+                const result = await getRedirectResult(auth);
+                if (result) {
+                    const user = result.user;
+                    const salvou = await salvarUsuario(user);
+                    if (salvou) {
+                        showToast("Login realizado com sucesso!", "success");
+                        setTimeout(async () => { if (auth.currentUser && await nmzVerificarBloqueio(auth.currentUser)) return; if (auth.currentUser) await nmzRegistarAcesso(auth.currentUser); window.location.href = "dashboard.html"; }, 1500);
+                    }
+                }
+            } catch (e) {
+                console.error('Erro ao processar redirect:', e);
+            }
+        });
+
+        // ===== LOGIN COM EMAIL/SENHA =====
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const btn = document.getElementById('loginBtn');
+            
+            setLoading(btn, true);
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const salvou = await salvarUsuario(userCredential.user);
+                if (salvou) {
+                    showToast("Login realizado com sucesso!", "success");
+                    setTimeout(async () => { if (auth.currentUser && await nmzVerificarBloqueio(auth.currentUser)) return; if (auth.currentUser) await nmzRegistarAcesso(auth.currentUser); window.location.href = "dashboard.html"; }, 1500);
+                }
+            } catch (e) {
+                console.error('Erro Login:', e);
+                let msg = 'Erro: ';
+                if (e.code === 'auth/user-not-found') msg = 'Email não cadastrado!';
+                else if (e.code === 'auth/wrong-password') msg = 'Senha incorreta!';
+                else if (e.code === 'auth/too-many-requests') msg = 'Muitas tentativas. Tente depois!';
+                else msg += e.message;
+                showToast(msg, "error");
+            } finally {
+                setLoading(btn, false);
+            }
+        });
+
+        // ===== CADASTRO =====
+        document.getElementById("registerForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            const btn = document.getElementById('registerBtn');
+
+            // Validação da caixa de termos (Requisito TheoremReach)
+            const aceitouTermos = document.getElementById('aceiteTermos').checked;
+            if (!aceitouTermos) {
+                showToast("Deves aceitar os Termos de Serviço e a Política de Privacidade.", "error");
+                return;
+            }
+
+            if (password !== confirm) {
+                showToast("As senhas não coincidem!", "error");
+                return;
+            }
+            if (password.length < 6) {
+                showToast("Senha deve ter no mínimo 6 caracteres!", "error");
+                return;
+            }
+
+            // Cloudflare Turnstile — anti-bot
+            var tsToken = window.__nmzTurnstileToken || '';
+            try {
+                var hidden = document.querySelector('input[name="cf-turnstile-response"]');
+                if (hidden && hidden.value) tsToken = hidden.value;
+            } catch (_) {}
+            if (!tsToken) {
+                showToast("Confirma que não és um robô antes de criar a conta.", "error");
+                return;
+            }
+
+            setLoading(btn, true);
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const salvou = await salvarUsuario(userCredential.user, true);
+                if (salvou) {
+                    showToast("Conta criada com sucesso!", "success");
+                    setTimeout(async () => { if (auth.currentUser && await nmzVerificarBloqueio(auth.currentUser)) return; if (auth.currentUser) await nmzRegistarAcesso(auth.currentUser); window.location.href = "dashboard.html"; }, 2000);
+                }
+            } catch (e) {
+                console.error('Erro Cadastro:', e);
+                let msg = 'Erro: ';
+                if (e.code === 'auth/email-already-in-use') msg = 'Email já cadastrado!';
+                else if (e.code === 'auth/invalid-email') msg = 'Email inválido!';
+                else if (e.code === 'auth/weak-password') msg = 'Senha muito fraca!';
+                else msg += e.message;
+                showToast(msg, "error");
+            } finally {
+                setLoading(btn, false);
+                try { if (window.nmzResetTurnstile) window.nmzResetTurnstile(); } catch (_) {}
+            }
+        });
+
+        // ===== RECUPERAR SENHA =====
+        document.getElementById("forgotPassword").addEventListener("click", async () => {
+            const email = document.getElementById('loginEmail').value;
+            if (!email) {
+                showToast("Digite seu email primeiro!", "error");
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showToast("Email de recuperação enviado! Verifique sua caixa de entrada.", "success");
+            } catch (e) {
+                console.error('Erro Recuperação:', e);
+                showToast("Email não encontrado ou erro no envio!", "error");
+            }
+        });
+
+        
+        // ===== CÓDIGO DE CONVITE (?ref=) =====
+        (function capturarRef() {
+            try {
+                const params = new URLSearchParams(location.search);
+                let ref = (params.get('ref') || params.get('codigo') || '').trim().toUpperCase();
+                if (ref) {
+                    localStorage.setItem('nmz_ref', ref);
+                } else {
+                    ref = (localStorage.getItem('nmz_ref') || '').trim().toUpperCase();
+                }
+                const campo = document.getElementById('regCodigoRef');
+                if (campo && ref) {
+                    campo.value = ref;
+                }
+                // Se veio com ref, abrir tab Cadastro
+                if (ref && params.get('ref')) {
+                    const tabRegister = document.getElementById('tabRegister');
+                    const tabLogin = document.getElementById('tabLogin');
+                    if (tabRegister && tabLogin) {
+                        tabRegister.classList.add('active');
+                        tabLogin.classList.remove('active');
+                        document.getElementById('loginForm').style.display = 'none';
+                        document.getElementById('registerForm').style.display = 'block';
+                    }
+                }
+            } catch (e) { console.warn('ref:', e); }
+        })();
+
+        // ===== TABS =====
+        const tabLogin = document.getElementById('tabLogin');
+        const tabRegister = document.getElementById('tabRegister');
+        
+        tabLogin.addEventListener("click", () => {
+            tabLogin.classList.add('active');
+            tabRegister.classList.remove('active');
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+        });
+        
+        tabRegister.addEventListener("click", () => {
+            tabRegister.classList.add('active');
+            tabLogin.classList.remove('active');
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+        });
+
+        // ===== MOSTRAR/OCULTAR SENHA =====
+        window.togglePassword = (inputId) => {
+            const input = document.getElementById(inputId);
+            if (input) {
+                input.type = input.type === 'password' ? 'text' : 'password';
+            }
+        };
+    </script>
+<script src="js/assistente-widget.js" defer></script>
+</body>
+</html>

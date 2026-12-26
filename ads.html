@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>NomarteMZ AdSense</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%;font-family:'Poppins',sans-serif;background:#0F1C2E;color:#EFF3F8;-webkit-tap-highlight-color:transparent}
+body{overflow-x:hidden}
+.screen{display:none;min-height:100vh;min-height:100dvh}
+.screen.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#welcome{padding:24px 16px 40px;background:radial-gradient(ellipse at 70% 0%,#1a2a4a 0%,#0F1C2E 55%)}
+.w-badge{display:block;width:fit-content;margin:0 auto 14px;font-size:.68rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#FFD966;background:rgba(255,184,0,.12);border:1px solid rgba(255,184,0,.3);padding:6px 14px;border-radius:30px}
+.w-hero{text-align:center;margin-bottom:16px}
+.w-hero h1{font-size:1.35rem;font-weight:800;line-height:1.3;margin-bottom:10px}
+.w-hero h1 span{background:linear-gradient(135deg,#FFD966,#FFB347);-webkit-background-clip:text;background-clip:text;color:transparent}
+.w-hero p{color:#A0AEC0;font-size:.86rem;line-height:1.55;max-width:380px;margin:0 auto}
+.w-img{width:100%;max-width:420px;height:130px;object-fit:cover;border-radius:16px;margin:14px auto;display:block;border:1px solid rgba(255,255,255,.08)}
+.modes{max-width:420px;margin:0 auto 14px}
+.mode-box{background:#16263d;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.mode-box h3{font-size:.85rem;color:#FFD966;margin-bottom:4px}
+.mode-box p{font-size:.76rem;color:#B0B7C4;line-height:1.45}
+.carousel-title{text-align:center;font-size:.88rem;font-weight:700;margin:12px 0 8px}
+.carousel-wrap{max-width:420px;margin:0 auto}
+.carousel{overflow:hidden;border-radius:16px}
+.track{display:flex;transition:transform .4s ease}
+.plan{min-width:100%;padding:16px;background:#16263d;border:1px solid rgba(255,255,255,.1);border-radius:16px;position:relative}
+.plan.popular{border-color:#FFB347}
+.plan .badge{position:absolute;top:10px;right:10px;background:linear-gradient(90deg,#FFB347,#FF8C00);color:#0A0C10;font-size:.62rem;font-weight:800;padding:3px 9px;border-radius:20px}
+.plan .title{font-size:1rem;font-weight:800}
+.plan .sub{font-size:.72rem;color:#8892a4;margin:4px 0 8px}
+.plan .price{font-size:1.35rem;font-weight:800;color:#4cd964}
+.plan .price span{font-size:.7rem;color:#A0AEC0;font-weight:600}
+.plan ul{list-style:none;margin-top:8px}
+.plan li{font-size:.75rem;margin:4px 0;color:#cfd8e3}
+.plan li .ok{color:#4cd964;font-weight:700}
+.dots{display:flex;justify-content:center;gap:6px;padding:10px 0}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.25);cursor:pointer;padding:0}
+.dots button.on{background:#FFB347;width:16px;border-radius:6px}
+.btn-go{display:block;width:100%;max-width:420px;margin:14px auto 0;padding:15px;border:0;border-radius:14px;font-weight:800;font-size:1rem;cursor:pointer;font-family:inherit;background:linear-gradient(90deg,#FFB347,#FF8C00);color:#0A0C10}
+#main{padding-bottom:90px}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#16263d;border-bottom:1px solid rgba(255,184,0,.12);position:sticky;top:0;z-index:20}
+.back{width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer}
+.top h1{font-size:1rem;font-weight:800;margin:0}
+.top .sub{font-size:.65rem;color:#8892a4}
+.wrap{max-width:480px;margin:0 auto;padding:14px 16px}
+.saldo-ads{background:#16263d;border:1px solid rgba(255,184,0,.3);border-radius:14px;padding:14px;margin-bottom:12px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.saldo-ads .lbl{font-size:.7rem;color:#8892a4}
+.saldo-ads .val{font-size:1.35rem;font-weight:800;color:#FFD966;margin-top:4px}
+.btn-recarga{width:100%;padding:12px;margin-bottom:14px;border-radius:12px;border:1.5px dashed rgba(255,184,0,.4);background:rgba(255,184,0,.06);color:#FFD966;font-weight:700;font-size:.85rem;cursor:pointer;font-family:inherit}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.choice{background:#16263d;border:2px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s}
+.choice.on{border-color:#FFB347;background:rgba(255,184,0,.08);box-shadow:0 0 20px rgba(255,184,0,.15)}
+.choice .ic{font-size:1.5rem}
+.choice h3{font-size:.8rem;font-weight:800;margin:4px 0 2px}
+.choice p{font-size:.65rem;color:#8892a4}
+.panel{display:none}.panel.on{display:block}
+.card{background:#16263d;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.card h2{font-size:.88rem;color:#FFD966;margin:0 0 10px;font-weight:700}
+label{display:block;font-size:.7rem;color:#A0AEC0;margin:8px 0 4px;font-weight:600}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:#0F1C2E;color:#fff;font-size:.88rem;font-family:inherit;outline:none}
+input:focus,textarea:focus{border-color:#FFB347}
+textarea{min-height:64px;resize:vertical}
+.btn{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit;background:linear-gradient(90deg,#FFB347,#FF8C00);color:#0A0C10}
+.btn:disabled{opacity:.5}
+.btn-outline{background:transparent;border:1.5px solid rgba(255,184,0,.4);color:#FFD966}
+.hint{font-size:.68rem;color:#718096;margin-top:8px;line-height:1.4}
+.plan-select-btn{width:100%;margin-top:10px;padding:10px;border-radius:11px;border:1.5px solid #FFB347;background:rgba(255,184,0,.08);color:#FFD966;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit}
+.plan-select-btn.on{background:linear-gradient(90deg,#FFB347,#FF8C00);color:#0A0C10;border:0}
+.ad-block{background:#0F1C2E;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;margin-bottom:8px;transition:all .2s}
+.ad-block:hover{border-color:rgba(255,184,0,.3);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.ad-block .head{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.ad-block .nome{font-weight:800;font-size:.85rem}
+.status{font-size:.6rem;font-weight:800;padding:3px 8px;border-radius:20px}
+.status.pendente{background:rgba(255,184,0,.15);color:#FFD966}
+.status.aprovado{background:rgba(76,217,100,.15);color:#4cd964}
+.status.ativo{background:rgba(100,160,255,.15);color:#6ab0ff;box-shadow:0 0 8px rgba(100,160,255,.3)}
+.status.rejeitado{background:rgba(231,76,60,.15);color:#e74c3c}
+.ad-meta{font-size:.72rem;color:#A0AEC0;line-height:1.4}
+.ad-meta a{color:#FFB347}
+.prog{margin-top:8px}
+.prog .bl{display:flex;justify-content:space-between;font-size:.62rem;color:#8892a4;margin-bottom:3px}
+.prog .bar{height:6px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#4cd964,#FFB347);transition:width .5s ease}
+.btn-sm{margin-top:8px;padding:9px;font-size:.78rem;border-radius:10px}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#4cd964;color:#fff;padding:11px 16px;border-radius:12px;font-weight:700;font-size:.8rem;display:none;z-index:300;max-width:90%}
+.toast.erro{background:#e74c3c}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto}
+.modal-bg.on{display:flex}
+.modal{background:#16263d;border:1px solid rgba(255,184,0,.25);border-radius:18px;padding:18px;width:100%;max-width:400px;margin:12px 0 40px}
+.modal h3{margin-bottom:6px;color:#FFD966;font-size:1.05rem}
+.modal p{font-size:.78rem;color:#A0AEC0;margin-bottom:10px;line-height:1.45}
+.aviso-tmp{background:rgba(255,165,0,.1);border:1px solid rgba(255,165,0,.35);border-radius:12px;padding:10px 12px;font-size:.72rem;color:#ffd9a3;line-height:1.5;margin-bottom:12px}
+.metodos{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.metodo{background:rgba(255,215,0,.06);border:2px solid rgba(255,215,0,.25);border-radius:12px;padding:12px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.metodo.selecionado{border-color:#FFD966;background:rgba(255,215,0,.15)}
+.metodo .logo{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;flex-shrink:0}
+.logo-pag{display:block;height:46px;max-width:130px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;margin:0 0 10px}
+.metodo .nome{font-weight:700;color:#FFD966;font-size:.9rem}
+.metodo .numero{font-size:.95rem;color:#4cd964;font-weight:800;margin-top:2px}
+.metodo .titular{font-size:.68rem;color:#cbd5e1;margin-top:2px}
+.metodo .btn-copiar{margin-left:auto;background:rgba(76,217,100,.15);border:1px solid rgba(76,217,100,.4);color:#4cd964;padding:8px 10px;border-radius:10px;font-size:.7rem;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0}
+.pag-box{background:rgba(76,217,100,.08);border:1px solid rgba(76,217,100,.3);border-radius:14px;padding:14px;text-align:center;margin:10px 0}
+.pag-box .num{font-size:1.4rem;font-weight:900;color:#FFD966;letter-spacing:1px}
+.pag-box .val{font-size:1.15rem;font-weight:800;color:#4cd964;margin-top:6px}
+.passos{margin:10px 0;font-size:.78rem;color:#cbd5e1;line-height:1.55}
+.passos div{margin:6px 0;display:flex;gap:8px}
+.passos .n{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#FFD966,#FF8C00);color:#0a0a12;font-weight:800;font-size:.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step{display:none}.step.on{display:block}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#16263d;display:none;padding:10px 4px 12px;border-top:1px solid rgba(255,255,255,.06)}
+body.show-nav .bottom-nav{display:flex}
+.bottom-nav button{flex:1;background:none;border:none;color:#cfd8e3;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;font-weight:600;cursor:pointer;font-family:inherit;border-radius:10px}
+.bottom-nav button .bn-icon{font-size:1.1rem}
+.bottom-nav button .bn-label{font-size:.58rem}
+.bottom-nav button.bn-active{color:#FFB800;background:rgba(255,184,0,.1)}
+.empty{text-align:center;color:#718096;padding:16px;font-size:.82rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.valores-rapidos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.valores-rapidos button{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#e2e8f0;font-weight:700;font-size:.78rem;cursor:pointer;font-family:inherit}
+.valores-rapidos button.on{border-color:#FFB347;background:rgba(255,184,0,.15);color:#FFD966}
+.st-msg{font-size:.8rem;min-height:20px;margin:8px 0;color:#FFD966}
+.btn-criar{width:100%;padding:14px;margin-bottom:14px;border:0;border-radius:14px;font-weight:800;font-size:.95rem;cursor:pointer;font-family:inherit;background:linear-gradient(90deg,#FFB347,#FF8C00);color:#0A0C10}
+.criar-area{display:none}.criar-area.on{display:block}
+.btn-detalhe{margin-top:8px;padding:8px;width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#cfd8e3;font-weight:700;font-size:.75rem;cursor:pointer;font-family:inherit}
+
+/* ===== GRÁFICOS (declaração única) ===== */
+.stats-box{display:none;margin-top:12px;padding:14px;background:rgba(0,0,0,.35);border-radius:14px;border:1px solid rgba(255,184,0,.15)}
+.stats-box h4{font-size:.8rem;color:#FFD966;margin:0 0 6px;font-weight:700;letter-spacing:0.3px}
+.chart-container{position:relative;height:220px;width:100%;margin-top:10px;padding:8px;background:rgba(15,28,46,0.5);border-radius:12px;border:1px solid rgba(255,255,255,0.06)}
+
+/* ===== ERRO ===== */
+.erro-box{background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.4);border-radius:12px;padding:14px;margin-top:10px;text-align:center}
+.erro-box .titulo{color:#e74c3c;font-weight:800;font-size:.85rem;margin-bottom:6px}
+.erro-box .detalhe{color:#f5b7b1;font-size:.72rem;line-height:1.45;word-break:break-word}
+.erro-box .btn-retry{margin-top:10px;padding:10px 14px;border:0;border-radius:10px;background:#e74c3c;color:#fff;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="screen on" id="welcome">
+  <span class="w-badge">NomarteMZ AdSense</span>
+  <div class="w-hero">
+    <h1>Bem-vindo à <span>NomarteMZ AdSense</span></h1>
+    <p>Publique ou anuncie os seus produtos — serão exibidos por milhares dos nossos utilizadores nos nossos jogos.</p>
+  </div>
+  <img class="w-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="" loading="lazy">
+  <div class="modes">
+    <div class="mode-box"><h3>📦 Campanha fixa</h3><p>Planos com preço fechado e benefícios definidos.</p></div>
+    <div class="mode-box"><h3>📊 Campanha variável</h3><p><strong>0,10 MT</strong> por visualização e <strong>2 MT</strong> por clique.</p></div>
+  </div>
+  <div class="carousel-title">Planos de campanha fixa</div>
+  <div class="carousel-wrap">
+    <div class="carousel"><div class="track" id="wTrack">
+      <div class="plan"><div class="title">Plano 1</div><div class="sub">1.000 visualizações</div><div class="price">200 MT <span>· ~3,13 USD</span></div><ul><li><span class="ok">✓</span> 1.000 views · card nos jogos</li></ul></div>
+      <div class="plan"><div class="title">Plano 2A</div><div class="sub">Ilimitadas* + 100 cliques</div><div class="price">300 MT <span>· ~4,70 USD</span></div><ul><li><span class="ok">✓</span> Views ilimitadas* · 100 cliques</li></ul></div>
+      <div class="plan popular"><span class="badge">🔥 Popular</span><div class="title">Plano 2B</div><div class="sub">Ilimitadas* + 200 cliques</div><div class="price">500 MT <span>· ~7,82 USD</span></div><ul><li><span class="ok">✓</span> Banner + card + destaque</li></ul></div>
+      <div class="plan"><div class="title">Plano 2C</div><div class="sub">Ilimitadas* + 1.000 cliques</div><div class="price">1.000 MT <span>· ~15,65 USD</span></div><ul><li><span class="ok">✓</span> Banner + popup · suporte</li></ul></div>
+    </div></div>
+    <div class="dots" id="wDots"></div>
+  </div>
+  <button type="button" class="btn-go" id="btnContinuar">Continuar →</button>
+</div>
+
+<div class="screen" id="main">
+  <div class="top">
+    <button type="button" class="back" onclick="if(history.length>1)history.back();else location.href='dashboard.html'">←</button>
+    <div><h1>📢 AdSense</h1><div class="sub">Campanhas · recarga · progresso</div></div>
+  </div>
+  <div class="wrap">
+    <div class="saldo-ads">
+      <div class="lbl">Saldo AdSense</div>
+      <div class="val" id="adsSaldo">— MT</div>
+      <p class="hint" style="margin:6px 0 0">Para anunciar use este saldo. Recarregue por M-Pesa / M-Mola (pagamento manual temporário).</p>
+    </div>
+    <button type="button" class="btn-recarga" onclick="abrirRecarga()">⚡ Recarregar saldo AdSense</button>
+    <button type="button" class="btn-criar" id="btnCriarCampanha" onclick="toggleCriar()">＋ Criar campanha</button>
+    <div class="criar-area" id="criarArea">
+    <div class="choice-grid">
+      <div class="choice" id="optFixa" onclick="escolherTipo('fixa')"><div class="ic">📦</div><h3>Campanha fixa</h3><p>Planos no carrossel</p></div>
+      <div class="choice" id="optVar" onclick="escolherTipo('variavel')"><div class="ic">📊</div><h3>Campanha variável</h3><p>0,10 / 2 MT</p></div>
+    </div>
+    <div class="panel" id="panelFixa">
+      <div class="card">
+        <h2>Escolha o plano</h2>
+        <div class="carousel"><div class="track" id="fTrack">
+          <div class="plan" data-plano="1" data-preco="200" data-nome="Plano 1"><div class="title">Plano 1</div><div class="sub">1.000 views</div><div class="price">200 MT</div><button type="button" class="plan-select-btn" onclick="selecionarPlano(this)">Selecionar</button></div>
+          <div class="plan" data-plano="2A" data-preco="300" data-nome="Plano 2A"><div class="title">Plano 2A</div><div class="sub">+ 100 cliques</div><div class="price">300 MT</div><button type="button" class="plan-select-btn" onclick="selecionarPlano(this)">Selecionar</button></div>
+          <div class="plan popular" data-plano="2B" data-preco="500" data-nome="Plano 2B"><span class="badge">🔥 Popular</span><div class="title">Plano 2B</div><div class="sub">+ 200 cliques</div><div class="price">500 MT</div><button type="button" class="plan-select-btn" onclick="selecionarPlano(this)">Selecionar</button></div>
+          <div class="plan" data-plano="2C" data-preco="1000" data-nome="Plano 2C"><div class="title">Plano 2C</div><div class="sub">+ 1.000 cliques</div><div class="price">1.000 MT</div><button type="button" class="plan-select-btn" onclick="selecionarPlano(this)">Selecionar</button></div>
+        </div></div>
+        <div class="dots" id="fDots"></div>
+        <p class="hint" id="planoTxt">Nenhum plano selecionado.</p>
+      </div>
+      <div class="card" id="formFixa" style="opacity:.45;pointer-events:none">
+        <h2>Dados do anúncio</h2>
+        <label>Nome do produto *</label><input id="f_nome" maxlength="80">
+        <label>Link imagem ou vídeo *</label><input id="f_media" type="url">
+        <label>Redirecionamento *</label><input id="f_redirect" type="url" placeholder="WhatsApp, site…">
+        <label>Descrição</label><textarea id="f_desc" maxlength="300"></textarea>
+        <label>Contacto</label><input id="f_contacto">
+        <button type="button" class="btn" id="btnEnviarFixa" onclick="enviar('fixa')">📤 Enviar campanha para verificação</button>
+        <p class="hint">Depois do envio, a campanha fica com um <strong>ID único</strong> visível aqui e no admin.</p>
+      </div>
+    </div>
+    <div class="panel" id="panelVar">
+      <div class="card">
+        <h2>Campanha variável</h2>
+        <p class="hint" style="margin-top:0">0,10 MT/view · 2 MT/clique</p>
+        <label>Orçamento (MT) *</label><input id="v_orcamento" type="number" min="10">
+        <div class="row2"><div class="hint" id="vViews">≈ 0 views</div><div class="hint" id="vClicks">≈ 0 cliques</div></div>
+        <label>Nome do produto *</label><input id="v_nome" maxlength="80">
+        <label>Tipo</label><select id="v_tipo"><option value="video">Vídeo</option><option value="imagem">Imagem</option></select>
+        <label>Link média *</label><input id="v_media" type="url">
+        <label>Redirecionamento *</label><input id="v_redirect" type="url">
+        <label>Descrição</label><textarea id="v_desc" maxlength="400"></textarea>
+        <label>Contacto</label><input id="v_contacto">
+        <button type="button" class="btn" id="btnEnviarVar" onclick="enviar('variavel')">📤 Enviar campanha para verificação</button>
+        <p class="hint">Depois do envio, a campanha fica com um <strong>ID único</strong> visível aqui e no admin.</p>
+      </div>
+    </div>
+    </div><!-- criarArea -->
+    <div class="card"><h2>As suas campanhas</h2>
+      <p class="hint" style="margin-top:0">Gráfico diário de views e cliques quando a campanha está no ar.</p>
+      <div id="lista"><div class="empty">A carregar...</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL RECARGA MANUAL (como loja) -->
+<div class="modal-bg" id="modalRecarga">
+  <div class="modal">
+    <div class="step on" id="recStep1">
+      <h3>⚡ Recarregar AdSense</h3>
+      <div class="aviso-tmp">⚡ <strong>Pagamento instantâneo.</strong> Vais receber um pedido de confirmação no teu telemóvel. O saldo AdSense é creditado automaticamente assim que o pagamento for confirmado.</div>
+      <label>Valor a carregar (MT)</label>
+      <input type="number" id="recargaValor" min="10" step="1" value="100">
+      <div class="valores-rapidos">
+        <button type="button" onclick="setValor(50,this)">50</button>
+        <button type="button" class="on" onclick="setValor(100,this)">100</button>
+        <button type="button" onclick="setValor(200,this)">200</button>
+        <button type="button" onclick="setValor(300,this)">300</button>
+        <button type="button" onclick="setValor(500,this)">500</button>
+        <button type="button" onclick="setValor(1000,this)">1000</button>
+      </div>
+      <label style="margin-top:10px">Método de pagamento</label>
+      <div class="metodos">
+        <div class="metodo selecionado" data-metodo="mpesa" onclick="selMetodo(this)">
+          <img class="logo" src="Assets/images/m-pesa-logo.png" alt="M-Pesa" onerror="this.style.display='none'">
+          <div>
+            <div class="nome">M-Pesa</div>
+            <div class="titular">Vodacom · números 84 / 85</div>
+          </div>
+        </div>
+        <div class="metodo" data-metodo="emola" onclick="selMetodo(this)">
+          <img class="logo" src="Assets/images/m-mola-logo.png" alt="M-Mola" onerror="this.style.display='none'">
+          <div>
+            <div class="nome">M-Mola</div>
+            <div class="titular">Movitel · números 86 / 87</div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn" onclick="irPagamento()">➡️ Continuar</button>
+      <button type="button" class="btn btn-outline" style="margin-top:8px" onclick="fecharRecarga()">Cancelar</button>
+    </div>
+
+    <div class="step" id="recStep2">
+      <h3>💸 Fazer o pagamento</h3>
+      <div class="pag-box">
+        <div style="font-size:.75rem;color:#94a3b8">Pague para</div>
+        <div style="color:#FFD966;font-weight:700" id="pagMetodo">M-Pesa</div>
+        <div class="num" id="pagNumero">84 613 3589</div>
+        <div style="font-size:.8rem;color:#cbd5e1">Piedoso Isaías Hermínio</div>
+        <div class="val" id="pagValor">100 MZN</div>
+        <button type="button" class="btn-copiar" style="margin-top:10px" onclick="copiar(METODOS[metodo].numeroLimpo,this)">📋 Copiar número</button>
+      </div>
+      <div class="passos">
+        <div><span class="n">1</span><span>Abre a app <strong id="p1m">M-Pesa</strong> ou USSD.</span></div>
+        <div><span class="n">2</span><span>Envia <strong id="p2v">100 MZN</strong> para <strong id="p2n">84 613 3589</strong>.</span></div>
+        <div><span class="n">3</span><span>Recebes SMS com o <strong>ID da transação</strong>.</span></div>
+        <div><span class="n">4</span><span>Copia o ID e clica em «Já paguei».</span></div>
+      </div>
+      <button type="button" class="btn" onclick="irConfirmar()">✅ Já paguei — Inserir ID</button>
+      <button type="button" class="btn btn-outline" style="margin-top:8px" onclick="mostrarStep(1)">← Voltar</button>
+    </div>
+
+    <div class="step" id="recStep3">
+      <h3>📱 Confirmar no telemóvel</h3>
+      <img id="recLogo" class="logo-pag" src="Assets/images/m-pesa-logo.png" alt="" onerror="this.style.display='none'">
+      <p id="recResumo">Vais pagar 100 MZN.</p>
+      <label>Número do telemóvel *</label>
+      <input type="tel" id="recTel" maxlength="9" placeholder="841234567" inputmode="numeric">
+      <p class="hint">Vais receber um pedido de pagamento neste número. Confirma com o teu PIN.</p>
+      <div class="st-msg" id="recStatus"></div>
+      <button type="button" class="btn" id="btnEnviarRecarga" onclick="pagarAgora()">📲 Pagar agora</button>
+      <button type="button" class="btn btn-outline" style="margin-top:8px" id="btnVoltarRec" onclick="mostrarStep(1)">← Voltar</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button type="button" onclick="location.href='dashboard.html'"><span class="bn-icon">📋</span><span class="bn-label">Tarefas</span></button>
+  <button type="button" onclick="location.href='ganhos.html'"><span class="bn-icon">➕</span><span class="bn-label">Ganhos</span></button>
+  <button type="button" class="bn-active"><span class="bn-icon">📢</span><span class="bn-label">Ads</span></button>
+  <button type="button" onclick="location.href='chatmz.html'"><span class="bn-icon">💬</span><span class="bn-label">ChatMZ</span></button>
+  <button type="button" onclick="location.href='perfil.html'"><span class="bn-icon">👤</span><span class="bn-label">Perfil</span></button>
+</nav>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script>
+(function(){
+  var TAXA=63.9, PV=0.1, PC=2;
+  // Escritas no Firebase: só pelo servidor (Supabase usuario-api). O navegador nunca escreve no Firestore.
+  // Se a função tiver outro nome no Supabase, muda só este endereço:
+  var NMZ_USR_API="https://nomarte-pagamentos.nomarte.workers.dev/usuario-api";
+  // Pagamentos instantâneos (Débito Pay). Se a função tiver outro nome no Supabase, muda só este endereço:
+  var NMZ_PAG_API="https://nomarte-pagamentos.nomarte.workers.dev/pagamentos";
+  async function chamarUserAPI(action,dados,url){
+    var user=firebase.auth().currentUser;
+    if(!user)throw new Error("Sessão expirada");
+    var token=await user.getIdToken();
+    var res=await fetch(url||NMZ_USR_API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify(Object.assign({action:action},dados||{}))});
+    var data={};try{data=await res.json();}catch(e){}
+    if(!res.ok)throw new Error(data.error||"Erro no servidor.");
+    return data;
+  }
+
+  var userRef=null,uid=null,adsSaldo=0,planoSel=null;
+  var metodo='mpesa';
+  var METODOS={
+    mpesa:{nome:'M-Pesa',numero:'84 613 3589',numeroLimpo:'846133589',titular:'Piedoso Isaías Hermínio'},
+    emola:{nome:'M-Mola',numero:'86 223 7687',numeroLimpo:'862237687',titular:'Piedoso Isaías Hermínio'}
+  };
+  window.METODOS=METODOS;
+
+  function toast(m,e){
+    var t=document.getElementById('toast');
+    if(!t)return;
+    t.textContent=m;t.className='toast'+(e?' erro':'');t.style.display='block';
+    setTimeout(function(){t.style.display='none'},3500);
+  }
+  window.toast=toast;
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])})}
+
+  function mostrarErroLista(titulo,detalhe){
+    var box=document.getElementById('lista');
+    if(!box)return;
+    box.innerHTML='<div class="erro-box"><div class="titulo">⚠️ '+esc(titulo)+'</div><div class="detalhe">'+esc(detalhe||'')+'</div><button type="button" class="btn-retry" onclick="location.reload()">Tentar novamente</button></div>';
+  }
+  function mostrarErroSaldo(msg){
+    var el=document.getElementById('adsSaldo');
+    if(el)el.textContent='— MT';
+    var box=document.getElementById('lista');
+    if(box&&box.innerHTML.indexOf('A carregar')>=0)mostrarErroLista('Erro ao carregar dados', msg);
+  }
+
+  function inicializarFirebase(){
+    try{
+      if(typeof firebase==='undefined')return{ok:false,erro:'O SDK do Firebase não carregou. Verifica a ligação à internet.'};
+      if(!firebase.apps||!firebase.apps.length){
+        firebase.initializeApp({
+          apiKey: "AIzaSyDarJP3MngONYBSfXbt8JeT4e4aUXEWFIo",
+          authDomain: "nomartemz.firebaseapp.com",
+          projectId: "nomartemz",
+          storageBucket: "nomartemz.firebasestorage.app",
+          messagingSenderId: "1018600526778",
+          appId: "1:1018600526778:web:ef96916cbe30dbcb8f4383"
+        });
+      }
+      if(typeof firebase.firestore!=='function')return{ok:false,erro:'O módulo Firestore não foi carregado.'};
+      firebase.firestore();
+      return{ok:true};
+    }catch(e){return{ok:false,erro:'Falha ao inicializar Firebase: '+(e.message||e)}}
+  }
+
+  function initCarousel(trackId,dotsId,whenFn){
+    var track=document.getElementById(trackId),dots=document.getElementById(dotsId);if(!track||!dots)return;
+    var n=track.children.length,i=0,paused=false,rt=null;dots.innerHTML='';
+    for(var d=0;d<n;d++){var b=document.createElement('button');b.type='button';if(d===0)b.className='on';(function(x){b.onclick=function(){go(x);pause()}})(d);dots.appendChild(b)}
+    function go(x){i=(x+n)%n;track.style.transform='translateX('+(-i*100)+'%)';[].forEach.call(dots.children,function(b,j){b.className=j===i?'on':''})}
+    function pause(){paused=true;clearTimeout(rt);rt=setTimeout(function(){paused=false},5000)}
+    setInterval(function(){if(!paused&&(!whenFn||whenFn()))go(i+1)},3000);
+    var x0=null;
+    track.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;pause()},{passive:true});
+    track.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null},{passive:true});
+  }
+
+  function ligarUI(){
+    initCarousel('wTrack','wDots',function(){return document.getElementById('welcome').classList.contains('on')});
+    initCarousel('fTrack','fDots',function(){return document.getElementById('panelFixa').classList.contains('on')});
+    var btnCont=document.getElementById('btnContinuar');
+    if(btnCont){
+      btnCont.onclick=function(){document.getElementById('welcome').classList.remove('on');document.getElementById('main').classList.add('on');document.body.classList.add('show-nav');try{sessionStorage.setItem('nmz_ads_w','1')}catch(e){}};
+      try{if(sessionStorage.getItem('nmz_ads_w')==='1')btnCont.click()}catch(e){}
+    }
+    var _vo=document.getElementById('v_orcamento');
+    if(_vo)_vo.addEventListener('input',function(){var o=parseFloat(this.value)||0;var vv=document.getElementById('vViews');var vc=document.getElementById('vClicks');if(vv)vv.textContent='≈ '+Math.floor(o/PV)+' views';if(vc)vc.textContent='≈ '+Math.floor(o/PC)+' cliques'});
+  }
+
+  window.toggleCriar=function(){var a=document.getElementById('criarArea');if(a)a.classList.toggle('on')};
+  window.escolherTipo=function(t){document.getElementById('optFixa').classList.toggle('on',t==='fixa');document.getElementById('optVar').classList.toggle('on',t==='variavel');document.getElementById('panelFixa').classList.toggle('on',t==='fixa');document.getElementById('panelVar').classList.toggle('on',t==='variavel')};
+  window.selecionarPlano=function(btn){
+    var p=btn.closest('.plan');planoSel={plano:p.getAttribute('data-plano'),preco:parseFloat(p.getAttribute('data-preco')),nome:p.getAttribute('data-nome')};
+    [].forEach.call(document.querySelectorAll('#fTrack .plan-select-btn'),function(b){b.classList.remove('on');b.textContent='Selecionar'});
+    btn.classList.add('on');btn.textContent='✓ Selecionado';
+    document.getElementById('planoTxt').textContent='Selecionado: '+planoSel.nome+' — '+planoSel.preco+' MT';
+    var f=document.getElementById('formFixa');f.style.opacity='1';f.style.pointerEvents='auto';
+  };
+
+  window.abrirRecarga=function(){document.getElementById('modalRecarga').classList.add('on');mostrarStep(1);document.getElementById('recStatus').textContent=''};
+  window.fecharRecarga=function(){document.getElementById('modalRecarga').classList.remove('on')};
+  function mostrarStep(n){['recStep1','recStep2','recStep3'].forEach(function(id,i){document.getElementById(id).classList.toggle('on',i+1===n)})}
+  window.mostrarStep=mostrarStep;
+  window.setValor=function(v,btn){document.getElementById('recargaValor').value=v;document.querySelectorAll('.valores-rapidos button').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on')};
+  window.selMetodo=function(el){document.querySelectorAll('.metodo').forEach(function(m){m.classList.remove('selecionado')});el.classList.add('selecionado');metodo=el.getAttribute('data-metodo')};
+  window.copiar=function(num,btn){
+    var t=String(num).replace(/\D/g,'');
+    function ok(){if(btn){var o=btn.innerHTML;btn.innerHTML='✅';setTimeout(function(){btn.innerHTML=o},1500)}toast('Número copiado!')}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);ok()})}else{var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);ok()}
+  };
+  window.irPagamento=function(){var v=parseFloat(document.getElementById('recargaValor').value);if(!v||v<10){toast('Mínimo 10 MT',true);return}document.getElementById('recResumo').textContent='Vais pagar '+v+' MZN por '+(metodo==='emola'?'M-Mola':'M-Pesa')+'.';var lg=document.getElementById('recLogo');lg.style.display='block';lg.src=metodo==='emola'?'Assets/images/m-mola-logo.png':'Assets/images/m-pesa-logo.png';document.getElementById('recStatus').textContent='';mostrarStep(3)};
+  window.irConfirmar=function(){mostrarStep(3)};
+
+  window.pagarAgora=async function(){
+    var st=document.getElementById('recStatus'),btn=document.getElementById('btnEnviarRecarga'),vb=document.getElementById('btnVoltarRec');
+    var v=parseFloat(document.getElementById('recargaValor').value);
+    var tel=(document.getElementById('recTel').value||'').replace(/\D/g,'');
+    if(!v||v<10){st.textContent='❌ Mínimo 10 MT';return}
+    if(tel.length!==9){st.textContent='❌ Número inválido (9 dígitos)';return}
+    if(!uid||!userRef){st.textContent='❌ Faça login';return}
+    btn.disabled=true;vb.disabled=true;btn.textContent='⏳ A aguardar confirmação...';
+    st.textContent='📲 Pedido enviado. Confirma no telemóvel com o teu PIN.';
+    try{
+      var rr=await chamarUserAPI('ads_pagar',{valor:v,metodo:metodo,tel:tel},NMZ_PAG_API);
+      var ref=rr.ref,n=0;
+      while(rr.status==='pendente'&&n<40){
+        await new Promise(function(ok){setTimeout(ok,4000)});
+        rr=await chamarUserAPI('ads_pagamento',{ref:ref},NMZ_PAG_API);n++;
+      }
+      if(rr.status==='pago'){st.textContent='✅ Pagamento confirmado! Saldo AdSense creditado.';toast('+'+v+' MT no AdSense');setTimeout(function(){fecharRecarga()},1800)}
+      else if(rr.status==='falhou'){st.textContent='❌ Pagamento recusado ou cancelado.'}
+      else if(rr.status==='expirado'){st.textContent='❌ O pedido expirou. Tenta outra vez.'}
+      else if(rr.status==='divergente'){st.textContent='⚠️ O valor pago é diferente do pedido. Contacta o suporte.'}
+      else{st.textContent='⏳ Ainda a aguardar. Se já confirmaste, o saldo será creditado automaticamente em instantes.'}
+    }catch(e){console.error(e);st.textContent='❌ '+(e.message||'falha')}
+    finally{btn.disabled=false;vb.disabled=false;btn.textContent='📲 Pagar agora'}
+  };
+
+  function stInfo(s){s=(s||'pendente').toLowerCase();if(s==='ativo')return{cls:'ativo',txt:'No ar'};if(s==='esgotado')return{cls:'rejeitado',txt:'Esgotado'};if(s==='aprovado')return{cls:'aprovado',txt:'Aprovado'};if(s==='rejeitado')return{cls:'rejeitado',txt:'Rejeitado'};return{cls:'pendente',txt:'Em verificação'}}
+  function diaHoje(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function fmtDiaCurto(s){if(!s)return '';var p=String(s).split('-');return p.length===3?(p[2]+'/'+p[1]):s}
+  
+    /* ===== GRÁFICOS ===== */
+  function criarGrafico(canvasId, dados, tipo, cor){
+    var ctx = document.getElementById(canvasId);
+    if(!ctx) return;
+
+    if(window[canvasId + '_chart']){
+      window[canvasId + '_chart'].destroy();
+    }
+
+    var labels = dados.map(function(r){ return fmtDiaCurto(r.dia); });
+    var valores = dados.map(function(r){ return Number(r[tipo]) || 0; });
+
+    window[canvasId + '_chart'] = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: tipo === 'views' ? 'Visualizações' : 'Cliques',
+          data: valores,
+          backgroundColor: cor,
+          borderColor: cor.replace('0.8', '1'),
+          borderWidth: 2,
+          borderRadius: 8,
+          barPercentage: 0.6,
+          categoryPercentage: 0.8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: true,
+            labels: { color: '#EFF3F8', font: { size: 12, weight: 'bold' }, padding: 15 }
+          },
+          tooltip: {
+            backgroundColor: 'rgba(15, 28, 46, 0.95)',
+            titleColor: '#FFD966',
+            bodyColor: '#EFF3F8',
+            borderColor: cor,
+            borderWidth: 1,
+            padding: 12,
+            titleFont: { size: 13, weight: 'bold' },
+            bodyFont: { size: 14, weight: 'bold' },
+            callbacks: {
+              label: function(context) {
+                return (tipo === 'views' ? '👁 ' : '🖱 ') + context.parsed.y;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#A0AEC0', font: { size: 11, weight: '600' }, maxRotation: 45, minRotation: 0 },
+            grid: { display: false }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: '#A0AEC0', font: { size: 11, weight: '600' }, stepSize: 1, precision: 0 },
+            grid: { color: 'rgba(255,255,255,0.06)', drawBorder: false }
+          }
+        },
+        animation: { duration: 800, easing: 'easeOutQuart' }
+      }
+    });
+  }
+
+  function renderLista(arr){
+    var box = document.getElementById('lista');
+    if(!box) return;
+    if(!arr || !arr.length){
+      box.innerHTML = '<div class="empty">Ainda sem campanhas. Use + Criar campanha.</div>';
+      return;
+    }
+
+    arr = arr.slice().sort(function(a,b){ return String(b.criadoEm || '').localeCompare(String(a.criadoEm || '')); });
+
+    var html = '';
+    for(var i = 0; i < arr.length; i++){
+      var a = arr[i];
+      var st = stInfo(a.status);
+      var orc = a.orcamentoMT != null ? a.orcamentoMT : a.precoMT;
+      var gasto = Number(a.gastoMT) || 0;
+      var pct = orc > 0 ? Math.min(100, Math.round(gasto / orc * 100)) : 0;
+      var cid = a.id || a.codigoCampanha || '';
+      var noAr = a.status === 'aprovado' || a.status === 'ativo' || a.status === 'esgotado';
+      var chartViewsId = 'chart_views_' + i;
+      var chartClicksId = 'chart_clicks_' + i;
+
+      html += '<div class="ad-block">';
+      html += '<div class="head"><div class="nome">' + esc(a.nome || 'Campanha') + '</div><span class="status ' + st.cls + '">' + st.txt + '</span></div>';
+      html += '<div class="ad-meta">';
+      if(cid) html += '<div style="margin-bottom:4px">ID: <code style="color:#FFD966;font-size:.75rem;word-break:break-all">' + esc(cid) + '</code></div>';
+      html += (a.tipoCampanha === 'fixa' ? '📦 Fixa · ' + esc(a.planoNome || '') : '📊 Variável');
+      if(a.media) html += ' · <a href="' + esc(a.media) + '" target="_blank">Média</a>';
+      html += '<br>Orçamento: <strong style="color:#4cd964">' + (orc != null ? orc + ' MT' : '—') + '</strong> · 👁 ' + (a.views || 0) + ' · 🖱 ' + (a.clicks || 0) + '</div>';
+
+      if(noAr){
+        html += '<div class="prog"><div class="bl"><span>Progresso</span><span>' + gasto.toFixed(2) + ' / ' + orc + ' MT</span></div><div class="bar"><i style="width:' + pct + '%"></i></div>';
+        html += '<div class="bl" style="margin-top:4px"><span>Hoje 👁 ' + (a.viewsHoje || 0) + '</span><span>Hoje 🖱 ' + (a.clicksHoje || 0) + '</span></div></div>';
+        html += '<button type="button" class="btn-detalhe" data-stats="1" data-views="' + chartViewsId + '" data-clicks="' + chartClicksId + '" data-index="' + i + '">📈 Ver gráficos</button>';
+        html += '<div class="stats-box">';
+        html += '<h4>👁 Visualizações</h4>';
+        html += '<div class="chart-container"><canvas id="' + chartViewsId + '"></canvas></div>';
+        html += '<h4 style="margin-top:14px">🖱 Cliques</h4>';
+        html += '<div class="chart-container"><canvas id="' + chartClicksId + '"></canvas></div>';
+        html += '</div>';
+      }
+
+      if(a.status === 'aprovado'){
+        html += '<button type="button" class="btn btn-sm" data-act="' + esc(cid) + '" data-i="' + i + '">📣 Anunciar (entrar no ar)</button>';
+      }
+      html += '</div>';
+    }
+    box.innerHTML = html;
+
+    var acts = box.querySelectorAll('[data-act]');
+    for(var j = 0; j < acts.length; j++){
+      (function(btn){
+        btn.onclick = function(){
+          ativarCampanha(btn.getAttribute('data-act'), parseInt(btn.getAttribute('data-i'), 10));
+        };
+      })(acts[j]);
+    }
+
+    var sts = box.querySelectorAll('[data-stats]');
+    for(var k = 0; k < sts.length; k++){
+      (function(btn){
+        btn.onclick = function(){
+          var statsBox = btn.parentElement.querySelector('.stats-box');
+          var viewsId = btn.getAttribute('data-views');
+          var clicksId = btn.getAttribute('data-clicks');
+          var idx = parseInt(btn.getAttribute('data-index'), 10);
+          var campanha = arr[idx];
+
+          if(statsBox){
+            var visivel = statsBox.style.display === 'block';
+            statsBox.style.display = visivel ? 'none' : 'block';
+
+            if(!visivel){
+              var hist = Array.isArray(campanha.historicoDiario) ? campanha.historicoDiario.slice() : [];
+              var hoje = diaHoje();
+              var vh = Number(campanha.viewsHoje) || 0;
+              var ch = Number(campanha.clicksHoje) || 0;
+              var tem = false;
+              for(var h = 0; h < hist.length; h++){
+                if(hist[h].dia === hoje){
+                  hist[h].views = vh || hist[h].views || 0;
+                  hist[h].clicks = ch || hist[h].clicks || 0;
+                  tem = true;
+                  break;
+                }
+              }
+              if(!tem && (vh || ch)) hist.push({dia: hoje, views: vh, clicks: ch});
+              hist.sort(function(x,y){ return String(x.dia).localeCompare(String(y.dia)); });
+              if(hist.length > 7) hist = hist.slice(-7);
+
+              setTimeout(function(){
+                criarGrafico(viewsId, hist, 'views', 'rgba(59, 130, 246, 0.8)');
+                criarGrafico(clicksId, hist, 'clicks', 'rgba(255, 140, 0, 0.8)');
+              }, 80);
+            }
+          }
+        };
+      })(sts[k]);
+    }
+  }
+
+  window.ativarCampanha=function(id,index){
+    if(!userRef)return;
+    chamarUserAPI('ads_ativar',{id:id||'',index:(typeof index==='number'?index:-1)}).then(function(){toast('Campanha no ar!')}).catch(function(e){toast(e.message,true)});
+  };
+
+  window.enviar=function(tipo){
+    if(!userRef||!uid){toast('Faça login',true);return}
+    var item={tipoCampanha:tipo,status:'pendente',criadoEm:new Date().toISOString(),criadoEmMs:Date.now(),uid:uid,views:0,clicks:0,gastoMT:0};
+    if(tipo==='fixa'){
+      if(!planoSel){toast('Selecione um plano',true);return}
+      var nome=document.getElementById('f_nome').value.trim(),media=document.getElementById('f_media').value.trim(),redir=document.getElementById('f_redirect').value.trim();
+      if(!nome||!media||!redir){toast('Preencha os campos obrigatórios',true);return}
+      if(adsSaldo<planoSel.preco){toast('Saldo AdSense insuficiente. Recarregue.',true);return}
+      item.nome=nome;item.media=media;item.redirect=redir;item.descricao=document.getElementById('f_desc').value.trim();item.contacto=document.getElementById('f_contacto').value.trim();item.plano=planoSel.plano;item.planoNome=planoSel.nome;item.precoMT=planoSel.preco;item.orcamentoMT=planoSel.preco;item.precoUSD=parseFloat((planoSel.preco/TAXA).toFixed(2));
+    }else{
+      var orc=parseFloat(document.getElementById('v_orcamento').value),nome=document.getElementById('v_nome').value.trim(),media=document.getElementById('v_media').value.trim(),redir=document.getElementById('v_redirect').value.trim();
+      if(!orc||orc<10){toast('Orçamento mín. 10 MT',true);return}
+      if(!nome||!media||!redir){toast('Preencha os campos obrigatórios',true);return}
+      if(adsSaldo<orc){toast('Saldo AdSense insuficiente. Recarregue.',true);return}
+      item.nome=nome;item.media=media;item.redirect=redir;item.tipoMedia=document.getElementById('v_tipo').value;item.descricao=document.getElementById('v_desc').value.trim();item.contacto=document.getElementById('v_contacto').value.trim();item.orcamentoMT=orc;item.precoMT=orc;item.precoUSD=parseFloat((orc/TAXA).toFixed(2));item.precoViewMT=PV;item.precoClickMT=PC;
+    }
+    var pl={tipo:tipo,nome:item.nome,media:item.media,redirect:item.redirect,descricao:item.descricao,contacto:item.contacto};
+    if(tipo==='fixa')pl.plano=planoSel.plano;else{pl.orcamento=item.orcamentoMT;pl.tipoMedia=item.tipoMedia}
+    chamarUserAPI('ads_campanha',pl).then(function(r){toast('Campanha enviada! ID: '+r.id)}).catch(function(e){console.error(e);toast('Erro: '+(e.message||'falha'),true)});
+  };
+
+  function pintarUser(d){
+    d=d||{};adsSaldo=parseFloat(d.adsSaldo);if(isNaN(adsSaldo))adsSaldo=0;
+    var el=document.getElementById('adsSaldo');if(el)el.textContent=adsSaldo.toFixed(2)+' MT';
+    try{renderLista(Array.isArray(d.adsEnvios)?d.adsEnvios:[])}catch(err){console.error(err);mostrarErroLista('Erro ao listar campanhas',err.message||String(err))}
+  }
+
+  function arrancar(){
+    ligarUI();
+    var init=inicializarFirebase();
+    if(!init.ok){mostrarErroSaldo(init.erro);mostrarErroLista('Firebase não disponível',init.erro);return}
+    var timeoutId=setTimeout(function(){
+      var el=document.getElementById('adsSaldo'),box=document.getElementById('lista');
+      if(el&&String(el.textContent).indexOf('—')>=0)mostrarErroSaldo('O Firebase não respondeu em 12 segundos.');
+      if(box&&box.innerHTML.indexOf('A carregar')>=0)mostrarErroLista('Sem resposta do Firebase','O pedido demorou mais de 12 segundos.');
+    },12000);
+    try{
+      firebase.auth().onAuthStateChanged(function(user){
+        if(!user){clearTimeout(timeoutId);location.href='login.html';return}
+        uid=user.uid;userRef=firebase.firestore().collection('users').doc(uid);
+        userRef.get().then(function(doc){clearTimeout(timeoutId);pintarUser(doc.exists?doc.data():{})}).catch(function(e){clearTimeout(timeoutId);console.error('get',e);mostrarErroSaldo(e.message||String(e));mostrarErroLista('Erro ao ler o utilizador',e.message||String(e))});
+        userRef.onSnapshot(function(doc){pintarUser(doc.exists?doc.data():{})},function(err){console.error('snap',err);mostrarErroLista('Erro na sincronização',err.message||String(err))});
+      });
+    }catch(e){clearTimeout(timeoutId);console.error(e);mostrarErroSaldo(e.message||String(e));mostrarErroLista('Erro no login',e.message||String(e))}
+  }
+
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrancar);
+  else arrancar();
+})();
+</script>
+<script src="js/notificacoes.js"></script>
+<script src="js/assistente-widget.js" defer></script>
+</body>
+</html>

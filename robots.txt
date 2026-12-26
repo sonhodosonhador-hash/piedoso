@@ -1,0 +1,35 @@
+# robots.txt — NomarteMZ
+# https://nomartemz.com
+
+User-agent: *
+Allow: /
+
+# Páginas públicas e de conteúdo
+Allow: /sobre.html
+Allow: /piedoso-herminio.html
+Allow: /contacto.html
+Allow: /ganhos.html
+Allow: /dashboard.html
+Allow: /missoes.html
+Allow: /safari-match.html
+Allow: /chatmz.html
+Allow: /convite.html
+Allow: /saque.html
+Allow: /roleta.html
+Allow: /video-saque.html
+Allow: /ads.html
+Allow: /termos.html
+Allow: /privacidade.html
+Allow: /cookies.html
+
+# Admin e testes — não indexar
+Disallow: /admin.html
+Disallow: /teste-vast-hilltop.html
+Disallow: /chatmz-bot.html
+Disallow: /googleb34c86aa0910a770.html
+
+# Sitemap
+Sitemap: https://nomartemz.com/sitemap.xml
+
+Crawl-delay: 3
+Host: https://nomartemz.com

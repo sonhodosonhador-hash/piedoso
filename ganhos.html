@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NomarteMZ - + Ganhos</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#0F1C2E;color:#EFF3F8;min-height:100vh;padding-bottom:100px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,184,0,.12);position:sticky;top:0;background:rgba(15,28,46,.95);z-index:20}
+.back{width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:16px}
+.lead{color:#A0AEC0;font-size:.88rem;line-height:1.55;margin-bottom:16px}
+.slider{border-radius:20px;overflow:hidden;background:#16263d;border:1px solid rgba(255,255,255,.08);margin-bottom:16px;box-shadow:0 12px 36px rgba(0,0,0,.3)}
+.slides{display:flex;transition:transform .45s cubic-bezier(.22,.8,.28,1)}
+.slide{min-width:100%}
+.slide img{width:100%;height:175px;object-fit:cover;filter:brightness(.7);display:block}
+.slide-body{padding:16px}
+.tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#FFB800;background:rgba(255,184,0,.12);padding:4px 10px;border-radius:20px;margin-bottom:8px}
+.slide-body h2{font-size:1.08rem;font-weight:800;margin-bottom:8px}
+.slide-body p{font-size:.84rem;color:#B0B7C4;line-height:1.55;margin-bottom:14px}
+.slide-body a{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#FFB347,#FF8C00);color:#0A0C10;padding:10px 18px;border-radius:40px;font-weight:800;font-size:.82rem;text-decoration:none}
+.dots{display:flex;justify-content:center;gap:6px;padding:0 0 14px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.25);cursor:pointer;padding:0}
+.dots button.on{background:#FFB800;width:18px;border-radius:6px}
+.nav-ar{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:space-between;padding:0 8px;pointer-events:none}
+.nav-ar button{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer}
+.slider-wrap{position:relative}
+.qcard{display:flex;align-items:center;gap:12px;background:#16263d;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:inherit}
+.qcard .ic{font-size:1.4rem;width:36px;text-align:center}
+.qcard h4{font-size:.9rem;margin:0 0 2px}.qcard p{font-size:.72rem;color:#8892a4;margin:0}
+.qcard .ar{margin-left:auto;color:#FFB800}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#16263d;display:flex;padding:10px 4px 12px;border-top:1px solid rgba(255,255,255,.06)}
+.bottom-nav button{flex:1;background:none;border:none;color:#cfd8e3;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font-weight:600;cursor:pointer;font-family:inherit;border-radius:10px}
+.bottom-nav button .bn-icon{font-size:1.2rem}.bottom-nav button .bn-label{font-size:.62rem}
+.bottom-nav button.bn-active{color:#FFB800;background:rgba(255,184,0,.1)}
+</style>
+</head>
+<body>
+<div class="top"><button class="back" onclick="history.back()">←</button><strong>➕ Ganhos</strong></div>
+<div class="wrap">
+  <p class="lead">Formas extra de aumentar o saldo. Deslize para ver cada opção.</p>
+
+  <div class="slider-wrap">
+  <div class="slider">
+    <div class="slides" id="slides">
+      <!-- Roleta -->
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1596838132731-3301c3fd4310?w=800&q=80" alt="Roleta" loading="lazy">
+        <div class="slide-body">
+          <span class="tag">Jogos</span>
+          <h2>🎡 Roleta Diária</h2>
+          <p>Gire uma vez por dia de graça (ou compre giros). Pode sair +1 giro, Dobrar 24h, bilhete, missão especial ou 100 MT.</p>
+          <a href="roleta.html">Abrir roleta →</a>
+        </div>
+      </div>
+      <!-- Sorteio -->
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800&q=80" alt="Sorteio" loading="lazy">
+        <div class="slide-body">
+          <span class="tag">Semanal</span>
+          <h2>🎫 Sorteio Semanal</h2>
+          <p>Compre bilhetes a 10 MT. Todo domingo há 3 vencedores: 500 MT, 200 MT e 100 MT. Também pode ganhar bilhete na roleta.</p>
+          <a href="sorteio-semanal.html">Ver sorteio →</a>
+        </div>
+      </div>
+      <!-- Missão -->
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80" alt="Missão" loading="lazy">
+        <div class="slide-body">
+          <span class="tag">Desafio</span>
+          <h2>🎯 Missão Especial</h2>
+          <p>Desbloqueada na roleta. Em 48 horas complete os objetivos e receba 200 MT. Independente do sistema de convites.</p>
+          <a href="missao-especial.html">Ver missão →</a>
+        </div>
+      </div>
+      <!-- Convite / Referência (independente) -->
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80" alt="Convites" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80'">
+        <div class="slide-body">
+          <span class="tag">Indicação</span>
+          <h2>🤝 Convidar amigos</h2>
+          <p>
+            Partilhe o seu <strong>código</strong> ou <strong>link de convite</strong>.
+            Quando o amigo criar conta e sacar, você ganha <strong>50 MT</strong> em cada um dos
+            <strong>3 primeiros saques</strong> dele (até 150 MT por amigo).
+            Sistema independente — não faz parte da missão especial.
+          </p>
+          <a href="convite.html">Meu código e link →</a>
+        </div>
+      </div>
+      <!-- Histórico -->
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80" alt="Histórico" loading="lazy">
+        <div class="slide-body">
+          <span class="tag">Conta</span>
+          <h2>📜 Histórico de ganhos</h2>
+          <p>Veja movimentos de dinheiro, compras de giros e entradas com x2 quando o Dobrar 24h está ativo.</p>
+          <a href="historico-ganhos.html">Abrir histórico →</a>
+        </div>
+      </div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="nav-ar">
+    <button type="button" id="prev">‹</button>
+    <button type="button" id="next">›</button>
+  </div>
+  </div>
+
+  <a class="qcard" href="roleta.html"><div class="ic">🎡</div><div><h4>Roleta</h4><p>Giro grátis e prémios</p></div><div class="ar">→</div></a>
+  <a class="qcard" href="sorteio-semanal.html"><div class="ic">🎫</div><div><h4>Sorteio</h4><p>Até 500 MT</p></div><div class="ar">→</div></a>
+  <a class="qcard" href="missao-especial.html"><div class="ic">🎯</div><div><h4>Missão Especial</h4><p>Desafio 48h</p></div><div class="ar">→</div></a>
+  <a class="qcard" href="convite.html"><div class="ic">🤝</div><div><h4>Convidar amigos</h4><p>Código · link · 50 MT × 3 saques</p></div><div class="ar">→</div></a>
+  <a class="qcard" href="historico-ganhos.html"><div class="ic">📜</div><div><h4>Histórico</h4><p>Movimentos e x2</p></div><div class="ar">→</div></a>
+</div>
+
+<nav class="bottom-nav">
+  <button onclick="location.href='dashboard.html'"><span class="bn-icon">📋</span><span class="bn-label">Tarefas</span></button>
+  <button class="bn-active" onclick="location.href='ganhos.html'"><span class="bn-icon">➕</span><span class="bn-label">Ganhos</span></button>
+  <button onclick="location.href='ads.html'"><span class="bn-icon">📢</span><span class="bn-label">Ads</span></button>
+  <button onclick="location.href='chatmz.html'"><span class="bn-icon">💬</span><span class="bn-label">ChatMZ</span></button>
+  <button onclick="location.href='perfil.html'"><span class="bn-icon">👤</span><span class="bn-label">Perfil</span></button>
+</nav>
+
+<script>
+(function(){
+  var slides=document.getElementById('slides'), n=slides.children.length, i=0, dots=document.getElementById('dots');
+  for(var d=0;d<n;d++){var b=document.createElement('button');b.type='button';if(d===0)b.className='on';
+    (function(x){b.onclick=function(){go(x)}})(d);dots.appendChild(b);}
+  function go(x){i=(x+n)%n;slides.style.transform='translateX('+(-i*100)+'%)';
+    [].forEach.call(dots.children,function(b,j){b.className=j===i?'on':''});}
+  document.getElementById('prev').onclick=function(){go(i-1)};
+  document.getElementById('next').onclick=function(){go(i+1)};
+  setInterval(function(){go(i+1)},6500);
+  var x0=null;
+  slides.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  slides.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null},{passive:true});
+})();
+</script>
+<script src="js/notificacoes.js"></script>
+<script src="js/assistente-widget.js" defer></script>
+</body>
+</html>

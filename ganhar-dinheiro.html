@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>👀 Dá-me 1 minuto</title>
+    <meta name="description" content="Dá-me 1 minuto da tua vida. Se não gostares, voltas.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a12;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px 110px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===== FUNDO COM BRILHO ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 30%, rgba(255,215,0,0.18), transparent 55%),
+                radial-gradient(circle at 80% 90%, rgba(255,107,53,0.12), transparent 50%),
+                #0a0a12;
+            z-index: -1;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="1" fill="%23ffd700" opacity="0.12"/></svg>');
+            opacity: 0.6;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ===== MARCA D'ÁGUA (CANTO SUPERIOR ESQUERDO) ===== */
+        .marca-dagua {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(10,10,18,0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,215,0,0.35);
+            border-radius: 30px;
+            padding: 7px 14px 7px 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #ffd700;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+            pointer-events: none;
+            user-select: none;
+        }
+        .marca-dagua .logo {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: #0a0a12;
+            flex-shrink: 0;
+        }
+        .marca-dagua .txt { line-height: 1; }
+        .marca-dagua .txt strong { color: #fff; display: block; font-size: 0.68rem; margin-bottom: 2px; }
+        .marca-dagua .txt span { color: #8892a4; font-size: 0.55rem; letter-spacing: 0.5px; }
+
+        /* ===== CONTEÚDO ===== */
+        .wrap {
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Selo */
+        .selo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,215,0,0.1);
+            border: 1px solid rgba(255,215,0,0.35);
+            color: #ffd700;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 7px 18px;
+            border-radius: 30px;
+            margin-bottom: 28px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            animation: pulseSelo 2.5s ease-in-out infinite;
+        }
+        @keyframes pulseSelo {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.35); }
+            50% { box-shadow: 0 0 0 10px rgba(255,215,0,0); }
+        }
+
+        /* Ícone principal */
+        .icone-grande {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            display: block;
+            animation: flutuar 3s ease-in-out infinite;
+            filter: drop-shadow(0 8px 24px rgba(255,180,0,0.4));
+        }
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Título */
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 900;
+            line-height: 1.2;
+            color: #fff;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        h1 .destaque {
+            background: linear-gradient(135deg, #ffd700, #ff6b35);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        /* Subtítulo */
+        .sub {
+            font-size: 1rem;
+            color: #b0b8c8;
+            line-height: 1.65;
+            margin-bottom: 36px;
+        }
+        .sub strong { color: #fff; }
+
+        /* Botão principal */
+        .btn-misterio {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #0a0a12;
+            font-weight: 900;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 60px;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 12px 40px rgba(255,140,0,0.5);
+            transition: 0.3s;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            animation: pulseBtn 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-misterio::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: brilhar 3s ease-in-out infinite;
+        }
+        @keyframes brilhar {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+        .btn-misterio:active { transform: scale(0.96); }
+        .btn-misterio svg { width: 22px; height: 22px; fill: #0a0a12; }
+
+        @keyframes pulseBtn {
+            0%, 100% { box-shadow: 0 12px 40px rgba(255,140,0,0.5); }
+            50% { box-shadow: 0 12px 55px rgba(255,140,0,0.9); }
+        }
+
+        /* Micro-texto */
+        .micro {
+            font-size: 0.75rem;
+            color: #718096;
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            line-height: 1.5;
+        }
+        .micro::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4cd964;
+            box-shadow: 0 0 10px rgba(76,217,100,1);
+            animation: pulseDot 1.5s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.3); }
+        }
+
+        /* ===== MODO ANÚNCIO (vindo do jogo) ===== */
+        .barra-jogo {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            background: rgba(10,10,18,0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,215,0,0.2);
+            padding: 14px 16px;
+            text-align: center;
+        }
+        .barra-jogo.ativo { display: block; }
+        .barra-jogo .timer-label {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .barra-jogo .timer-num {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: #ffd700;
+            font-variant-numeric: tabular-nums;
+        }
+        .barra-jogo .aviso {
+            font-size: 0.72rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+        .btn-continuar-jogo {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+            margin: 18px auto 0;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            color: #fff;
+            cursor: pointer;
+            opacity: 0.35;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+        .btn-continuar-jogo.liberado {
+            opacity: 1;
+            pointer-events: auto;
+            box-shadow: 0 8px 24px rgba(46,204,113,0.4);
+        }
+        .msg-ad-ok {
+            display: none;
+            color: #2ecc71;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+        .msg-ad-ok.visible { display: block; }
+
+        /* Com barra de jogo ativa, empurrar conteúdo */
+        body.modo-jogo {
+            padding-top: 150px;
+        }
+        body.modo-jogo .marca-dagua {
+            top: 130px;
+        }
+
+        /* Barra fixa */
+        .barra-fixa {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10,10,18,0.97);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255,215,0,0.25);
+            padding: 12px 16px;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+        }
+        .barra-fixa .btn-fixo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 420px;
+            padding: 16px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #0a0a12;
+            font-weight: 900;
+            font-size: 0.95rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 6px 24px rgba(255,140,0,0.4);
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== MARCA D'ÁGUA ===== -->
+    <div class="marca-dagua">
+        <div class="logo">📢</div>
+        <div class="txt">
+            <strong>PUBLICIDADE</strong>
+            <span>NomarteMZ Ads</span>
+        </div>
+    </div>
+
+    <!-- ===== BARRA DO JOGO ===== -->
+    <div class="barra-jogo" id="barraJogo">
+        <div class="timer-label">ANÚNCIO · Lê com atenção</div>
+        <div class="timer-num" id="timerJogo">0:30</div>
+        <div class="aviso">É obrigatório aguardar para voltar ao jogo.</div>
+        <div class="msg-ad-ok" id="msgAdOk">✅ Podes voltar ao jogo!</div>
+        <button type="button" class="btn-continuar-jogo" id="btnContinuarJogo">Continuar a jogar</button>
+    </div>
+
+    <!-- ===== CONTEÚDO ===== -->
+    <div class="wrap">
+
+        <span class="selo">🇲🇿 1 minuto</span>
+
+        <span class="icone-grande">👀</span>
+
+        <h1>Dá-me <span class="destaque">1 minuto</span> da tua vida</h1>
+
+        <p class="sub">
+            Vou mostrar-te o que está a mudar a vida de muitos moçambicanos.<br>
+            <strong>Se não gostares, voltas à tua vida normalmente.</strong>
+        </p>
+
+        <a id="btnSaiba" class="btn-misterio" href="https://safa-match.netlify.app/" target="_blank" rel="noopener">
+            👀 MOSTRAR-ME
+        </a>
+
+        <div class="micro">
+            Sem compromisso. Só 1 minuto.
+        </div>
+
+    </div>
+
+    <!-- ===== BARRA FIXA ===== -->
+    <div class="barra-fixa">
+        <a id="btnSaibaFixo" class="btn-fixo" href="https://safa-match.netlify.app/" target="_blank" rel="noopener">
+            👀 MOSTRAR-ME
+        </a>
+    </div>
+
+    <script>
+        // ============================================================
+        // URL DO PRÓXIMO PASSO
+        // ============================================================
+        var URL_PROXIMO = 'https://safa-match.netlify.app/';
+        document.getElementById('btnSaiba').href = URL_PROXIMO;
+        document.getElementById('btnSaibaFixo').href = URL_PROXIMO;
+
+        // ============================================================
+        // DETEÇÃO DE ORIGEM
+        // from=game / safari  → Safari Match
+        // from=fruit / fruit_merge → FruitMergeMZ
+        // sem from → link direto (blog, etc.) → NÃO conta timer
+        // ============================================================
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var from = (params.get('from') || '').toLowerCase();
+            var nivel = params.get('nivel') || localStorage.getItem('safariNivelAtual') || '1';
+
+            // Verifica se veio de um jogo
+            var veioDoJogo = (from === 'game' || from === 'safari' || from === 'fruit' || from === 'fruit_merge');
+            if (!veioDoJogo) {
+                // Não veio de jogo → sem timer, sem botão continuar
+                console.log('👀 Acesso direto — sem timer');
+                return;
+            }
+
+            // Ativou modo jogo
+            document.body.classList.add('modo-jogo');
+
+            var TEMPO = 30;
+            var rest = TEMPO;
+            var barra = document.getElementById('barraJogo');
+            var timerEl = document.getElementById('timerJogo');
+            var btn = document.getElementById('btnContinuarJogo');
+            var msg = document.getElementById('msgAdOk');
+            if (!barra || !btn) return;
+
+            barra.classList.add('ativo');
+            btn.style.display = 'block';
+
+            function fmt(s) {
+                return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+            }
+            timerEl.textContent = fmt(TEMPO);
+
+            var iv = setInterval(function () {
+                rest--;
+                if (rest <= 0) {
+                    clearInterval(iv);
+                    timerEl.textContent = 'OK';
+                    if (msg) msg.classList.add('visible');
+                    btn.classList.add('liberado');
+                    return;
+                }
+                timerEl.textContent = fmt(rest);
+            }, 1000);
+
+            // Botão continuar → volta ao jogo correto
+            btn.onclick = function () {
+                if (!btn.classList.contains('liberado')) return;
+
+                if (from === 'fruit' || from === 'fruit_merge') {
+                    // Volta ao FruitMergeMZ
+                    localStorage.setItem('fruitMergeNivel', String(nivel));
+                    window.location.href = 'https://fruitmerge.nomarte.workers.dev/levels.html?nivel=' + encodeURIComponent(nivel);
+                } else {
+                    // Volta ao Safari Match
+                    localStorage.setItem('safariNivelAtual', String(nivel));
+                    window.location.href = 'https://safari-match.nomarte.workers.dev/game.html?nivel=' + encodeURIComponent(nivel);
+                }
+            };
+        })();
+    </script>
+
+</body>
+</html>

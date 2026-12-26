@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Checkout - Manual de Frangos</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:Poppins,system-ui,sans-serif;background:#0f0f17;color:#e2e8f0;min-height:100vh;padding:16px;padding-bottom:48px}
+.wrap{max-width:440px;margin:0 auto}
+.back{display:inline-block;color:#94a3b8;text-decoration:none;font-size:.8rem;font-weight:600;margin-bottom:12px}
+.logo{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:800;color:#c4d0ff;margin-bottom:4px}
+.logo span{color:#eab308}
+.sub{color:#94a3b8;font-size:.8rem;margin-bottom:14px}
+.aviso{background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.35);border-radius:14px;padding:12px;font-size:.76rem;line-height:1.5;color:#fde68a;margin-bottom:14px}
+.card{background:#16161f;border:1px solid #2a2a3a;border-radius:16px;padding:16px;margin-bottom:12px}
+.card h2{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:#64748b;margin-bottom:10px}
+.cards-preco{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card-preco{padding:14px 10px;border-radius:12px;border:1.5px solid #2a2a3a;background:#1a1a24;text-align:center;cursor:pointer}
+.card-preco.selecionado{border-color:#eab308;box-shadow:0 0 0 1px rgba(234,179,8,.3)}
+.card-preco .rotulo{font-size:.65rem;font-weight:700;color:#94a3b8;margin-bottom:4px}
+.card-preco .preco{font-size:1.2rem;font-weight:800;color:#eab308}
+.card-preco .preco .riscado{text-decoration:line-through;opacity:.5;font-size:.75rem;margin-right:4px;color:#94a3b8}
+.card-preco.destaque .preco{color:#4cd964}
+.metodos{display:flex;gap:8px}
+.metodo{flex:1;padding:12px;border-radius:12px;border:1.5px solid #2a2a3a;text-align:center;cursor:pointer;font-size:.75rem;font-weight:700}
+.metodo.selecionado{border-color:#4cd964;background:rgba(76,217,100,.1);color:#4cd964}
+.numero{font-size:1.5rem;font-weight:900;color:#eab308;letter-spacing:1px;margin:8px 0}
+.titular{font-size:.8rem;color:#cbd5e1}
+label{display:block;font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#64748b;margin:10px 0 5px}
+input{width:100%;padding:12px;border-radius:12px;border:1.5px solid #2a2a3a;background:#0f0f17;color:#fff;font-size:.95rem;font-family:inherit}
+input:focus{outline:none;border-color:#eab308}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#eab308,#f59e0b);color:#0f0f17;font-weight:800;font-size:.9rem;cursor:pointer;margin-top:14px;font-family:inherit}
+.btn:disabled{opacity:.5}
+.btn-copiar{width:100%;padding:10px;margin-top:8px;border-radius:10px;border:1px solid #4cd964;background:rgba(76,217,100,.12);color:#4cd964;font-weight:700;font-size:.8rem;cursor:pointer}
+.status{margin-top:12px;padding:12px;border-radius:12px;font-size:.8rem;display:none;line-height:1.4}
+.status.visible{display:block}
+.status.erro{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fca5a5}
+.status.ok{background:rgba(76,217,100,.12);border:1px solid rgba(76,217,100,.35);color:#4cd964}
+.status.load{background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.3);color:#93c5fd}
+.sucesso{display:none;text-align:center;padding:28px 12px}
+.sucesso h2{color:#4cd964;margin-bottom:10px}
+.sucesso p{color:#94a3b8;font-size:.85rem;line-height:1.5;margin-bottom:16px}
+.sucesso a{display:inline-block;padding:12px 18px;border-radius:12px;background:#4cd964;color:#0a1a0e;font-weight:800;text-decoration:none}
+.dica{font-size:.68rem;color:#64748b;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap" id="principal">
+  <a class="back" href="javascript:history.back()">← Voltar</a>
+  <div class="logo">🐔 <span>Manual de Frangos</span> de Corte</div>
+  <p class="sub">Checkout · pagamento manual (API em manutenção)</p>
+  <div class="aviso"><strong>⚠️ Sistema temporário:</strong> envia o valor ao agente oficial e regista o <strong>ID da transação</strong>. A equipa verifica e libera o acesso.</div>
+  <div class="card"><h2>1. Preço</h2><div class="cards-preco" id="precos">
+<div class="card-preco destaque selecionado" data-preco="99" onclick="selPreco(this)"><div class="rotulo">✅ Oferta</div><div class="preco">99 MZN</div></div>
+<div class="card-preco" data-preco="99" onclick="selPreco(this)"><div class="rotulo">Normal</div><div class="preco">99 MZN</div></div></div></div>
+  <div class="card"><h2>2. Método</h2><div class="metodos">
+      <div class="metodo selecionado" data-m="mpesa" onclick="selMetodo(this)">📱 M-Pesa</div>
+      <div class="metodo" data-m="emola" onclick="selMetodo(this)">📱 M-Mola</div>
+  </div></div>
+  <div class="card"><h2>3. Envia o pagamento</h2>
+    <div style="text-align:center">
+      <div class="titular" id="titular">Piedoso Isaías Hermínio</div>
+      <div class="numero" id="numero">84 613 3589</div>
+      <div style="color:#eab308;font-weight:700;font-size:.85rem" id="metodoNome">M-Pesa</div>
+      <div style="margin-top:8px;font-size:.9rem">Valor: <strong id="valorLabel" style="color:#4cd964">99 MT</strong></div>
+      <button type="button" class="btn-copiar" onclick="copiar()">📋 Copiar número</button>
+    </div>
+  </div>
+  <div class="card"><h2>4. Confirmação</h2>
+    <label>ID NomarteMZ (opcional)</label>
+    <input id="idNomarte" type="text" placeholder="O teu ID no perfil" maxlength="20">
+    <label>Número de onde enviaste</label>
+    <input id="telefone" type="tel" maxlength="9" placeholder="84xxxxxxx" inputmode="numeric">
+    <label>ID da transação</label>
+    <input id="codigo" type="text" placeholder="Ex: DIL6LNW1BVW" autocomplete="off">
+    <div class="dica" id="dica">M-Pesa: formato DI… (ex. DIL6LNW1BVW)</div>
+    <button type="button" class="btn" id="btn" onclick="enviar()">📤 Registar pedido</button>
+    <div class="status" id="status"></div>
+  </div>
+</div>
+<div class="wrap sucesso" id="sucesso">
+  <h2>✅ Pedido registado</h2>
+  <p>Recebemos o teu pedido.<br>Após verificação do pagamento, a equipa envia o acesso.<br><br>Ref: <strong id="refOk">—</strong></p>
+  <a href="anuncio-texto2.html">Voltar</a>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+var PRODUTO = {id:'manual_frangos',nome:'Manual de Frangos de Corte',refPrefix:'FRG-'};
+var preco = 99;
+var metodo = 'mpesa';
+var METODOS = {
+  mpesa: { nome:'M-Pesa', numero:'84 613 3589', limpo:'846133589', padrao:/^DI[A-Z0-9]{9}$/i, exemplo:'DIL6LNW1BVW' },
+  emola: { nome:'M-Mola', numero:'86 223 7687', limpo:'862237687', padrao:/^PP\d{6}\.\d{4}\.[A-Z0-9]{6}$/i, exemplo:'PP260924.1745.D29634' }
+};
+firebase.initializeApp({
+  apiKey:"AIzaSyDarJP3MngONYBSfXbt8JeT4e4aUXEWFIo",
+  authDomain:"nomartemz.firebaseapp.com",
+  projectId:"nomartemz",
+  storageBucket:"nomartemz.firebasestorage.app",
+  messagingSenderId:"1018600526778",
+  appId:"1:1018600526778:web:ef96916cbe30dbcb8f4383"
+});
+var db = firebase.firestore();
+function selPreco(el) {
+  document.querySelectorAll('.card-preco').forEach(function(c){c.classList.remove('selecionado')});
+  el.classList.add('selecionado');
+  preco = parseInt(el.dataset.preco, 10);
+  document.getElementById('valorLabel').textContent = preco + ' MT';
+}
+function selMetodo(el) {
+  document.querySelectorAll('.metodo').forEach(function(m){m.classList.remove('selecionado')});
+  el.classList.add('selecionado');
+  metodo = el.dataset.m;
+  var m = METODOS[metodo];
+  document.getElementById('numero').textContent = m.numero;
+  document.getElementById('metodoNome').textContent = m.nome;
+  document.getElementById('dica').textContent = m.nome + ': ex. ' + m.exemplo;
+  document.getElementById('codigo').placeholder = 'Ex: ' + m.exemplo;
+}
+function copiar() {
+  var n = METODOS[metodo].limpo;
+  if (navigator.clipboard) navigator.clipboard.writeText(n); else prompt('Copia:', n);
+}
+function status(msg, tipo) {
+  var el = document.getElementById('status');
+  el.className = 'status visible ' + tipo;
+  el.textContent = msg;
+}
+document.getElementById('telefone').oninput = function(){ this.value = this.value.replace(/\D/g,'').slice(0,9); };
+document.getElementById('codigo').oninput = function(){ this.value = this.value.toUpperCase().replace(/[^A-Z0-9.]/g,''); };
+async function enviar() {
+  var tel = document.getElementById('telefone').value.trim();
+  var cod = document.getElementById('codigo').value.trim().toUpperCase();
+  var idn = document.getElementById('idNomarte').value.trim();
+  var m = METODOS[metodo];
+  var btn = document.getElementById('btn');
+  if (tel.length !== 9) { status('❌ Número inválido (9 dígitos)', 'erro'); return; }
+  if (!m.padrao.test(cod)) { status('❌ ID inválido. Ex: ' + m.exemplo, 'erro'); return; }
+  btn.disabled = true; btn.textContent = '⏳ A registar...'; status('🔄 A guardar pedido...', 'load');
+  var ref = PRODUTO.refPrefix + Date.now() + '-' + Math.random().toString(36).substr(2,6);
+  var dados = {
+    tipo: 'material', produto: PRODUTO.id, produtoNome: PRODUTO.nome, valor: preco, moeda: 'MZN',
+    metodo: metodo, telefoneOrigem: '+258'+tel, codigoTransacao: cod, idNomarte: idn || null,
+    reference: ref, status: 'pendente_verificacao', pagamentoManual: true, jogo: 'safari_match',
+    criadoEm: new Date().toISOString()
+  };
+  try {
+    var idRef = db.collection('ids_usados_material').doc(cod);
+    if ((await idRef.get()).exists) {
+      status('❌ Este ID já foi registado.', 'erro');
+      btn.disabled = false; btn.textContent = '📤 Registar pedido'; return;
+    }
+    await idRef.set({ usadoEm: new Date().toISOString(), reference: ref, produto: PRODUTO.id });
+    await db.collection('pedidos_material').doc(ref).set(dados);
+    document.getElementById('principal').style.display = 'none';
+    document.getElementById('sucesso').style.display = 'block';
+    document.getElementById('refOk').textContent = ref;
+  } catch (e) {
+    status('❌ ' + (e.message || e), 'erro');
+    btn.disabled = false; btn.textContent = '📤 Registar pedido';
+  }
+}
+</script>
+</body>
+</html>

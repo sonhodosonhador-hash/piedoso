@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Olabet - Freebet 200MT</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      background: #0a2e1a;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 0;
+    }
+    .olabet-banner {
+      max-width: 340px;
+      width: 100%;
+      background: linear-gradient(135deg, #0a2e1a 0%, #063d1f 50%, #0a2e1a 100%);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: none;
+      border: 2px solid #00c853;
+      position: relative;
+    }
+    .banner-header {
+      background: #00c853;
+      color: #003d1a;
+      text-align: center;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .banner-body {
+      padding: 18px 16px 16px;
+      text-align: center;
+      color: white;
+    }
+    .banner-img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 10px;
+      margin: 0 auto 14px;
+      display: block;
+      border: none;
+      outline: none;
+    }
+    .logo-text {
+      font-size: 26px;
+      font-weight: 900;
+      color: #00e676;
+      margin-bottom: 8px;
+      text-shadow: 0 0 12px rgba(0,200,83,0.4);
+      letter-spacing: 1px;
+    }
+    .bonus-main {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .bonus-main span {
+      color: #ffeb3b;
+      font-size: 24px;
+      display: block;
+      margin-top: 4px;
+    }
+    .bonus-sub {
+      font-size: 13px;
+      color: #b2dfdb;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(90deg, #00c853, #00e676);
+      color: #003d1a;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 13px 32px;
+      border-radius: 30px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 15px rgba(0,200,83,0.4);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+    .cta-button:active {
+      transform: scale(0.97);
+    }
+    .banner-footer {
+      background: rgba(0,0,0,0.35);
+      padding: 8px;
+      text-align: center;
+      font-size: 11px;
+      color: #999;
+    }
+    .timer-box {
+      text-align: center;
+      background: rgba(0,0,0,0.35);
+      border-radius: 12px;
+      padding: 10px;
+      margin: 14px 16px 0;
+      border: 1px solid rgba(255,255,255,0.06);
+      display: none;
+    }
+    .timer-box .label {
+      font-size: 0.65rem;
+      color: #8892a4;
+      margin-bottom: 3px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .timer-box .num {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #00e676;
+      font-variant-numeric: tabular-nums;
+    }
+    .msg-ok {
+      display: none;
+      text-align: center;
+      color: #4cd964;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin: 8px 16px 0;
+    }
+    .msg-ok.visible { display: block; }
+    .btn-go {
+      width: calc(100% - 32px);
+      margin: 10px 16px 14px;
+      padding: 12px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: linear-gradient(90deg, #4cd964, #2d6a4f);
+      color: #fff;
+      opacity: 0.3;
+      pointer-events: none;
+      transition: 0.3s;
+      display: none;
+      font-family: inherit;
+    }
+    .btn-go.liberado {
+      opacity: 1;
+      pointer-events: auto;
+      box-shadow: 0 6px 20px rgba(76,217,100,0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="olabet-banner">
+    <div class="banner-header">
+      PUBLICIDADE ads
+    </div>
+    <div class="banner-body">
+      <div class="logo-text">OLABET</div>
+      <img class="banner-img" src="images/Olabet_Freebet-Duza_Promotion-Banner_11.09.24_POR.webp" alt="Olabet Freebet 200MT" onerror="this.style.display='none'">
+      <div class="bonus-main">
+        RECEBA  NO PRIMEIRO DEPÓSITO 
+        <span>200 MT</span>
+      </div>
+      <div class="bonus-sub">
+        Para utilizar em qualquer<br>mercado desportivo
+      </div>
+      <button class="cta-button" id="btnBet" type="button">
+        APOSTE AGORA
+      </button>
+    </div>
+
+    <div class="timer-box" id="timerBox">
+      <div class="label">Leitura obrigatória</div>
+      <div class="num" id="timer">0:30</div>
+    </div>
+    <div class="msg-ok" id="msgOk">✅ Podes voltar ao jogo</div>
+    <button class="btn-go" id="btnGo" type="button">Continuar a jogar</button>
+
+    <div class="banner-footer">
+      18+ | Jogue com responsabilidade | T&C aplicam-se
+    </div>
+  </div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+var TEMPO = 30;
+var LINK_AFILIADO = 'https://tracking.olabet.co.mz/C.ashx?btag=a_6161b_1c_&affid=5870&siteid=6161&adid=1&c=';
+var PRECO_VIEW = 0.10;
+var PRECO_CLICK = 2.00;
+
+try {
+  if (!firebase.apps.length) {
+    firebase.initializeApp({
+      apiKey: "AIzaSyDarJP3MngONYBSfXbt8JeT4e4aUXEWFIo",
+      authDomain: "nomartemz.firebaseapp.com",
+      projectId: "nomartemz",
+      storageBucket: "nomartemz.firebasestorage.app",
+      messagingSenderId: "1018600526778",
+      appId: "1:1018600526778:web:ef96916cbe30dbcb8f4383"
+    });
+  }
+} catch (e) {}
+var db = firebase.firestore();
+
+var params = new URLSearchParams(location.search);
+var nivel = params.get('nivel') || localStorage.getItem('safariNivelAtual') || '1';
+var CAMPAIGN_ID = (params.get('id') || params.get('campaign') || 'i0WLzKHpaDnHq3VxqSLS').trim();
+
+var from = (params.get('from') || '').toLowerCase();
+var dentroDoJogo = (from === 'game' || from === 'fruit' || from === 'fruit_merge' || from === 'safari' || from === 'safari-ingame');
+
+var rest = TEMPO;
+var timerEl = document.getElementById('timer');
+var btn = document.getElementById('btnGo');
+var clickFeito = false;
+
+function fmt(s){ return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+if (timerEl) timerEl.textContent = fmt(TEMPO);
+
+function diaHoje() {
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function registarEvento(tipo) {
+  if (!CAMPAIGN_ID) return Promise.resolve();
+  var ref = db.collection('ads_submissions').doc(CAMPAIGN_ID);
+  return ref.get().then(function (snap) {
+    if (!snap.exists) return;
+    var d = snap.data() || {};
+    var orc = Number(d.orcamentoMT != null ? d.orcamentoMT : d.precoMT) || 0;
+    var gasto = Number(d.gastoMT) || 0;
+    if (orc > 0 && gasto >= orc) return;
+
+    var hoje = diaHoje();
+    var views = Number(d.views) || 0;
+    var clicks = Number(d.clicks) || 0;
+    var viewsHoje = Number(d.viewsHoje) || 0;
+    var clicksHoje = Number(d.clicksHoje) || 0;
+    var diaStats = d.diaStats || '';
+    var hist = Array.isArray(d.historicoDiario) ? d.historicoDiario.slice() : [];
+
+    if (diaStats && diaStats !== hoje) {
+      viewsHoje = 0;
+      clicksHoje = 0;
+    }
+
+    var custo = tipo === 'click' ? PRECO_CLICK : PRECO_VIEW;
+    if (tipo === 'view') { views++; viewsHoje++; }
+    if (tipo === 'click') { clicks++; clicksHoje++; }
+    var novoGasto = orc > 0 ? Math.min(orc, gasto + custo) : (gasto + custo);
+
+    var found = false;
+    for (var i = 0; i < hist.length; i++) {
+      if (hist[i].dia === hoje) {
+        hist[i].views = viewsHoje;
+        hist[i].clicks = clicksHoje;
+        found = true;
+        break;
+      }
+    }
+    if (!found) hist.push({ dia: hoje, views: viewsHoje, clicks: clicksHoje });
+    if (hist.length > 60) hist = hist.slice(-60);
+
+    var updates = {
+      views: views,
+      clicks: clicks,
+      viewsHoje: viewsHoje,
+      clicksHoje: clicksHoje,
+      diaStats: hoje,
+      historicoDiario: hist,
+      gastoMT: novoGasto,
+      ultimoEventoEm: new Date().toISOString(),
+      ultimoEventoTipo: tipo
+    };
+    if (orc > 0 && novoGasto >= orc) updates.status = 'esgotado';
+
+    return ref.set(updates, { merge: true }).then(function () {
+      var uid = d.uid;
+      if (!uid) return;
+      return db.collection('users').doc(uid).get().then(function (us) {
+        if (!us.exists) return;
+        var arr = Array.isArray(us.data().adsEnvios) ? us.data().adsEnvios.slice() : [];
+        var mudou = false;
+        for (var i = 0; i < arr.length; i++) {
+          if (arr[i] && (arr[i].id === CAMPAIGN_ID || arr[i].codigoCampanha === CAMPAIGN_ID)) {
+            arr[i].views = views;
+            arr[i].clicks = clicks;
+            arr[i].viewsHoje = viewsHoje;
+            arr[i].clicksHoje = clicksHoje;
+            arr[i].diaStats = hoje;
+            arr[i].historicoDiario = hist;
+            arr[i].gastoMT = novoGasto;
+            if (updates.status) arr[i].status = updates.status;
+            mudou = true;
+          }
+        }
+        if (mudou) return db.collection('users').doc(uid).update({ adsEnvios: arr });
+      });
+    });
+  }).catch(function (e) {
+    console.warn('track', e && e.message);
+  });
+}
+
+(function () {
+  var key = 'nmz_view_' + CAMPAIGN_ID;
+  try {
+    if (sessionStorage.getItem(key) === '1') return;
+    sessionStorage.setItem(key, '1');
+  } catch (e) {}
+  registarEvento('view');
+})();
+
+document.getElementById('btnBet').onclick = function () {
+  if (!clickFeito) {
+    clickFeito = true;
+    registarEvento('click').then(function () {
+      window.open(LINK_AFILIADO, '_blank', 'noopener');
+    }).catch(function () {
+      window.open(LINK_AFILIADO, '_blank', 'noopener');
+    });
+  } else {
+    window.open(LINK_AFILIADO, '_blank', 'noopener');
+  }
+};
+
+if (dentroDoJogo) {
+  var timerBox = document.getElementById('timerBox');
+  var msgEl = document.getElementById('msgOk');
+  if (timerBox) timerBox.style.display = 'block';
+  if (btn) btn.style.display = 'block';
+
+  var iv = setInterval(function () {
+    rest--;
+    if (rest <= 0) {
+      clearInterval(iv);
+      if (timerEl) timerEl.textContent = 'OK';
+      if (msgEl) msgEl.classList.add('visible');
+      if (btn) btn.classList.add('liberado');
+      return;
+    }
+    if (timerEl) timerEl.textContent = fmt(rest);
+  }, 1000);
+
+  btn.onclick = function () {
+    if (!btn.classList.contains('liberado')) return;
+    if (from === 'fruit' || from === 'fruit_merge') {
+      localStorage.setItem('fruitMergeNivel', String(nivel));
+      location.href = 'levels.html?nivel=' + encodeURIComponent(nivel);
+    } else {
+      localStorage.setItem('safariNivelAtual', String(nivel));
+      location.href = 'game.html?nivel=' + encodeURIComponent(nivel);
+    }
+  };
+}
+</script>
+</body>
+</html>

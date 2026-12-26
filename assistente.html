@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Assistente NomarteMZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;background:#0a0a12;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column}
+.top{padding:14px 16px 10px;background:linear-gradient(180deg,#16213e 0%,#0a0a12 100%);border-bottom:1px solid rgba(255,215,0,.18);position:sticky;top:0;z-index:10}
+.top h1{font-size:1.1rem;background:linear-gradient(135deg,#ffd700,#ff6b35);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.top p{font-size:.72rem;color:#94a3b8;margin-top:4px;line-height:1.4}
+.chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;max-width:720px;width:100%;margin:0 auto}
+.msg{max-width:90%;padding:11px 13px;border-radius:14px;font-size:.8rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.msg.bot{align-self:flex-start;background:rgba(255,215,0,.09);border:1px solid rgba(255,215,0,.22)}
+.msg.user{align-self:flex-end;background:rgba(76,217,100,.1);border:1px solid rgba(76,217,100,.28)}
+.msg .who{font-size:.62rem;font-weight:800;margin-bottom:4px;color:#FFD966}
+.msg.user .who{color:#4cd964}
+.msg .cat{font-size:.62rem;color:#60a5fa;font-weight:700;margin-bottom:4px}
+.bottom{padding:10px 12px 18px;background:#0f1520;border-top:1px solid rgba(255,255,255,.08);max-width:720px;width:100%;margin:0 auto}
+.hints{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.hints button{flex:0 0 auto;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#cfd8e3;border-radius:20px;padding:7px 12px;font-size:.68rem;cursor:pointer;font-family:inherit}
+.hints button:active{background:rgba(255,215,0,.15);color:#FFD966}
+.composer{display:flex;gap:8px}
+.composer input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#16213e;color:#fff;font-family:inherit;font-size:.9rem}
+.composer button{padding:12px 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#ffd700,#ff6b35);color:#1a1a2e;font-weight:800;font-family:inherit;cursor:pointer;font-size:.82rem}
+.note{font-size:.62rem;color:#64748b;text-align:center;margin-top:8px}
+#nmz-bot-float{position:fixed;bottom:90px;left:16px;z-index:9999;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#ff6b35);display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;box-shadow:0 8px 30px rgba(255,107,53,.45);border:3px solid rgba(255,255,255,.15);text-decoration:none}
+
+</style>
+</head>
+<body>
+<a href="#" id="nmz-bot-float" title="Assistente" onclick="document.getElementById('inp').focus();return false;">🤖</a>
+
+<div class="top">
+  <h1>🤖 Assistente NomarteMZ</h1>
+  <p>Assistente automático da NomarteMZ. Ajudo com tarefas, YouTube, Facebook, CPX, AdSense, jogos e saque. Se algo não estiver claro, usa os canais oficiais (email / Instagram).</p>
+</div>
+
+<div class="chat" id="chat"></div>
+
+<div class="bottom">
+  <div class="hints">
+    <button type="button" onclick="ask('Como depositar no AdSense?')">💳 Depositar Ads</button>
+    <button type="button" onclick="ask('Problemas com oferta YouTube')">📺 YouTube</button>
+    <button type="button" onclick="ask('Problemas com oferta Facebook')">📘 Facebook</button>
+    <button type="button" onclick="ask('Como funciona a CPX Research?')">🔬 CPX</button>
+    <button type="button" onclick="ask('Quanto tempo leva para sacar?')">⏱️ Saque</button>
+    <button type="button" onclick="ask('Como funciona a roleta?')">🎡 Roleta</button>
+    <button type="button" onclick="ask('Sou novo, como começo?')">👋 Começar</button>
+    <button type="button" onclick="ask('O que é NomarteMZ AdSense?')">📢 AdSense</button>
+  </div>
+  <div class="composer">
+    <input id="inp" placeholder="Escreve a tua dúvida…" autocomplete="off" onkeydown="if(event.key==='Enter'){enviarLocal();}">
+    <button type="button" onclick="enviarLocal()">Enviar</button>
+  </div>
+  <p class="note">100% local · sem ChatMZ / Firebase / Supabase</p>
+</div>
+
+<script>
+
+/* =============================================================================
+   ASSISTENTE NOMARTEMZ — 100% local (localStorage)
+   Mínimo de saque: 5 USD (convertido automaticamente para MZN no momento do saque)
+   ============================================================================= */
+
+var TAXA_CAMBIO = 63.9;
+
+var CATEGORIAS = {
+  adsense:   { nome: "📢 Sobre NomarteMZ AdSense", prioridade: 120 },
+  saldo:     { nome: "💰 Sobre saldo e saque",     prioridade: 90 },
+  roleta:    { nome: "🎡 Sobre roleta e sorteio",  prioridade: 70 },
+  jogos:     { nome: "🎮 Sobre jogos",             prioridade: 70 },
+  conta:     { nome: "👤 Sobre conta",             prioridade: 60 },
+  plataforma:{ nome: "🏠 Sobre a plataforma",      prioridade: 30 }
+};
+
+var FAQS = [
+  /* ================= ADSENSE ================= */
+  {
+    id: "adsense",
+    cat: "adsense",
+    keywords: [
+      "adsense","ad sense","nomartemz adsense","nomarte ads","anúncio","anuncio",
+      "anunciar","campanha","publicidade","ads","view","views","visualização",
+      "visualizacao","clique","cliques","0,10","0.10","2 mt","2mt",
+      "plano 200","plano 300","plano 500","plano 1000","recarregar adsense",
+      "saldo adsense","preço anuncio","preco anuncio","quanto custa anunciar",
+      "mínimo adsense","minimo adsense","50 mt ads","50mt ads"
+    ],
+    resposta:
+"O NomarteMZ AdSense é o sistema de publicidade da plataforma. Com ele, promoves o teu produto, e-book, vídeo, serviço ou link de afiliado dentro dos jogos NomarteMZ — onde milhares de utilizadores passam tempo todos os dias.\n\n" +
+"💰 QUANTO CUSTA?\n" +
+"• Campanha Variável: mínimo de apenas 50 MT (tu defines o orçamento!)\n" +
+"• Campanha Fixa: a partir de 200 MT com planos prontos\n\n" +
+"📊 EXEMPLO PRÁTICO:\n" +
+"Com 50 MT em modo variável, o teu anúncio é visto por cerca de 500 pessoas!\n" +
+"Isso dá 0,10 MT por visualização — um dos preços mais acessíveis do mercado moçambicano.\n\n" +
+"🎯 PLANOS DISPONÍVEIS:\n" +
+"• Plano 1: 200 MT → 1.000 visualizações\n" +
+"• Plano 2A: 300 MT → views ilimitadas + 100 cliques\n" +
+"• Plano 2B: 500 MT → views ilimitadas + 200 cliques + destaque\n" +
+"• Plano 2C: 1.000 MT → views ilimitadas + 1.000 cliques + suporte\n\n" +
+"📈 COMO FUNCIONA:\n" +
+"1. Recarregas o saldo AdSense (é separado do saldo normal de ganhos)\n" +
+"2. Crias a campanha (fixa ou variável)\n" +
+"3. Escolhes a imagem/vídeo e o link de destino\n" +
+"4. Envias para aprovação\n" +
+"5. Assim que aprovada, activas e o anúncio começa a aparecer\n" +
+"6. Acompanhas views, cliques e gráficos em tempo real na tua página Ads\n\n" +
+"🎯 SERVE PARA:\n" +
+"• Promover e-books e cursos\n" +
+"• Divulgar vídeos e canais do YouTube\n" +
+"• Vender produtos e serviços\n" +
+"• Divulgar links de afiliado\n" +
+"• Mostrar o teu negócio a milhares de pessoas\n\n" +
+"🚀 Começa em apenas 50 MT. Fala com a equipa: nomartedigital@gmail.com"
+  },
+  {
+    id: "adsense_minimo",
+    cat: "adsense",
+    keywords: ["mínimo adsense","minimo adsense","mínimo 50","minimo 50","50 mt","50mt","investimento mínimo","investimento minimo"],
+    resposta:
+"💰 O investimento mínimo no NomarteMZ AdSense é de apenas 50 MT!\n\n" +
+"Com 50 MT podes:\n" +
+"• Criar uma campanha variável\n" +
+"• Ver o teu anúncio exibido cerca de 500 vezes\n" +
+"• Acompanhar views e cliques em gráficos na tua página\n" +
+"• Começar a atrair clientes imediatamente\n\n" +
+"É uma das formas mais acessíveis de divulgar o teu produto em Moçambique.\n\n" +
+"Para começar: abre a página Ads, recarrega o saldo AdSense e cria a tua primeira campanha.\n" +
+"Dúvidas? nomartedigital@gmail.com"
+  },
+
+  /* ================= SALDO E SAQUE ================= */
+  {
+    id: "saque",
+    cat: "saldo",
+    keywords: ["saque","sacar","levantar","levantamento","paypal","m-pesa","mpesa","m-mola","mmola","quando pagam","demora saque","pedido de saque"],
+    resposta:
+"O saque é o pedido para receberes o teu saldo de ganhos (pesquisas, jogos, roleta, etc.) na tua carteira.\n\n" +
+"Como funciona:\n" +
+"1. Abre Perfil → Saque\n" +
+"2. Escolhe PayPal, M-Pesa ou M-Mola\n" +
+"3. Confirma os dados (email ou número) e envia o pedido\n\n" +
+"O pedido fica em análise até a equipa confirmar o pagamento.\n" +
+"Nota: contas bloqueadas não processam saque até o caso ser resolvido.\n\n" +
+"Se o pedido demorar, envia o email da conta para nomartedigital@gmail.com"
+  },
+  {
+    id: "iniciante_tempo_saque",
+    cat: "saldo",
+    keywords: [
+      "quanto tempo leva","quanto tempo demora","demora quanto","quando recebo",
+      "tempo de saque","prazo de saque","dias para sacar","demora o saque",
+      "quanto tempo para sacar","quanto tempo para receber","quando cai o dinheiro"
+    ],
+    resposta:
+"⏱️ TEMPO DE SAQUE NA NOMARTEMZ:\n\n" +
+"• M-Pesa / M-Mola: 24 a 72 horas após aprovação\n" +
+"• PayPal: 3 a 7 dias úteis\n\n" +
+"📋 COMO FUNCIONA:\n" +
+"1. Pedes o saque em Perfil → Saque (mínimo 5 USD, convertidos automaticamente para MZN)\n" +
+"2. O pedido fica em análise pela equipa\n" +
+"3. Assim que aprovado, o valor é enviado para a tua carteira\n\n" +
+"⚠️ IMPORTANTE:\n" +
+"• O prazo só começa a contar depois da aprovação\n" +
+"• O valor recebido em Metical é calculado no momento do saque\n" +
+"• Contas com dados errados ou bloqueadas atrasam o processo\n" +
+"• Em períodos de muitos pedidos, pode demorar um pouco mais\n\n" +
+"💡 DICA: confirma sempre o teu número de M-Pesa/M-Mola ou email PayPal antes de pedir o saque.\n\n" +
+"Dúvidas: nomartedigital@gmail.com"
+  },
+  {
+    id: "saque_minimo",
+    cat: "saldo",
+    keywords: [
+      "mínimo de saque","minimo de saque","valor mínimo","valor minimo",
+      "quanto posso sacar","mínimo para sacar","minimo para sacar",
+      "quanto preciso para sacar","mínimo de levantamento","minimo de levantamento",
+      "5 usd","5usd","5 dólares","5 dolares"
+    ],
+    resposta:
+"💰 VALOR MÍNIMO DE SAQUE NA NOMARTEMZ:\n\n" +
+"• O mínimo é de 5 USD (dólares), independente do método escolhido.\n" +
+"• Na hora do saque, o sistema faz a conversão automática para Metical (MZN).\n" +
+"• Com a taxa actual (1 USD ≈ 63,9 MZN), 5 USD equivalem a cerca de 319,50 MT.\n\n" +
+"📌 IMPORTANTE:\n" +
+"• O valor que recebes em MZN é calculado no momento do saque, conforme a taxa vigente.\n" +
+"• Podes escolher M-Pesa, M-Mola ou PayPal — o mínimo é sempre 5 USD.\n" +
+"• Confirma sempre na página Saque antes de enviar o pedido.\n\n" +
+"💡 DICA: se ainda não atingiste os 5 USD, continua a completar tarefas, jogar e usar a roleta para acumular mais saldo.\n\n" +
+"Dúvidas: nomartedigital@gmail.com"
+  },
+  {
+    id: "sacar_rapido",
+    cat: "saldo",
+    keywords: [
+      "sacar rápido","sacar rapido","saque rápido","saque rapido",
+      "como sacar mais rápido","como receber rápido","receber rapido",
+      "saque urgente","sacar urgente","preciso do dinheiro"
+    ],
+    resposta:
+"⚡ COMO SACAR MAIS RÁPIDO NA NOMARTEMZ:\n\n" +
+"1. ✅ Confirma os teus dados antes de pedir\n" +
+"   • Número de M-Pesa/M-Mola correcto\n" +
+"   • Email PayPal correcto e verificado\n\n" +
+"2. ✅ Usa M-Pesa ou M-Mola\n" +
+"   • São os métodos mais rápidos (24 a 72 horas)\n\n" +
+"3. ✅ Junta o mínimo de 5 USD\n" +
+"   • O sistema converte automaticamente para MZN no momento do saque\n" +
+"   • Com a taxa actual (1 USD ≈ 63,9 MZN), 5 USD ≈ 319,50 MT\n\n" +
+"4. ✅ Evita pedir em fins de semana ou feriados\n" +
+"   • A equipa processa mais rápido em dias úteis\n\n" +
+"5. ✅ Mantém a conta em dia\n" +
+"   • Contas bloqueadas ou com dados errados atrasam tudo\n\n" +
+"💡 DICA EXTRA: se precisares de dinheiro urgente, saca por M-Pesa/M-Mola em vez de PayPal.\n\n" +
+"Dúvidas: nomartedigital@gmail.com"
+  },
+  {
+    id: "saldo",
+    cat: "saldo",
+    keywords: ["saldo","dinheiro","mzn","usd","histórico","historico","sumiu","não recebi","nao recebi","quanto tenho","conversão","conversao"],
+    resposta:
+"O saldo da NomarteMZ é o valor que acumulaste com actividades da plataforma.\n\n" +
+"Como funciona:\n" +
+"• Vês o saldo em MZN e USD no dashboard / perfil\n" +
+"• Os movimentos de dinheiro ficam no Histórico de ganhos\n" +
+"• O saldo AdSense (anúncios) é outra carteira, só para campanhas\n\n" +
+"Exemplo: ganhaste 20 MT numa pesquisa e 10 MT na roleta → o histórico mostra as duas entradas e o saldo sobe 30 MT.\n\n" +
+"Se o valor não bater certo, contacta nomartedigital@gmail.com com o email da conta, o valor e a origem."
+  },
+  {
+    id: "saldo_nao_creditou",
+    cat: "saldo",
+    keywords: [
+      "não creditou","nao creditou","saldo não entrou","saldo nao entrou",
+      "não caiu","nao caiu","tarefa não pagou","tarefa nao pagou",
+      "oferta não pagou","oferta nao pagou","fiz e não recebi","fiz e nao recebi"
+    ],
+    resposta:
+"Se completaste uma tarefa/oferta e o saldo não entrou, segue estes passos:\n\n" +
+"1. 📸 Guarda a prova\n" +
+"   • Print da oferta concluída\n" +
+"   • Email da conta\n" +
+"   • Data e hora\n\n" +
+"2. ⏰ Aguarda até 24h\n" +
+"   • Algumas ofertas creditam com atraso pelo parceiro\n\n" +
+"3. 📧 Contacta a equipa\n" +
+"   • Envia para nomartedigital@gmail.com\n" +
+"   • Assunto: \"Oferta não creditou\"\n" +
+"   • Anexa o print e o email da conta\n\n" +
+"⚠️ IMPORTANTE: sem prova, é difícil verificar. Guarda sempre o print antes de fechar a oferta.\n\n" +
+"Dúvidas: nomartedigital@gmail.com"
+  },
+
+  /* ================= ROLETA E SORTEIO ================= */
+  {
+    id: "roleta",
+    cat: "roleta",
+    keywords: ["roleta","giro","girar","roda","100 mt","fatia","+1 giro","chance extra","perdeu roleta","girar roleta"],
+    resposta:
+"A Roleta diária é uma forma extra de ganhar na NomarteMZ (menu +Ganhos).\n\n" +
+"Como funciona:\n" +
+"1. Tens 1 giro grátis a cada 24 horas\n" +
+"2. Podes comprar giros extra: 5 MT = 1 giro\n" +
+"3. Cada giro pode cair em: Perdeu, +1 giro, Dobrar 24h, Bilhete da sorte, Missão especial ou 100 MT (raro)\n\n" +
+"Só prémios com dinheiro, bilhete, missão ou x2 entram no histórico.\n\n" +
+"Abre a Roleta em +Ganhos para ver o teu próximo giro grátis."
+  },
+  {
+    id: "x2",
+    cat: "roleta",
+    keywords: ["x2","dobrar","dobro","multiplicar","dobrar 24h","tudo em dobro"],
+    resposta:
+"«Dobrar 24h» é um prémio da Roleta: durante 24 horas os novos ganhos são creditados em dobro.\n\n" +
+"Como funciona:\n" +
+"1. Activaste o x2 na roleta\n" +
+"2. Durante 24h, quando recebes um ganho novo (pesquisas, jogos, roleta), o sistema adiciona o valor extra (x2)\n" +
+"3. No histórico aparece a indicação da parte x2\n" +
+"4. Depois de 24h o efeito termina sozinho\n\n" +
+"O x2 aplica-se apenas a ganhos em dinheiro — não a bilhetes nem giros."
+  },
+  {
+    id: "sorteio",
+    cat: "roleta",
+    keywords: ["sorteio","bilhete","semanal","domingo","vencedor","500 mt","200 mt","bilhete da sorte","bilhetes"],
+    resposta:
+"O Sorteio semanal permite participar com bilhetes comprados com o saldo NomarteMZ.\n\n" +
+"Como funciona:\n" +
+"1. Cada bilhete custa 10 MZN\n" +
+"2. Quanto mais bilhetes, mais hipóteses\n" +
+"3. Podes ganhar 1 bilhete grátis na Roleta\n" +
+"4. O sorteio é anunciado ao domingo por volta das 20:00\n\n" +
+"Prémios de referência: 1º 500 MT · 2º 200 MT · 3º 100 MT."
+  },
+  {
+    id: "missao",
+    cat: "roleta",
+    keywords: ["missão especial","missao especial","missão","missao"],
+    resposta:
+"A Missão especial é um desafio com prazo e recompensa (muitas vezes desbloqueada pela Roleta).\n\n" +
+"Como funciona:\n" +
+"1. Abre a página Missão especial\n" +
+"2. Cumpre os objectivos (convidar, bilhetes, ganhos, etc.)\n" +
+"3. Conclui dentro do prazo indicado (ex. 48h)\n" +
+"4. Recebes a recompensa quando os critérios estiverem cumpridos"
+  },
+
+  /* ================= JOGOS ================= */
+  {
+    id: "fruit",
+    cat: "jogos",
+    keywords: ["fruit","fruta","fruitmerge","fruit merge","fruitmergmz","merge"],
+    resposta:
+"O FruitMergMZ é o jogo de juntar frutas da NomarteMZ.\n\n" +
+"Como funciona:\n" +
+"1. Combina frutas iguais no tabuleiro\n" +
+"2. Usa vidas para ajudas; em níveis altos (a partir do 100) as vidas funcionam como passaporte\n" +
+"3. Não gastas vida só por entrar no nível; se recarregares a página a meio, podes perder 1 vida\n" +
+"4. Podes comprar vidas ou ilimitadas na loja do Fruit (M-Pesa / E-Mola, ID real)"
+  },
+  {
+    id: "safari",
+    cat: "jogos",
+    keywords: ["safari","safari match","animal","match-3","match 3"],
+    resposta:
+"O Safari Match é o jogo de combinar animais (match-3) da NomarteMZ.\n\n" +
+"Como funciona:\n" +
+"1. Junta 3 ou mais animais iguais para completar a missão do nível\n" +
+"2. Tens vidas e podes comprar mais (ou ilimitadas) na loja do Safari\n" +
+"3. Em níveis altos as vidas também servem de passaporte\n\n" +
+"As vidas ilimitadas do Safari valem só para o Safari (não para o Fruit)."
+  },
+  {
+    id: "vidas",
+    cat: "jogos",
+    keywords: ["vidas","ilimitadas","ilimitado","loja","comprar vidas","sem vidas","passaporte"],
+    resposta:
+"As vidas permitem ajudas no jogo e, em níveis altos, entrar a jogar (passaporte).\n\n" +
+"Como funciona:\n" +
+"1. Compra vidas ou pacotes na loja do Fruit ou do Safari\n" +
+"2. Paga com M-Pesa / E-Mola e usa o ID verdadeiro da transação\n" +
+"3. Ilimitadas duram um período e só no jogo em que compraste\n\n" +
+"ID falso ou inventado pode bloquear a conta. Em caso de bloqueio: nomartedigital@gmail.com"
+  },
+  {
+    id: "nivel_dificil",
+    cat: "jogos",
+    keywords: ["nível difícil","nivel dificil","muito difícil","muito dificil","impossível","impossivel","não passo","nao passo","travado no nível","não consigo passar","nao consigo passar"],
+    resposta:
+"Alguns níveis são mesmo mais exigentes do que outros.\n\n" +
+"O que podes fazer:\n" +
+"1. Usa vidas e ajudas disponíveis no jogo\n" +
+"2. No mapa de níveis, usa a opção de saltar de nível quando estiver disponível\n" +
+"3. Compra vidas ou pacotes na loja do jogo para continuares a progredir\n\n" +
+"Se estiveres sem vidas, recarrega na loja do Fruit ou do Safari."
+  },
+
+  /* ================= CONTA ================= */
+  {
+    id: "convite",
+    cat: "conta",
+    keywords: ["convite","convidar","referência","referencia","código ref","codigo ref","link de convite","comissão","comissao","10%"],
+    resposta:
+"O programa de convite permite partilhares a NomarteMZ com amigos.\n\n" +
+"Como funciona:\n" +
+"1. Em Convite vês o teu link e código de referência\n" +
+"2. Quem se registar com o teu código fica associado a ti\n" +
+"3. A recompensa do convidador está ligada aos saques do convidado (até 3 vezes)\n\n" +
+"Não é 10% de todos os ganhos do convidado."
+  },
+  {
+    id: "login",
+    cat: "conta",
+    keywords: ["login","entrar","senha","password","registo","registro","criar conta","email conta"],
+    resposta:
+"A conta NomarteMZ usa email e palavra-passe.\n\n" +
+"Como funciona:\n" +
+"1. Cria conta ou entra em Login\n" +
+"2. No registo podes colocar o código de quem te convidou\n" +
+"3. Guarda bem o email — é a chave da conta e do suporte\n\n" +
+"Sem acesso ao email: nomartedigital@gmail.com"
+  },
+  {
+    id: "bloqueio",
+    cat: "conta",
+    keywords: ["bloqueado","bloqueou","desbloquear","id falso","id foi bloqueado","conta bloqueada"],
+    resposta:
+"Um bloqueio protege a plataforma contra IDs de pagamento inválidos.\n\n" +
+"Como proceder:\n" +
+"1. Junta o email da conta, o jogo (Fruit ou Safari) e o ID que indicaste\n" +
+"2. Escreve para nomartedigital@gmail.com\n" +
+"3. A equipa analisa caso a caso\n\n" +
+"Não envies IDs inventados — isso agrava a situação."
+  },
+  {
+    id: "esqueci_senha",
+    cat: "conta",
+    keywords: ["esqueci senha","esqueci a senha","perdi senha","perdi a senha","recuperar senha","recuperar conta","não consigo entrar","nao consigo entrar"],
+    resposta:
+"Se esqueceste a senha ou não consegues entrar:\n\n" +
+"1. Na página de Login, procura a opção «Esqueci a senha»\n" +
+"2. Insere o email da conta\n" +
+"3. Verifica o email (e a pasta de spam) para o link de recuperação\n\n" +
+"📧 Se não receberes o email em 10 minutos:\n" +
+"• Escreve para nomartedigital@gmail.com com o email da conta\n" +
+"• A equipa ajuda a recuperar o acesso\n\n" +
+"⚠️ Nunca partilhes a senha com ninguém — nem com quem diz ser da equipa."
+  },
+
+  /* ================= PLATAFORMA ================= */
+  {
+    id: "plataforma",
+    cat: "plataforma",
+    keywords: ["o que é nomarte","o que e nomarte","nomartemz","plataforma","site","sobre nós","sobre nos"],
+    resposta:
+"A NomarteMZ é uma plataforma moçambicana com várias formas de participar: pesquisas, jogos (FruitMergMZ e Safari Match), roleta, sorteio semanal, missão especial, convites e AdSense para anunciar nos jogos.\n\n" +
+"Como começar:\n" +
+"1. Cria conta em Login\n" +
+"2. Explora Tarefas, +Ganhos, jogos e Ads\n" +
+"3. Acumula saldo e pede saque em Perfil\n\n" +
+"Contacto: nomartedigital@gmail.com · Instagram @nomartemz"
+  },
+  {
+    id: "como_comecar",
+    cat: "plataforma",
+    keywords: [
+      "como começar","como comecar","primeiros passos","sou novo","sou nova",
+      "acabei de me registar","não sei como usar","nao sei como usar",
+      "como funciona o site","como usar a plataforma","onde começo","onde comeco"
+    ],
+    resposta:
+"👋 BEM-VINDO(A) À NOMARTEMZ! Aqui está o guia para começar:\n\n" +
+"1️⃣ CRIA A TUA CONTA\n" +
+"   • Regista-te com email\n" +
+"   • Se alguém te convidou, usa o código de referência\n\n" +
+"2️⃣ EXPLORA AS SECÇÕES\n" +
+"   • 📋 Tarefas: pesquisas e ofertas que dão saldo\n" +
+"   • ➕ Ganhos: roleta, sorteio, missão especial, convites\n" +
+"   • 🎮 Jogos: FruitMergMZ e Safari Match\n" +
+"   • 📢 Ads: anunciar o teu produto (a partir de 50 MT)\n\n" +
+"3️⃣ ACUMULA SALDO\n" +
+"   • Completa tarefas\n" +
+"   • Joga e sobe de nível\n" +
+"   • Usa a roleta grátis todos os dias\n" +
+"   • Convida amigos\n\n" +
+"4️⃣ PEDE O SAQUE\n" +
+"   • Perfil → Saque\n" +
+"   • Escolhe M-Pesa, M-Mola ou PayPal\n" +
+"   • Mínimo: 5 USD (convertidos automaticamente para MZN no momento do saque)\n\n" +
+"💡 DICA: começa pelas tarefas (mais fáceis) e depois explora os jogos e a roleta.\n\n" +
+"Precisas de ajuda? nomartedigital@gmail.com"
+  },
+  {
+    id: "quanto_ganhar",
+    cat: "plataforma",
+    keywords: [
+      "quanto posso ganhar","quanto da para ganhar","quanto se ganha",
+      "quanto ganho por dia","quanto ganho por mes","quanto ganho por mês",
+      "ganhar quanto","vale a pena","da para viver","quanto rende",
+      "quanto dinheiro posso fazer","quanto se pode ganhar"
+    ],
+    resposta:
+"💵 QUANTO SE PODE GANHAR NA NOMARTEMZ?\n\n" +
+"Os ganhos dependem de quanto tempo dedicas e das actividades que fazes:\n\n" +
+"• 🎮 Jogos (FruitMergMZ e Safari Match): recompensas por níveis completados\n" +
+"• 📋 Pesquisas e tarefas: valores variam por oferta\n" +
+"• 🎡 Roleta: prémios até 100 MT (raro)\n" +
+"• 🎫 Sorteio semanal: até 500 MT\n" +
+"• 🤝 Convites: recompensa por cada amigo que saca\n\n" +
+"📊 REALIDADE:\n" +
+"• Utilizadores casuais: 50 a 200 MT por semana\n" +
+"• Utilizadores activos: 300 a 1.000 MT por mês\n" +
+"• Utilizadores muito dedicados: podem ultrapassar 1.500 MT por mês\n\n" +
+"⚠️ IMPORTANTE: isto não é um salário fixo. É uma forma de ganhar dinheiro extra com o tempo que já passas no telemóvel.\n\n" +
+"💡 DICA: quanto mais consistente fores, mais acumulas. Combina jogos + pesquisas + roleta + convites.\n\n" +
+"Dúvidas: nomartedigital@gmail.com"
+  },
+  {
+    id: "ganhar_muito",
+    cat: "plataforma",
+    keywords: [
+      "ganhar muito","ganhar mais","como ganhar muito dinheiro","como ganhar mais dinheiro",
+      "aumentar ganhos","maximizar ganhos","ganhar dinheiro rápido","ganhar dinheiro rapido",
+      "como fazer mais dinheiro","como faturar mais"
+    ],
+    resposta:
+"🚀 COMO GANHAR MAIS NA NOMARTEMZ:\n\n" +
+"1. 🎮 JOGA TODOS OS DIAS\n" +
+"   • FruitMergMZ e Safari Match dão recompensas por níveis\n" +
+"   • Níveis mais altos = recompensas maiores\n\n" +
+"2. 📋 COMPLETA PESQUISAS E TAREFAS\n" +
+"   • Quanto mais ofertas completas, mais acumulas\n" +
+"   • Verifica o Dashboard regularmente\n\n" +
+"3. 🎡 USA A ROLETA DIÁRIA\n" +
+"   • 1 giro grátis a cada 24 horas\n" +
+"   • Podes ganhar 100 MT, bilhetes, x2 e missões\n\n" +
+"4. 🤝 CONVIDA AMIGOS\n" +
+"   • Ganhas recompensa quando os teus convidados sacam\n" +
+"   • Cada amigo activo pode render-te várias vezes\n\n" +
+"5. 🎫 PARTICIPA NO SORTEIO SEMANAL\n" +
+"   • Compra bilhetes e concorre a 500 MT\n\n" +
+"6. ⏰ APROVEITA O x2 (DOBRAR 24H)\n" +
+"   • Quando ganhas o x2 na roleta, todos os teus ganhos em dinheiro duplicam durante 24h\n" +
+"   • Aproveita para fazer mais tarefas nesse período\n\n" +
+"7. 📢 ANUNCIA O TEU PRODUTO (SE TIVERES NEGÓCIO)\n" +
+"   • Com apenas 50 MT podes promover o teu produto nos jogos\n\n" +
+"💡 REGRA DE OURO: consistência vale mais do que pressa. Dedica 30 minutos por dia e vais ver resultados.\n\n" +
+"Dúvidas: nomartedigital@gmail.com"
+  },
+  {
+    id: "e_confiavel",
+    cat: "plataforma",
+    keywords: [
+      "é confiável","e confiavel","é seguro","e seguro","é golpe","e golpe",
+      "é verdade","e verdade","paga mesmo","paga de verdade","posso confiar",
+      "é real","e real","funciona mesmo","vale a pena mesmo"
+    ],
+    resposta:
+"✅ SIM, A NOMARTEMZ É REAL E PAGA!\n\n" +
+"🔒 PROVAS DE CONFIANÇA:\n" +
+"• Plataforma moçambicana activa\n" +
+"• Milhares de utilizadores registados\n" +
+"• Pagamentos reais via M-Pesa, M-Mola e PayPal\n" +
+"• Presença oficial em Instagram, Facebook, YouTube e Blog\n" +
+"• Equipa acessível por email: nomartedigital@gmail.com\n\n" +
+"📊 COMO FUNCIONA O NEGÓCIO:\n" +
+"• Ganhas com tarefas, jogos, roleta e convites\n" +
+"• A NomarteMZ ganha com parceiros (pesquisas, anúncios, jogos)\n" +
+"• Por isso é possível pagar aos utilizadores\n\n" +
+"⚠️ IMPORTANTE:\n" +
+"• Não é um esquema de enriquecimento rápido\n" +
+"• Não paga para te registares sem fazeres nada\n" +
+"• Não promete valores irreais\n\n" +
+"💡 DICA: começa pequeno, testa um saque com valor baixo (ex: 5 USD) e depois aumenta.\n\n" +
+"Dúvidas ou provas: nomartedigital@gmail.com"
+  },
+  {
+    id: "sem_dinheiro",
+    cat: "plataforma",
+    keywords: [
+      "não tenho dinheiro","nao tenho dinheiro","sem dinheiro","preciso investir",
+      "tenho que pagar","tem que pagar","é pago","e pago","custa algo",
+      "preciso pagar para ganhar","tem custo","tem taxa","tem mensalidade"
+    ],
+    resposta:
+"💚 BOA NOTÍCIA: NÃO PRECISAS DE PAGAR NADA PARA COMEÇAR!\n\n" +
+"✅ O QUE É GRÁTIS:\n" +
+"• Criar conta\n" +
+"• Fazer tarefas e pesquisas\n" +
+"• Jogar FruitMergMZ e Safari Match\n" +
+"• Usar a roleta grátis todos os dias\n" +
+"• Participar no sorteio (se tiveres bilhete grátis)\n" +
+"• Convidar amigos\n" +
+"• Receber o teu saldo por M-Pesa, M-Mola ou PayPal\n\n" +
+"💰 OPÇÕES PAGAS (SÓ SE QUISERES):\n" +
+"• Comprar vidas nos jogos (para progredir mais rápido)\n" +
+"• Comprar giros extra na roleta (5 MT = 1 giro)\n" +
+"• Comprar bilhetes do sorteio (10 MT cada)\n" +
+"• Anunciar o teu produto (a partir de 50 MT)\n\n" +
+"📌 NADA É OBRIGATÓRIO. Podes ganhar só com o que é grátis.\n\n" +
+"Dúvidas: nomartedigital@gmail.com"
+  },
+  {
+    id: "pesquisas",
+    cat: "plataforma",
+    keywords: [
+      "pesquisa","survey","cpx","tarefas","dashboard","minutos","offerwall","ofertas",
+      "pesquisas pagas","fazer pesquisa","responder pesquisa"
+    ],
+    resposta:
+"📝 PESQUISAS E OFERTAS\n\n" +
+"No Dashboard / Tarefas encontras pesquisas e ofertas de parceiros (CPX Research e outras).\n\n" +
+"Como funciona:\n" +
+"1. Escolhe uma oferta ou pesquisa disponível\n" +
+"2. Completa conforme as regras do parceiro (respostas honestas e consistentes)\n" +
+"3. O saldo é creditado quando o parceiro valida\n\n" +
+"Inclui também ofertas de apps, YouTube e Facebook quando estiverem activas.\n\n" +
+"Se não creditou após 24–72h, contacta nomartedigital@gmail.com com o email da conta e o nome da oferta."
+  },
+  {
+    id: "contacto",
+    cat: "plataforma",
+    keywords: ["contacto","contato","email","instagram","facebook","youtube","suporte","ajuda humana"],
+    resposta:
+"Podes falar com a equipa pelos canais oficiais:\n\n" +
+"• Email: nomartedigital@gmail.com\n" +
+"• Instagram: @nomartemz\n" +
+"• Facebook e YouTube: links no rodapé do site\n" +
+"• Blog: nomartedigital.blogspot.com"
+  },
+  {
+    id: "nuit",
+    cat: "conta",
+    keywords: ["nuit","identificação fiscal","identificacao fiscal","número fiscal","numero fiscal","nif"],
+    resposta:
+"O NUIT é o Número Único de Identificação Tributária usado em Moçambique.\n\n" +
+"📋 QUANDO PRECISAS:\n" +
+"• Para algumas plataformas parceiras (ex: CPX Research)\n" +
+"• Para recibos e comprovativos oficiais\n\n" +
+"🔎 COMO OBTER:\n" +
+"• Dirige-te à Repartição de Finanças mais próxima\n" +
+"• É gratuito e rápido\n\n" +
+"⚠️ Se não tiveres NUIT:\n" +
+"• Deixa o campo vazio, se for opcional\n" +
+"• Ou escreve «N/A»\n" +
+"• Nunca inventes um número — pode bloquear o pagamento\n\n" +
+"Dúvidas: nomartedigital@gmail.com"
+  },
+  {
+    id: "anuncio_proprio",
+    cat: "adsense",
+    keywords: [
+      "quero anunciar","como anunciar","anunciar o meu produto","promover o meu negócio",
+      "promover o meu produto","promover o meu e-book","promover o meu video",
+      "promover o meu canal","promover link de afiliado","divulgar o meu negócio"
+    ],
+    resposta:
+    "📢 ANUNCIA O TEU PRODUTO NA NOMARTEMZ!\n\n" +
+"Com apenas 50 MT podes promover:\n" +
+"• 📚 E-books e cursos\n" +
+"• 🎥 Vídeos e canais do YouTube\n" +
+"• 🛍️ Produtos e serviços\n" +
+"• 🔗 Links de afiliado\n" +
+"• 💼 O teu negócio local\n\n" +
+"📊 O TEU ANÚNCIO APARECE:\n" +
+"• No site NomarteMZ\n" +
+"• Dentro dos jogos (FruitMergMZ e Safari Match)\n\n" +
+"📈 ACOMPANHAS:\n" +
+"• Visualizações\n" +
+"• Cliques\n" +
+"• Gráficos em tempo real na tua página Ads\n\n" +
+"🚀 COMO COMEÇAR:\n" +
+"1. Abre a página Ads\n" +
+"2. Recarrega o saldo AdSense (mínimo 50 MT)\n" +
+"3. Cria a campanha (fixa ou variável)\n" +
+"4. Envia para aprovação\n" +
+"5. Activa e acompanha\n\n" +
+"Dúvidas: nomartedigital@gmail.com"
+  },
+  {
+    id: "erro_tecnico",
+    cat: "conta",
+    keywords: [
+      "erro","bug","não abre","nao abre","não carrega","nao carrega",
+      "travou","travando","página branca","pagina branca","não funciona",
+      "nao funciona","problema tecnico","problema técnico"
+    ],
+    resposta:
+"Se estás com problemas técnicos no site, tenta isto:\n\n" +
+"1. 🔄 Recarrega a página\n" +
+"2. 🧹 Limpa o cache do navegador\n" +
+"3. 📶 Verifica a ligação à internet\n" +
+"4. 📱 Tenta noutro navegador (Chrome, Firefox)\n" +
+"5. 🚪 Sai e volta a entrar na conta\n\n" +
+"📧 Se continuar:\n" +
+"• Escreve para nomartedigital@gmail.com\n" +
+"• Diz qual página, o erro exacto e o teu telemóvel\n" +
+"• Se puderes, envia print\n\n" +
+"A equipa resolve o mais rápido possível."
+  },
+
+  /* ================= OFERTAS YOUTUBE / FACEBOOK ================= */
+  {
+    id: "oferta_youtube",
+    cat: "plataforma",
+    keywords: [
+      "youtube","seguir no youtube","inscrever","inscrito","subscrever","canal youtube",
+      "oferta youtube","tarefa youtube","vídeo youtube","video youtube","like no youtube",
+      "não creditou youtube","nao creditou youtube","problema youtube","oferta do youtube"
+    ],
+    resposta:
+"📺 OFERTAS DE YOUTUBE NA NOMARTEMZ\n\n" +
+"São tarefas em que o parceiro pede para te inscreveres num canal, ver um vídeo ou interagir.\n\n" +
+"📋 COMO FAZER CORRECTAMENTE:\n" +
+"1. Abre Tarefas / Dashboard e escolhe a oferta de YouTube\n" +
+"2. Lê as instruções exactas (inscrever, assistir X minutos, gostar, etc.)\n" +
+"3. Usa a mesma conta Google / YouTube do princípio ao fim\n" +
+"4. Não desinscrevas logo a seguir — muitos parceiros verificam depois de algumas horas ou dias\n" +
+"5. Volta à oferta e confirma a conclusão se o botão existir\n\n" +
+"⚠️ SE NÃO CREDITAR:\n" +
+"• Confirma que completaste todos os passos pedidos\n" +
+"• Espera 24–72 horas (a validação não é sempre instantânea)\n" +
+"• Não uses VPN nem contas falsas\n" +
+"• Guarda print da inscrição e do ecrã da oferta\n" +
+"• Contacta nomartedigital@gmail.com com o email da conta NomarteMZ e o nome da oferta\n\n" +
+"💡 Dica: faz as ofertas com calma e uma de cada vez."
+  },
+  {
+    id: "oferta_facebook",
+    cat: "plataforma",
+    keywords: [
+      "facebook","seguir no facebook","curtir facebook","página facebook","pagina facebook",
+      "oferta facebook","tarefa facebook","like facebook","não creditou facebook",
+      "nao creditou facebook","problema facebook","oferta do facebook","seguir página","seguir pagina"
+    ],
+    resposta:
+"📘 OFERTAS DE FACEBOOK NA NOMARTEMZ\n\n" +
+"Normalmente pedem para seguir/curtir uma página ou interagir com um conteúdo.\n\n" +
+"📋 COMO FAZER:\n" +
+"1. Em Tarefas / Dashboard abre a oferta de Facebook\n" +
+"2. Segue exactamente o que está escrito (curtir, seguir, comentar…)\n" +
+"3. Usa o teu perfil real e mantém a acção (não tires o like no mesmo dia)\n" +
+"4. Confirma a oferta na plataforma se pedido\n\n" +
+"⚠️ SE NÃO CREDITAR:\n" +
+"• Espera 24–72 horas pela validação do parceiro\n" +
+"• Confirma que a página ficou seguida/curtida\n" +
+"• Evita múltiplas contas ou VPN\n" +
+"• Envia print + email da conta NomarteMZ para nomartedigital@gmail.com\n\n" +
+"As ofertas de redes sociais dependem da validação do parceiro externo — a NomarteMZ credita quando o parceiro confirma."
+  },
+  {
+    id: "ofertas_problemas",
+    cat: "plataforma",
+    keywords: [
+      "oferta não creditou","oferta nao creditou","não recebi da oferta","nao recebi da oferta",
+      "oferta pendente","oferta rejeitada","completar oferta","offerwall","não validou",
+      "nao validou","tarefa não paga","tarefa nao paga","seguimento","seguir canal"
+    ],
+    resposta:
+"Se uma oferta (YouTube, Facebook, app, pesquisa, etc.) não creditou:\n\n" +
+"1. ✅ Confirma que cumpriste TODOS os requisitos da oferta\n" +
+"2. ⏳ Espera 24 a 72 horas — muitos parceiros validam com atraso\n" +
+"3. 📱 Não desinstales apps nem tires follows logo a seguir\n" +
+"4. 🚫 Evita VPN e contas duplicadas\n" +
+"5. 📸 Guarda prints (antes e depois)\n\n" +
+"📧 Se passou o prazo e continua em falta:\n" +
+"Escreve para nomartedigital@gmail.com com:\n" +
+"• Email da conta NomarteMZ\n" +
+"• Nome da oferta / parceiro\n" +
+"• Data e prints\n\n" +
+"A equipa verifica o que for possível junto do parceiro."
+  },
+  {
+    id: "cpx",
+    cat: "plataforma",
+    keywords: [
+      "cpx","cpx research","pesquisa cpx","cpxresearch","survey cpx","minutos cpx",
+      "cpx não funciona","cpx nao funciona","como fazer cpx"
+    ],
+    resposta:
+"🔬 CPX RESEARCH NA NOMARTEMZ\n\n" +
+"A CPX Research é um parceiro de pesquisas e ofertas integrado no Dashboard / Tarefas.\n\n" +
+"📋 COMO USAR:\n" +
+"1. Entra no Dashboard ou na página de pesquisas/tarefas\n" +
+"2. Abre a área CPX Research\n" +
+"3. Escolhe uma pesquisa ou oferta disponível\n" +
+"4. Responde com atenção (respostas incoerentes podem ser rejeitadas)\n" +
+"5. O crédito aparece quando a CPX valida a conclusão\n\n" +
+"⏱️ Os minutos ou o progresso que vês dependem das regras da CPX, não da NomarteMZ.\n\n" +
+"⚠️ SE NÃO CREDITAR:\n" +
+"• Confirma que terminaste a pesquisa até ao fim\n" +
+"• Algumas são desqualificadas cedo (perfil não corresponde) — isso é do parceiro\n" +
+"• Guarda o ID da pesquisa se aparecer\n" +
+"• Contacta nomartedigital@gmail.com com o email da conta\n\n" +
+"💡 Dica: preenche o perfil da CPX com dados reais e consistentes."
+  },
+  {
+    id: "depositar_adsense",
+    cat: "adsense",
+    keywords: [
+      "depositar","depósito","deposito","recarregar adsense","carregar adsense",
+      "como pagar adsense","pagar anúncio","pagar anuncio","recarga ads",
+      "como depositar","como recarregar","enviar dinheiro adsense","m-pesa adsense",
+      "pagar campanha","recarregar saldo adsense","depositar no adsense"
+    ],
+    resposta:
+"💳 COMO DEPOSITAR / RECARREGAR O SALDO ADSENSE\n\n" +
+"O saldo AdSense é separado do saldo de ganhos. Serve só para pagar campanhas.\n\n" +
+"📋 PASSOS:\n" +
+"1. Abre a página Ads (NomarteMZ AdSense)\n" +
+"2. Escolhe a opção de recarregar / depositar\n" +
+"3. Envia o pagamento por M-Pesa ou M-Mola (ou o método indicado na página)\n" +
+"4. Indica o ID real da transação quando pedido\n" +
+"5. Aguarda a confirmação da equipa — depois o saldo AdSense é creditado\n" +
+"6. Cria a campanha e envia para aprovação\n\n" +
+"💰 Mínimo para começar: cerca de 50 MT (campanha variável).\n\n" +
+"⚠️ IMPORTANTE:\n" +
+"• Usa sempre o ID verdadeiro do pagamento\n" +
+"• ID falso pode bloquear a conta\n" +
+"• O saldo normal de pesquisas/jogos NÃO paga automaticamente as campanhas Ads\n\n" +
+"Dúvidas ou envio de comprovativo: nomartedigital@gmail.com"
+  },
+  {
+    id: "tarefas_menu",
+    cat: "plataforma",
+    keywords: [
+      "tarefas","menu tarefas","onde estão as tarefas","onde estao as tarefas",
+      "como fazer tarefas","lista de tarefas","o que são tarefas","o que sao tarefas"
+    ],
+    resposta:
+"📋 TAREFAS NA NOMARTEMZ\n\n" +
+"No menu Tarefas (e no Dashboard) encontras actividades para ganhar saldo:\n" +
+"• Pesquisas (ex. CPX Research e outras)\n" +
+"• Ofertas de apps, YouTube, Facebook e parceiros\n" +
+"• Outras missões disponíveis no momento\n\n" +
+"Como aproveitar:\n" +
+"1. Entra em Tarefas / Dashboard\n" +
+"2. Escolhe uma oferta que consigas completar\n" +
+"3. Segue as instruções ao pé da letra\n" +
+"4. Espera a validação e vê o crédito no saldo / histórico\n\n" +
+"A disponibilidade muda com o tempo — se uma oferta sumir, procura outra activa."
+  },
+  {
+    id: "chatmz_info",
+    cat: "plataforma",
+    keywords: [
+      "chatmz","chat mz","chat","conversar","mensagens do chat","enviar mensagem chat"
+    ],
+    resposta:
+"💬 CHATMZ\n\n" +
+"O ChatMZ é o espaço para os utilizadores conversarem entre si na plataforma.\n\n" +
+"• Podes enviar texto e, se estiver activo, imagens ou vídeos\n" +
+"• Pode existir limite de envios — a página indica se podes comprar mais\n" +
+"• A equipa pode intervir como NomarteMZ quando necessário\n\n" +
+"Este assistente (eu) serve para dúvidas sobre como usar o site — não substitui o ChatMZ entre utilizadores."
+  },
+  {
+    id: "loja_jogos",
+    cat: "jogos",
+    keywords: [
+      "loja do jogo","comprar no jogo","pagamento m-pesa jogo","e-mola","emola",
+      "vidas na loja","pacote de vidas","pagamento manual"
+    ],
+    resposta:
+"🛒 LOJA DOS JOGOS (FruitMergMZ e Safari Match)\n\n" +
+"Nas lojas dos jogos podes comprar vidas ou pacotes com pagamento manual:\n\n" +
+"1. Escolhe o pacote na loja do jogo\n" +
+"2. Envia o valor por M-Pesa ou E-Mola conforme as instruções\n" +
+"3. Coloca o ID real da transação\n" +
+"4. A equipa confirma ou contacta-te se houver dúvida\n\n" +
+"⚠️ Nunca inventes um ID — isso pode bloquear a conta.\n" +
+"Vidas ilimitadas valem só para o jogo em que compraste (Fruit ou Safari)."
+  },
+  {
+    id: "apk_app",
+    cat: "plataforma",
+    keywords: [
+      "apk","app","aplicativo","descarregar app","download app","instalar app",
+      "versão app","versao app","nomartemz apk"
+    ],
+    resposta:
+"📱 APP / APK NOMARTEMZ\n\n" +
+"Quando houver APK oficial, usa sempre o botão de download do próprio site NomarteMZ (páginas de missões ou ofertas).\n\n" +
+"• Instala apenas ficheiros vindos dos links oficiais\n" +
+"• Entra com o mesmo email da conta web para manter o progresso\n" +
+"• Se o download falhar, verifica espaço e permissões do telemóvel\n\n" +
+"Dúvidas: nomartedigital@gmail.com"
+  },
+  {
+    id: "historico",
+    cat: "saldo",
+    keywords: [
+      "histórico de ganhos","historico de ganhos","histórico","historico",
+      "movimentos","extrato","onde vejo os ganhos"
+    ],
+    resposta:
+"📜 HISTÓRICO DE GANHOS\n\n" +
+"No Histórico vês os movimentos de dinheiro da conta (pesquisas, jogos, roleta com prémio em MT, x2, etc.).\n\n" +
+"• «Perdeu» e «+1 giro» na roleta normalmente não entram no histórico\n" +
+"• Quando o x2 está activo, a parte extra pode aparecer identificada\n" +
+"• O saldo AdSense tem gestão separada na página Ads\n\n" +
+"Se um valor não aparecer, anota a data e a origem e contacta nomartedigital@gmail.com"
+  },
+  {
+    id: "conversao_cambio",
+    cat: "saldo",
+    keywords: [
+      "câmbio","cambio","taxa","conversão usd","conversao usd","dólar","dolar",
+      "63,9","63.9","quanto é em metical","quanto e em metical"
+    ],
+    resposta:
+"💱 CONVERSÃO USD ↔ MZN\n\n" +
+"• O saldo pode aparecer em MZN e em USD\n" +
+"• O mínimo de saque é 5 USD; no momento do saque o valor é convertido para Metical\n" +
+"• A taxa de referência usada no assistente é cerca de 1 USD ≈ 63,9 MZN (pode variar)\n" +
+"• Exemplo: 5 USD ≈ 319,50 MT com essa taxa\n\n" +
+"Confirma sempre os valores na página de Saque antes de enviar o pedido."
+  },
+
+
+  {
+    id: "sou_bot",
+    cat: "plataforma",
+    keywords: [
+      "és um bot","es um bot","é um bot","e um bot","és humano","es humano",
+      "inteligência artificial","inteligencia artificial","ia","robot","robô","robo",
+      "quem és","quem es","o que és","o que es"
+    ],
+    resposta:
+"🤖 Sou o assistente automático da NomarteMZ.\n\n" +
+"Fui programado para ajudar os utilizadores com dúvidas sobre a plataforma (tarefas, AdSense, jogos, saque, roleta, etc.).\n\n" +
+"• Posso errar ou não ter todos os detalhes actualizados\n" +
+"• Se alguma informação não estiver clara ou precisares de suporte humano, contacta os canais oficiais:\n" +
+"  — Email: nomartedigital@gmail.com\n" +
+"  — Instagram: @nomartemz\n" +
+"  — Facebook e YouTube no rodapé do site\n\n" +
+"A equipa responde o mais breve possível."
+  },
+
+  {
+    id: "cumprimento",
+    cat: "plataforma",
+    keywords: ["olá","ola","oi","bom dia","boa tarde","boa noite","hello","hi","hey"],
+    resposta:
+"Olá! 👋 Sou o assistente da NomarteMZ.\n\n" +
+"Posso ajudar com:\n" +
+"• 📢 AdSense (anunciar a partir de 50 MT)\n" +
+"• 💸 Saque (tempo, mínimo 5 USD, como sacar rápido)\n" +
+"• 🚀 Como ganhar mais dinheiro\n" +
+"• 🎡 Roleta, sorteio e missões\n" +
+"• 🎮 FruitMergMZ e Safari Match\n" +
+"• 👤 Conta, login e bloqueios\n\n" +
+"Escreve a tua dúvida em poucas palavras."
+  },
+  {
+    id: "obrigado",
+    cat: "plataforma",
+    keywords: ["obrigado","obrigada","valeu","thanks","ok obrigado"],
+    resposta: "Nós que agradecemos! 🙌 Qualquer outra dúvida sobre a NomarteMZ, pergunta à vontade."
+  }
+];
+
+/* --- UTILITÁRIOS --- */
+function norm(s) {
+  return String(s || "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function logLine(msg, tipo) {
+  var el = document.getElementById("log");
+  if (!el) return;
+  var d = document.createElement("div");
+  d.className = tipo || "";
+  d.textContent = new Date().toLocaleTimeString("pt-MZ") + " · " + msg;
+  el.insertBefore(d, el.firstChild);
+}
+
+function escHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function usdToMzn(usd) {
+  return (parseFloat(usd) * TAXA_CAMBIO).toFixed(2);
+}
+
+/* --- FAQs PERSONALIZADAS --- */
+function loadCustomFaqs() {
+  try { return JSON.parse(localStorage.getItem("nmz_bot_custom_faqs") || "[]"); }
+  catch (e) { return []; }
+}
+function saveCustomFaqs(arr) {
+  localStorage.setItem("nmz_bot_custom_faqs", JSON.stringify(arr));
+}
+function allFaqs() { return FAQS.concat(loadCustomFaqs()); }
+
+/* --- MOTOR DE CONTEXTO --- */
+function pontuarFaq(faq, textoNorm) {
+  var score = 0, hits = 0;
+  var keys = faq.keywords || [];
+  for (var i = 0; i < keys.length; i++) {
+    var k = norm(keys[i]);
+    if (k.length < 2) continue;
+    if (textoNorm.indexOf(k) >= 0) {
+      hits++;
+      score += 10 + Math.min(20, k.length);
+      if (k.indexOf("adsense") >= 0 || k.indexOf("ad sense") >= 0) score += 50;
+      if (k === "ads" || k === "anunciar" || k === "campanha") score += 20;
+      if (k === "50 mt" || k === "50mt" || k === "mínimo" || k === "minimo") score += 30;
+      if (
+        k.indexOf("quanto tempo") >= 0 ||
+        k.indexOf("mínimo") >= 0 || k.indexOf("minimo") >= 0 ||
+        k.indexOf("sacar rápido") >= 0 || k.indexOf("sacar rapido") >= 0 ||
+        k.indexOf("ganhar muito") >= 0 || k.indexOf("ganhar mais") >= 0 ||
+        k.indexOf("como começar") >= 0 || k.indexOf("como comecar") >= 0 ||
+        k.indexOf("confiável") >= 0 || k.indexOf("confiavel") >= 0 ||
+        k.indexOf("preciso pagar") >= 0
+      ) {
+        score += 25;
+      }
+    }
+  }
+  if (hits === 0) return { score: 0, hits: 0 };
+  var pri = (CATEGORIAS[faq.cat] && CATEGORIAS[faq.cat].prioridade) || 50;
+  score = score * (1 + pri / 200);
+  return { score: score, hits: hits };
+}
+
+function analisarPergunta(textoOriginal) {
+  var t = norm(textoOriginal);
+  var faqs = allFaqs();
+  var ranked = [];
+  for (var i = 0; i < faqs.length; i++) {
+    var p = pontuarFaq(faqs[i], t);
+    if (p.score > 0) ranked.push({ faq: faqs[i], score: p.score, hits: p.hits });
+  }
+  ranked.sort(function (a, b) {
+    if (b.score !== a.score) return b.score - a.score;
+    return b.hits - a.hits;
+  });
+  return ranked;
+}
+
+var contextoUsuario = { ultimaCat: null, em: 0 };
+
+function montarResposta(textoOriginal) {
+  var t = norm(textoOriginal);
+  var ranked = analisarPergunta(textoOriginal);
+
+  if (t.length < 15 && contextoUsuario.ultimaCat && (Date.now() - contextoUsuario.em) < 5 * 60 * 1000) {
+    textoOriginal += " " + contextoUsuario.ultimaCat;
+    ranked = analisarPergunta(textoOriginal);
+  }
+
+  if (!ranked.length || ranked[0].score < 12) {
+    registarSemResposta(textoOriginal);
+    actualizarStats(false);
+    return { texto: fallbackInteligente(), categorias: [], acertou: false };
+  }
+
+  var escolhidas = [ranked[0]];
+
+  if (
+    ranked[1] &&
+    ranked[1].score >= ranked[0].score * 0.55 &&
+    ranked[1].faq.cat !== ranked[0].faq.cat &&
+    ranked[1].hits >= 1
+  ) {
+    escolhidas.push(ranked[1]);
+  }
+
+  if (escolhidas.length > 1 && escolhidas[0].faq.id === "cumprimento") {
+    escolhidas.shift();
+  }
+
+  if (
+    (t.indexOf("adsense") >= 0 || t.indexOf("ads") >= 0 || t.indexOf("anunc") >= 0) &&
+    escolhidas[0].faq.cat === "plataforma"
+  ) {
+    for (var i = 0; i < ranked.length; i++) {
+      if (ranked[i].faq.cat === "adsense") {
+        escolhidas = [ranked[i]];
+        for (var j = 0; j < ranked.length; j++) {
+          if (ranked[j].faq.cat === "saldo" && ranked[j].score >= ranked[i].score * 0.4) {
+            escolhidas.push(ranked[j]);
+            break;
+          }
+        }
+        break;
+      }
+    }
+  }
+
+  contextoUsuario.ultimaCat = escolhidas[0].faq.cat;
+  contextoUsuario.em = Date.now();
+
+  var partes = [], cats = [];
+  for (var c = 0; c < escolhidas.length; c++) {
+    var f = escolhidas[c].faq;
+    var label = (CATEGORIAS[f.cat] && CATEGORIAS[f.cat].nome) || "ℹ️ Informação";
+    cats.push(label);
+    partes.push(label + "\n" + f.resposta.replace(/\n\n+/g, "\n"));
+  }
+
+  if (escolhidas.length > 1) {
+    var catsIds = escolhidas.map(function (x) { return x.faq.cat; });
+    if (catsIds.indexOf("adsense") >= 0 && catsIds.indexOf("saldo") >= 0) {
+      partes.push(
+        "📌 Nota importante\n" +
+        "O saldo AdSense (para anunciar) e o saldo normal (pesquisas, jogos, roleta) são carteiras diferentes.\n" +
+        "O saque em Perfil usa o saldo normal — não retira automaticamente o saldo AdSense."
+      );
+    }
+  }
+
+  var textoFinal = limitarResposta(partes.join("\n\n————\n\n"), 900);
+  actualizarStats(true);
+  return { texto: textoFinal, categorias: cats, acertou: true };
+}
+
+function limitarResposta(texto, max) {
+  max = max || 900;
+  if (texto.length <= max) return texto;
+  return texto.slice(0, max - 3) + "...";
+}
+
+function fallbackInteligente() {
+  return (
+    "Não tenho a certeza sobre isso, mas posso ajudar com:\n" +
+    "• 📢 AdSense e como depositar / recarregar\n" +
+    "• 📺 Ofertas YouTube e 📘 Facebook\n" +
+    "• 🔬 CPX Research e outras tarefas\n" +
+    "• 💸 Saque (mínimo 5 USD, tempos, métodos)\n" +
+    "• 🎡 Roleta, sorteio e missões\n" +
+    "• 🎮 FruitMergMZ e Safari Match\n" +
+    "• 👤 Conta, login e bloqueios\n\n" +
+    "Tenta perguntar com outras palavras ou escreve para\n" +
+    "nomartedigital@gmail.com com o email da conta."
+  );
+}
+
+/* --- LOG DE PERGUNTAS SEM RESPOSTA + STATS --- */
+function registarSemResposta(pergunta) {
+  try {
+    var arr = JSON.parse(localStorage.getItem("nmz_bot_miss") || "[]");
+    arr.unshift({ q: String(pergunta).slice(0, 300), em: Date.now() });
+    var corte = Date.now() - 24 * 60 * 60 * 1000;
+    arr = arr.filter(function (x) { return x.em >= corte; });
+    if (arr.length > 50) arr = arr.slice(0, 50);
+    localStorage.setItem("nmz_bot_miss", JSON.stringify(arr));
+  } catch (e) {}
+  renderMiss();
+  logLine("Sem FAQ · " + String(pergunta).slice(0, 50), "miss");
+}
+
+function getMiss() {
+  try {
+    var arr = JSON.parse(localStorage.getItem("nmz_bot_miss") || "[]");
+    var corte = Date.now() - 24 * 60 * 60 * 1000;
+    return arr.filter(function (x) { return x.em >= corte; });
+  } catch (e) { return []; }
+}
+
+function renderMiss() {
+  var box = document.getElementById("listaMiss");
+  if (!box) return;
+  var arr = getMiss();
+  var elMiss = document.getElementById("stMiss");
+  if (elMiss) elMiss.textContent = String(arr.length);
+  if (!arr.length) {
+    box.innerHTML = '<span style="color:#4cd964;font-size:.78rem">Nenhuma nas últimas 24h.</span>';
+    return;
+  }
+  var html = "";
+  for (var i = 0; i < arr.length; i++) {
+    html +=
+      '<div class="item"><div style="color:#e2e8f0">' + escHtml(arr[i].q) +
+      '</div><div style="font-size:.65rem;color:#64748b;margin-top:3px">' +
+      new Date(arr[i].em).toLocaleString("pt-MZ") +
+      '</div><button type="button" class="btn btn-sec" onclick="preencherFaqFromMiss(' + i + ')">＋ Criar FAQ a partir disto</button></div>';
+  }
+  box.innerHTML = html;
+}
+
+function preencherFaqFromMiss(i) {
+  var arr = getMiss();
+  if (!arr[i]) return;
+  document.getElementById("newKw").value = arr[i].q.split(/\s+/).slice(0, 6).join(", ");
+  document.getElementById("newAns").value = "";
+  document.getElementById("newAns").focus();
+  alert("Preenche a resposta e clica em Adicionar FAQ.");
+}
+
+function addCustomFaq() {
+  var kw = (document.getElementById("newKw").value || "").trim();
+  var ans = (document.getElementById("newAns").value || "").trim();
+  if (!kw || !ans) { alert("Preenche palavras-chave e resposta."); return; }
+  var arr = loadCustomFaqs();
+  arr.push({
+    id: "custom_" + Date.now(),
+    cat: "plataforma",
+    keywords: kw.split(",").map(function (s) { return s.trim(); }).filter(Boolean),
+    resposta: ans
+  });
+  saveCustomFaqs(arr);
+  localStorage.removeItem("nmz_bot_done_v3");
+  document.getElementById("newKw").value = "";
+  document.getElementById("newAns").value = "";
+  logLine("FAQ extra adicionada + cache limpo", "ok");
+  alert("FAQ adicionada neste dispositivo.");
+}
+
+function limparFaqsCustom() {
+  if (!confirm("Apagar todas as FAQs extra?")) return;
+  localStorage.removeItem("nmz_bot_custom_faqs");
+  logLine("FAQs extra removidas", "skip");
+  alert("Feito.");
+}
+
+function actualizarStats(acertou) {
+  try {
+    var s = JSON.parse(localStorage.getItem("nmz_bot_stats") || '{"total":0,"hit":0}');
+    s.total++;
+    if (acertou) s.hit++;
+    localStorage.setItem("nmz_bot_stats", JSON.stringify(s));
+    var a = document.getElementById("stTotal"); if (a) a.textContent = String(s.total);
+    var b = document.getElementById("stHit"); if (b) b.textContent = s.total ? Math.round((s.hit / s.total) * 100) + "%" : "0%";
+  } catch (e) {}
+}
+
+function loadStatsUI() {
+  try {
+    var s = JSON.parse(localStorage.getItem("nmz_bot_stats") || '{"total":0,"hit":0}');
+    var a = document.getElementById("stTotal"); if (a) a.textContent = String(s.total || 0);
+    var b = document.getElementById("stHit"); if (b) b.textContent = s.total ? Math.round((s.hit / s.total) * 100) + "%" : "0%";
+    var c = document.getElementById("stMiss"); if (c) c.textContent = String(getMiss().length);
+  } catch (e) {}
+}
+
+/* --- UI DO CHAT --- */
+function addMsg(who, text, cats) {
+  var box = document.getElementById("chat");
+  var d = document.createElement("div");
+  d.className = "msg " + (who === "bot" ? "bot" : "user");
+  var html = '<div class="who">' + (who === "bot" ? "🤖 Assistente NomarteMZ" : "Tu") + "</div>";
+  if (cats && cats.length) html += '<div class="cat">' + escHtml(cats.join(" · ")) + "</div>";
+  d.innerHTML = html;
+  d.appendChild(document.createTextNode(text));
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  guardarConversa();
+}
+
+function guardarConversa() {
+  try {
+    var msgs = [];
+    document.querySelectorAll("#chat .msg").forEach(function (el) {
+      var who = el.classList.contains("bot") ? "bot" : "user";
+      var txt = el.textContent || "";
+      msgs.push({ who: who, txt: txt.slice(0, 2000) });
+    });
+    if (msgs.length > 60) msgs = msgs.slice(-60);
+    localStorage.setItem("nmz_bot_conversa", JSON.stringify(msgs));
+  } catch (e) {}
+}
+
+function carregarConversa() {
+  try {
+    var msgs = JSON.parse(localStorage.getItem("nmz_bot_conversa") || "[]");
+    if (!msgs.length) return false;
+    var box = document.getElementById("chat");
+    box.innerHTML = "";
+    for (var i = 0; i < msgs.length; i++) {
+      var d = document.createElement("div");
+      d.className = "msg " + (msgs[i].who === "bot" ? "bot" : "user");
+      var html = '<div class="who">' + (msgs[i].who === "bot" ? "🤖 Assistente NomarteMZ" : "Tu") + "</div>";
+      d.innerHTML = html;
+      d.appendChild(document.createTextNode(msgs[i].txt));
+      box.appendChild(d);
+    }
+    box.scrollTop = box.scrollHeight;
+    return true;
+  } catch (e) { return false; }
+}
+
+function limparConversa() {
+  if (!confirm("Apagar a conversa guardada?")) return;
+  localStorage.removeItem("nmz_bot_conversa");
+  document.getElementById("chat").innerHTML = "";
+  logLine("Conversa apagada", "skip");
+}
+
+function exportarConversa() {
+  try {
+    var msgs = JSON.parse(localStorage.getItem("nmz_bot_conversa") || "[]");
+    if (!msgs.length) { alert("Sem conversa para exportar."); return; }
+    var txt = msgs.map(function (m) { return (m.who === "bot" ? "🤖" : "👤") + " " + m.txt; }).join("\n\n");
+    var blob = new Blob([txt], { type: "text/plain" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "conversa-assistente-nomartemz.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+    logLine("Conversa exportada", "ok");
+  } catch (e) { alert("Erro ao exportar."); }
+}
+
+function ask(q) {
+  document.getElementById("inp").value = q;
+  enviarLocal();
+}
+
+function enviarLocal() {
+  var inp = document.getElementById("inp");
+  var q = (inp.value || "").trim();
+  if (!q) return;
+  addMsg("user", q);
+  inp.value = "";
+  var out = montarResposta(q);
+  setTimeout(function () { addMsg("bot", out.texto, out.categorias); }, 250);
+}
+
+/* --- INIT --- */
+loadStatsUI();
+renderMiss();
+if (!carregarConversa()) {
+  addMsg(
+    "bot",
+    "Olá! 👋 Sou o assistente da NomarteMZ.\n\n" +
+    "Posso ajudar-te com:\n" +
+    "• 📢 AdSense — depositar, preços e campanhas\n" +
+    "• 📺 Ofertas YouTube e 📘 Facebook\n" +
+    "• 🔬 CPX Research e tarefas\n" +
+    "• 💸 Saque (mínimo 5 USD)\n" +
+    "• 🎡 Roleta, sorteio, missões\n" +
+    "• 🎮 FruitMergMZ e Safari Match\n" +
+    "• 👤 Conta e bloqueios\n\n" +
+    "Sou um bot programado para ajudar. Se alguma informação não for clara, fala connosco nos canais oficiais (nomartedigital@gmail.com · @nomartemz).\n\nEscreve a tua dúvida em baixo.",
+    ["🤖 Assistente"]
+  );
+}
+logLine("Assistente pronto (100% local)", "ok");
+
+</script>
+</body>
+</html>

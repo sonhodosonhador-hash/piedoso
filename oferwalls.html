@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Inquéritos Remunerados | NomarteMZ</title>
+    
+    <!-- Firebase e Fontes -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0F1C2E;
+            color: #EFF3F8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: #16263d;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,184,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .back-btn {
+            background: rgba(255,255,255,0.08);
+            border: none;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .title { font-size: 1.1rem; font-weight: 700; color: #FFD966; }
+
+        /* Conteúdo */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        h1 span { color: #4cd964; }
+
+        p.description {
+            color: #A0AEC0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 400px;
+        }
+
+        /* Card de Info */
+        .info-card {
+            background: rgba(76, 217, 100, 0.08);
+            border: 1px solid rgba(76, 217, 100, 0.25);
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .info-card h3 { color: #4cd964; font-size: 0.9rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;}
+        .info-card ul { list-style: none; color: #cbd5e1; font-size: 0.85rem; line-height: 1.6; }
+        .info-card li { margin-bottom: 6px; display: flex; gap: 8px; align-items: flex-start; }
+        .info-card li::before { content: '✓'; color: #4cd964; font-weight: bold; }
+
+        /* Botão Principal */
+        .btn-iniciar {
+            background: linear-gradient(90deg, #FFB347, #FF8C00);
+            color: #0A0C10;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 8px 25px rgba(255, 140, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-iniciar:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(255, 140, 0, 0.4); }
+        .btn-iniciar:active { transform: translateY(0); }
+        .btn-iniciar:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+        /* Loading */
+        .loading-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 215, 0, 0.2);
+            border-top-color: #FFD966;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e74c3c;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Tela de Loading -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="spinner"></div>
+        <p style="color:#A0AEC0">A preparar os inquéritos...</p>
+    </div>
+
+    <!-- Tela Principal -->
+    <div id="mainScreen" style="display: none; flex-direction: column; min-height: 100vh;">
+        <div class="top-bar">
+            <a href="dashboard.html" class="back-btn">←</a>
+            <div class="title">Inquéritos Remunerados</div>
+            <div style="width: 40px;"></div> <!-- Espaçador -->
+        </div>
+
+        <div class="container">
+            <div class="hero-icon">💰</div>
+            <h1>Responda e <span>Ganhe</span></h1>
+            <p class="description">
+                Partilhe a sua opinião sobre produtos, serviços e marcas. 
+                Cada inquérito concluído com sucesso adiciona dinheiro diretamente ao seu saldo.
+            </p>
+
+            <div class="info-card">
+                <h3>💡 Como funciona?</h3>
+                <ul>
+                    <li>Será redirecionado para a nossa plataforma parceira (TheoremReach).</li>
+                    <li>Escolha um inquérito que se adeque ao seu perfil.</li>
+                    <li>Responda com honestidade até ao fim.</li>
+                    <li>O seu saldo será atualizado automaticamente no NomarteMZ.</li>
+                </ul>
+            </div>
+
+            <button class="btn-iniciar" id="btnIniciar" onclick="abrirInqueritos()">
+                🚀 Começar Inquéritos
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ===== CONFIGURAÇÃO FIREBASE =====
+        const firebaseConfig = {
+            apiKey: "AIzaSyDarJP3MngONYBSfXbt8JeT4e4aUXEWFIo",
+            authDomain: "nomartemz.firebaseapp.com",
+            projectId: "nomartemz",
+            storageBucket: "nomartemz.firebasestorage.app",
+            messagingSenderId: "1018600526778",
+            appId: "1:1018600526778:web:ef96916cbe30dbcb8f4383"
+        };
+        
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const auth = firebase.auth();
+        
+        // As tuas chaves da TheoremReach
+        const THEOREM_API_KEY = "9ff327849dcb55d93fee0ff49c56";
+
+        let currentUid = null;
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 4000);
+        }
+
+        // Verificar se o utilizador está logado
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                currentUid = user.uid;
+                document.getElementById('loadingScreen').style.display = 'none';
+                document.getElementById('mainScreen').style.display = 'flex';
+            } else {
+                // Se não estiver logado, vai para o login
+                window.location.href = "login.html";
+            }
+        });
+
+        // Função para abrir a TheoremReach
+        function abrirInqueritos() {
+            if (!currentUid) {
+                showToast("Erro: Utilizador não autenticado. Faça login novamente.");
+                return;
+            }
+
+            const btn = document.getElementById('btnIniciar');
+            btn.disabled = true;
+            btn.innerHTML = "A abrir... ⏳";
+
+            // Construir a URL com a API Key e o UID do utilizador
+            const url = `https://theoremreach.com/respondent_entry/direct?api_key=${THEOREM_API_KEY}&user_id=${currentUid}`;
+
+            // Abrir numa nova aba
+            const newWindow = window.open(url, '_blank');
+
+            // Voltar o botão ao normal após 3 segundos
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = "🚀 Começar Inquéritos";
+            }, 3000);
+            
+            if (!newWindow || newWindow.closed || typeof newWindow.closed == 'undefined') {
+                showToast("O navegador bloqueou o pop-up. Por favor, permita pop-ups para este site.");
+            }
+        }
+    </script>
+</body>
+</html>

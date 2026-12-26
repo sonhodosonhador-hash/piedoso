@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NomarteMZ - Histórico de Ganhos</title>
+    <link rel="stylesheet" href="CSS/dashboard.css">
+    <style>
+    
+        <!-- 🔥 MANIFEST PARA PWA (APP) -->
+    <link rel="manifest" href="/manifest.json">
+    
+        /* Estilos específicos para a página de histórico */
+        .historico-container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .header-historico {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px 0;
+            border-bottom: 2px solid #252B36;
+        }
+        
+        .header-historico h2 {
+            color: #FFD966;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+        
+        .btn-voltar {
+            background: #1E242E;
+            border: 1px solid #252B36;
+            color: #A0AEC0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .btn-voltar:hover {
+            background: #252B36;
+            color: white;
+        }
+        
+        .resumo-ganhos {
+            background: linear-gradient(135deg, #1B3A2F 0%, #0F2A1E 100%);
+            border: 1px solid #2D6A4F;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+        
+        .ganho-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .ganho-label {
+            color: #A0AEC0;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .ganho-valor {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .ganho-valor.usd {
+            color: #FFD966;
+        }
+        
+        .ganho-valor.mzn {
+            color: #4CD964;
+        }
+        
+        .ganho-valor.total {
+            color: #FFB347;
+            font-size: 1.5rem;
+        }
+        
+        .lista-historico {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .historico-card {
+            background: linear-gradient(135deg, #1A1F2B 0%, #13171F 100%);
+            border: 1px solid #252B36;
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .historico-card:hover {
+            border-color: #FFB347;
+            box-shadow: 0 4px 15px rgba(255, 179, 71, 0.2);
+        }
+        
+        .historico-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+        
+        .historico-icone {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .icone-pesquisa {
+            background: linear-gradient(135deg, #2D6A4F, #1B4D3E);
+        }
+        
+        .icone-bonus {
+            background: linear-gradient(135deg, #FFB347, #FF8C00);
+        }
+        
+        .icone-referencia {
+            background: linear-gradient(135deg, #6C5CE7, #4A3FCF);
+        }
+        
+        .icone-saque {
+            background: linear-gradient(135deg, #E74C3C, #C0392B);
+        }
+        
+        .historico-detalhes h4 {
+            margin: 0;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .historico-detalhes p {
+            margin: 3px 0 0 0;
+            color: #718096;
+            font-size: 0.75rem;
+        }
+        
+        .historico-valores {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        
+        .valor-ganho {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        
+        .valor-ganho.positivo {
+            color: #4CD964;
+        }
+        
+        .valor-ganho.negativo {
+            color: #E74C3C;
+        }
+        
+        .valor-mzn {
+            color: #718096;
+            font-size: 0.75rem;
+        }
+        
+        .filtros {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding: 5px 0;
+        }
+        
+        .filtro-btn {
+            background: #1E242E;
+            border: 1px solid #252B36;
+            color: #A0AEC0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-size: 0.85rem;
+        }
+        
+        .filtro-btn.ativo {
+            background: linear-gradient(135deg, #FFB347, #FF8C00);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .sem-historico {
+            text-align: center;
+            padding: 60px 20px;
+            display: none;
+        }
+        
+        .sem-historico .emoji {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .sem-historico h3 {
+            color: #A0AEC0;
+            margin-bottom: 10px;
+        }
+        
+        .sem-historico p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .loading-spinner {
+            text-align: center;
+            padding: 40px;
+            color: #A0AEC0;
+        }
+        
+        .loading-spinner .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #252B36;
+            border-top-color: #FFB347;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+<style id="nmz-nav">
+.bottom-nav{position:fixed!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;z-index:1000!important;background:#16263d!important;display:flex!important;justify-content:space-around!important;padding:10px 4px 12px!important;box-shadow:0 -8px 20px rgba(0,0,0,.3)!important;border-top:1px solid rgba(255,255,255,.06)!important}
+.bottom-nav button{flex:1!important;background:none!important;border:none!important;cursor:pointer!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;color:#cfd8e3!important;font-weight:600!important;font-family:inherit!important;padding:6px 2px!important;border-radius:10px!important;font-size:inherit!important}
+.bottom-nav button .bn-icon{font-size:1.2rem!important;line-height:1!important}
+.bottom-nav button .bn-label{font-size:.62rem!important;font-weight:600!important}
+.bottom-nav button:hover{color:#FFB800!important}
+.bottom-nav button.bn-active{color:#FFB800!important;background:rgba(255,184,0,.1)!important}
+body{padding-bottom:90px!important}
+.nmz-footer{background:#0F1C2E;padding:40px 16px 110px;border-top:1px solid rgba(255,184,0,.15);margin-top:40px;color:#EFF3F8;font-family:inherit}
+.nmz-footer a{text-decoration:none;color:inherit}
+.nmz-footer-inner{max-width:1100px;margin:0 auto}
+.nmz-footer-brand{text-align:center;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.nmz-footer-brand .name{font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,#FFD966,#FFB347);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nmz-footer-brand .slogan{font-size:.88rem;color:#A0AEC0;margin-top:6px}
+.nmz-footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;margin-bottom:24px}
+.nmz-footer-col h4{font-size:.82rem;font-weight:700;color:#FFB800;margin:0 0 10px}
+.nmz-footer-col ul{list-style:none;padding:0;margin:0}
+.nmz-footer-col li{margin-bottom:8px}
+.nmz-footer-col a{color:#cfd8e3;font-size:.8rem}
+.nmz-footer-contact{text-align:center;font-size:.8rem;color:#A0AEC0;margin-bottom:16px;line-height:1.7}
+.nmz-footer-contact a{color:#FFB800}
+.nmz-footer-bottom{text-align:center;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.nmz-footer-social{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.nmz-footer-social a{width:40px;height:40px;border-radius:50%;background:#16263d;border:1px solid rgba(255,255,255,.1);display:inline-flex;align-items:center;justify-content:center;color:#cfd8e3;font-weight:700;font-size:.85rem}
+.nmz-footer-copy{font-size:.72rem;color:#7A8292}
+</style>
+
+</head>
+<body>
+    <!-- Topo -->
+    <header class="top-bar">
+        <div class="logo-area" onclick="window.location.href='dashboard.html'" style="cursor: pointer;">
+            <img src="Assets/images/logo.png" alt="NomarteMZ Logo" class="logo">
+            <h1 class="site-name">
+                <span class="nomarte">Nomarte</span><span class="mz">MZ</span>
+            </h1>
+            <img src="Assets/images/Mozambique.png" alt="Mozambique" class="mozambique-img">
+        </div>
+        
+        <!-- SALDO - Clicável para voltar ao dashboard -->
+        <div class="saldo-box" onclick="event.stopPropagation(); window.location.href='dashboard.html'">
+            <span>$<span id="saldoUSD">0.00</span> USD</span>
+            <span><span id="saldoMZN">0.00</span> MZN</span>
+        </div>
+    </header>
+
+    <main class="dashboard-content">
+        <div class="historico-container">
+            <!-- Cabeçalho -->
+            <div class="header-historico">
+                <h2>📊 Histórico de Ganhos</h2>
+                <button class="btn-voltar" onclick="window.location.href='dashboard.html'">
+                    ← Voltar
+                </button>
+            </div>
+            
+            <!-- Resumo -->
+            <div class="resumo-ganhos">
+                <div class="ganho-item">
+                    <span class="ganho-label">Total USD</span>
+                    <span class="ganho-valor total" id="totalGanhos">$0.00</span>
+                </div>
+                <div class="ganho-item">
+                    <span class="ganho-label">Saldo Atual</span>
+                    <span class="ganho-valor usd" id="saldoAtualUSD">$0.00</span>
+                </div>
+                <div class="ganho-item">
+                    <span class="ganho-label">Em MZN</span>
+                    <span class="ganho-valor mzn" id="saldoAtualMZN">0.00 MT</span>
+                </div>
+            </div>
+            
+            <!-- Filtros -->
+            <div class="filtros">
+    <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
+    <button class="filtro-btn" data-filtro="pesquisa">Pesquisas</button>
+    <button class="filtro-btn" data-filtro="bonus">Bônus</button>
+    <button class="filtro-btn" data-filtro="referencia">Referências</button>
+    <button class="filtro-btn" data-filtro="saque">Saques</button>
+    <button class="filtro-btn" data-filtro="jogo">🎮 Jogo</button>  <!-- ADICIONAR ESTE -->
+</div>
+            
+            <!-- Loading -->
+            <div class="loading-spinner" id="loadingHistorico">
+                <div class="spinner"></div>
+                <p>Carregando histórico...</p>
+            </div>
+            
+            <!-- Lista de Histórico -->
+            <div class="lista-historico" id="listaHistorico"></div>
+            
+            <!-- Sem histórico -->
+            <div class="sem-historico" id="semHistorico">
+                <div class="emoji">📭</div>
+                <h3>Nenhum registro encontrado</h3>
+                <p>Complete tarefas para começar a ganhar!</p>
+                <button class="btn-voltar" onclick="window.location.href='dashboard.html'" style="margin-top: 15px;">
+                    Ver tarefas disponíveis
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Menu inferior -->
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    
+    <script>
+        // Constantes
+        const TAXA_CAMBIO = 63.9;
+        let historicoCompleto = [];
+        let filtroAtual = 'todos';
+        
+        // Inicialização
+        document.addEventListener("DOMContentLoaded", () => {
+            verificarAutenticacao();
+            configurarFiltros();
+        });
+        
+        // Verificar autenticação
+        function verificarAutenticacao() {
+            firebase.auth().onAuthStateChanged((user) => {
+                if (!user) {
+                    window.location.href = "login.html";
+                    return;
+                }
+                
+                carregarDados(user);
+            });
+        }
+        
+        // Carregar dados do usuário
+        function carregarDados(user) {
+            const userRef = firebase.firestore().collection("users").doc(user.uid);
+            
+            // Listener em tempo real
+            userRef.onSnapshot((doc) => {
+                if (doc.exists) {
+                    const data = doc.data();
+                    
+                    // Atualizar saldo no topo
+                    const saldoUSD = parseFloat(data.saldoUSD || 0).toFixed(2);
+                    const saldoMZN = parseFloat(data.saldoMZN || (saldoUSD * TAXA_CAMBIO)).toFixed(2);
+                    
+                    document.getElementById("saldoUSD").textContent = saldoUSD;
+                    document.getElementById("saldoMZN").textContent = saldoMZN;
+                    document.getElementById("saldoAtualUSD").textContent = `$${saldoUSD}`;
+                    document.getElementById("saldoAtualMZN").textContent = `${saldoMZN} MT`;
+                    
+                    // Carregar histórico
+                    const historico = data.historico || [];
+                    historicoCompleto = historico.sort((a, b) => {
+                        return new Date(b.data) - new Date(a.data);
+                    });
+                    
+                    // Calcular total de ganhos (apenas entradas positivas)
+                    const totalGanhos = historicoCompleto
+                        .filter(item => item.valorUSD > 0)
+                        .reduce((sum, item) => sum + (parseFloat(item.valorUSD) || 0), 0);
+                    
+                    document.getElementById("totalGanhos").textContent = `$${totalGanhos.toFixed(2)}`;
+                    
+                    // Renderizar histórico com filtro atual
+                    filtrarEExibir(filtroAtual);
+                }
+            }, (error) => {
+                console.error("Erro ao carregar dados:", error);
+                document.getElementById("loadingHistorico").style.display = 'none';
+                document.getElementById("semHistorico").style.display = 'block';
+            });
+        }
+        
+        // Configurar filtros
+        function configurarFiltros() {
+            const botoesFiltro = document.querySelectorAll('.filtro-btn');
+            
+            botoesFiltro.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Atualizar botão ativo
+                    botoesFiltro.forEach(b => b.classList.remove('ativo'));
+                    btn.classList.add('ativo');
+                    
+                    // Aplicar filtro
+                    filtroAtual = btn.dataset.filtro;
+                    filtrarEExibir(filtroAtual);
+                });
+            });
+        }
+        
+        // Filtrar e exibir histórico
+        function filtrarEExibir(filtro) {
+    document.getElementById("loadingHistorico").style.display = 'none';
+    
+    let historicoFiltrado = historicoCompleto;
+    
+    if (filtro !== 'todos') {
+        historicoFiltrado = historicoCompleto.filter(item => {
+            // Para o filtro "jogo", verifica se a descrição contém "Fruit Merge"
+            if (filtro === 'jogo') {
+                return item.descricao && item.descricao.includes('Fruit Merge');
+            }
+            return item.tipo === filtro;
+        });
+    }
+    
+    exibirHistorico(historicoFiltrado);
+}
+        
+        // Exibir histórico na tela
+        function exibirHistorico(historico) {
+    const container = document.getElementById("listaHistorico");
+    const semHistorico = document.getElementById("semHistorico");
+    
+    if (historico.length === 0) {
+        container.innerHTML = '';
+        semHistorico.style.display = 'block';
+        return;
+    }
+    
+    semHistorico.style.display = 'none';
+    
+    let html = '';
+    
+    historico.forEach(item => {
+        const data = new Date(item.data);
+        const dataFormatada = data.toLocaleDateString('pt-BR', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+        
+        // Verifica se é do Fruit Merge
+        const isFruitMerge = item.descricao && item.descricao.includes('Fruit Merge');
+        const iconeClasse = isFruitMerge ? 'icone-bonus' : getIconeClasse(item.tipo);
+        const iconeEmoji = isFruitMerge ? '🎮' : getIconeEmoji(item.tipo);
+        const tipoLabel = isFruitMerge ? 'Fruit Merge' : getTipoLabel(item.tipo);
+        const valorClass = item.valorMZN >= 0 ? 'positivo' : 'negativo';
+        const valorSinal = item.valorMZN >= 0 ? '+' : '';
+        
+        // Usar valorMZN como principal (já está em MZN)
+        const valorMZN = Math.abs(item.valorMZN || 0).toFixed(2);
+        const valorUSD = (item.valorUSD || item.valorMZN / 63.9).toFixed(2);
+        
+        html += `
+            <div class="historico-card">
+                <div class="historico-info">
+                    <div class="historico-icone ${iconeClasse}">
+                        ${iconeEmoji}
+                    </div>
+                    <div class="historico-detalhes">
+                        <h4>${item.descricao || tipoLabel}${item.status ? ` · <span style="font-size:0.75em;opacity:0.9">${String(item.status).toUpperCase()}</span>` : ''}</h4>
+                        <p>${dataFormatada} • ${tipoLabel}${item.status ? ' · ' + String(item.status) : ''}</p>
+                    </div>
+                </div>
+                <div class="historico-valores">
+                    <span class="valor-ganho ${valorClass}">
+                        ${valorSinal}${valorMZN} MT
+                    </span>
+                    <span class="valor-mzn">
+                        ${valorSinal}$${valorUSD} USD
+                    </span>
+                </div>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+        
+        // Funções auxiliares
+        function getIconeClasse(tipo) {
+            const classes = {
+                'pesquisa': 'icone-pesquisa',
+                'bonus': 'icone-bonus',
+                'referencia': 'icone-referencia',
+                'saque': 'icone-saque',
+                'outros': 'icone-bonus'
+            };
+            return classes[tipo] || 'icone-bonus';
+        }
+        
+        function getIconeEmoji(tipo) {
+            const emojis = {
+                'pesquisa': '📝',
+                'bonus': '🎁',
+                'referencia': '👥',
+                'saque': '💸',
+                'outros': '💰'
+            };
+            return emojis[tipo] || '💰';
+        }
+        
+        function getTipoLabel(tipo) {
+            const labels = {
+                'pesquisa': 'Pesquisa',
+                'bonus': 'Bônus',
+                'referencia': 'Referência',
+                'saque': 'Saque',
+                'outros': 'Outro'
+            };
+            return labels[tipo] || 'Ganho';
+        }
+    </script>
+
+<footer class="nmz-footer">
+  <div class="nmz-footer-inner">
+    <div class="nmz-footer-brand">
+      <div class="name">NomarteMZ</div>
+      <div class="slogan">Uma plataforma, várias oportunidades</div>
+    </div>
+    <div class="nmz-footer-grid">
+      <div class="nmz-footer-col"><h4>Empresa</h4><ul>
+        <li><a href="sobre.html">Sobre nós</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+      </ul></div>
+      <div class="nmz-footer-col"><h4>Legal</h4><ul>
+        <li><a href="termos.html">Termos de Uso</a></li>
+        <li><a href="privacidade.html">Política de Privacidade</a></li>
+      </ul></div>
+      <div class="nmz-footer-col"><h4>Como ganhar</h4><ul>
+        <li><a href="dashboard.html">Pesquisas</a></li>
+        <li><a href="ganhos.html">+ Ganhos</a></li>
+        <li><a href="chatmz.html">ChatMZ</a></li>
+        <li><a href="convite.html">Convidar</a></li>
+      </ul></div>
+      <div class="nmz-footer-col"><h4>Pagamentos</h4><ul>
+        <li><a href="saque.html">PayPal / M-Pesa / M-Mola</a></li>
+      </ul></div>
+    </div>
+    <div class="nmz-footer-contact">
+      Email: <a href="mailto:nomartedigital@gmail.com">nomartedigital@gmail.com</a><br>
+      Blog: <a href="https://nomartedigital.blogspot.com/2026/08/nomartemz-como-ganhar-dinheiro-online.html?m=1" target="_blank" rel="noopener">nomartedigital.blogspot.com</a>
+    </div>
+    <div class="nmz-footer-bottom">
+      <div class="nmz-footer-social">
+        <a href="https://www.instagram.com/nomartemz?stkn=ZGt2ZjZsNWxqeDFo" target="_blank" rel="noopener">IG</a>
+        <a href="https://www.facebook.com/profile.php?id=61588196927834" target="_blank" rel="noopener">FB</a>
+        <a href="https://youtube.com/@nomartemz.oficial?si=jvScO-zxGoALQ5-h" target="_blank" rel="noopener">YT</a>
+        <a href="mailto:nomartedigital@gmail.com">@</a>
+      </div>
+      <div class="nmz-footer-copy">© NomarteMZ — Todos os direitos reservados.</div>
+    </div>
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <button onclick="window.location.href='dashboard.html'"><span class="bn-icon">📋</span><span class="bn-label">Tarefas</span></button>
+  <button class="bn-active" onclick="window.location.href='ganhos.html'"><span class="bn-icon">➕</span><span class="bn-label">Ganhos</span></button>
+  <button onclick="window.location.href='ads.html'"><span class="bn-icon">📢</span><span class="bn-label">Ads</span></button>
+  <button onclick="window.location.href='chatmz.html'"><span class="bn-icon">💬</span><span class="bn-label">ChatMZ</span></button>
+  <button onclick="window.location.href='perfil.html'"><span class="bn-icon">👤</span><span class="bn-label">Perfil</span></button>
+</nav>
+<script src="js/notificacoes.js"></script>
+<script src="js/assistente-widget.js" defer></script>
+</body>
+</html>

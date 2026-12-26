@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Missões - Safari Match</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;font-family:'Poppins',sans-serif;background:#1a1a2e;color:#f5e6d3}
+body{padding:12px 12px 100px;overflow-x:hidden}
+
+.page{max-width:480px;margin:0 auto;position:relative;z-index:1}
+
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{width:42px;height:42px;border:0;border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font-size:1.1rem;cursor:pointer;flex-shrink:0}
+.title{font-size:1.35rem;font-weight:900;background:linear-gradient(135deg,#ffd700,#f5a623);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{font-size:.65rem;color:rgba(255,215,200,.45);font-weight:600;margin-top:2px}
+
+.download-area{
+  background:linear-gradient(135deg,#1a2a1a,#0d2818);
+  border:2px solid #4cd964;border-radius:18px;padding:18px 16px;margin-bottom:16px;text-align:center;
+}
+.download-area .icone{font-size:2.5rem}
+.download-area .titulo{font-size:1.15rem;font-weight:800;color:#fff;margin:6px 0}
+.download-area .titulo span{color:#4cd964}
+.download-area .descricao{color:#a8b5c8;font-size:.82rem;line-height:1.45;margin-bottom:12px}
+.info-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:12px}
+.info-row span{background:rgba(255,255,255,.06);padding:5px 10px;border-radius:20px;font-size:.68rem;color:#a0aec0}
+.btn-download{
+  display:inline-block;background:linear-gradient(90deg,#2D6A4F,#1B4D3E);color:#fff;text-decoration:none;
+  font-weight:700;font-size:.9rem;padding:12px 24px;border-radius:40px;font-family:inherit;
+}
+.btn-download:active{transform:scale(.97)}
+.btn-play-web{
+  display:inline-block;margin-top:10px;margin-left:6px;
+  background:linear-gradient(90deg,#f5a623,#ffd700);color:#1a1a2e;text-decoration:none;
+  font-weight:800;font-size:.9rem;padding:12px 24px;border-radius:40px;font-family:inherit;
+  box-shadow:0 4px 18px rgba(255,215,0,.25);
+}
+.btn-play-web:active{transform:scale(.97)}
+.hint-dl{margin-top:10px;font-size:.65rem;color:#718096}
+@media(max-width:420px){
+  .btn-download,.btn-play-web{display:block;margin:8px auto 0;width:100%;max-width:280px;text-align:center}
+}
+
+.login-warn{
+  display:none;background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.35);
+  border-radius:14px;padding:12px;margin-bottom:14px;font-size:.82rem;color:#ff8a8a;line-height:1.45;text-align:center;
+}
+.login-warn a{color:#FFD966;font-weight:700}
+
+.progress-card{
+  background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:14px;margin-bottom:14px;
+}
+.progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.72rem}
+.progress-head span{color:rgba(255,215,200,.4);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.progress-head strong{color:#ffd700;font-size:.9rem}
+.bar{height:10px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#ffd700,#ff6b35);border-radius:10px;transition:width .6s ease}
+.progress-note{font-size:.72rem;color:rgba(255,215,200,.45);margin-top:8px;text-align:center;line-height:1.4}
+.progress-note strong{color:#ffd700}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 10px}
+.section-title h3{font-size:.9rem;font-weight:800;color:#ffd700}
+.section-title span{font-size:.65rem;color:rgba(255,215,200,.4);font-weight:700}
+
+.meta-card{
+  display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:8px;border-radius:14px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);
+}
+.meta-card.done{background:rgba(52,211,124,.08);border-color:rgba(52,211,124,.2)}
+.meta-card.current{background:rgba(255,215,0,.06);border-color:rgba(255,215,0,.2)}
+.meta-card.locked{opacity:.4}
+.meta-icon{
+  width:44px;height:44px;flex-shrink:0;border-radius:12px;background:rgba(255,215,0,.08);
+  display:flex;align-items:center;justify-content:center;font-size:1.35rem;
+}
+.meta-card.done .meta-icon{background:rgba(52,211,124,.12)}
+.meta-info{flex:1;min-width:0}
+.meta-name{font-size:.82rem;font-weight:800;color:#fff}
+.meta-card.done .meta-name{color:#4cd964}
+.meta-level{font-size:.68rem;color:rgba(255,215,200,.4);margin-top:2px}
+.badge{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:12px;font-size:.58rem;font-weight:700}
+.badge.done{background:rgba(52,211,124,.15);color:#4cd964}
+.badge.current{background:rgba(255,215,0,.15);color:#ffd700}
+.badge.locked{background:rgba(255,255,255,.05);color:rgba(255,255,255,.25)}
+.reward{text-align:right;flex-shrink:0;min-width:70px}
+.reward small{display:block;font-size:.55rem;color:rgba(255,215,200,.3);text-transform:uppercase}
+.reward strong{display:block;font-size:.95rem;font-weight:900;color:#ffd700}
+.meta-card.done .reward strong{color:#4cd964}
+.reward em{display:block;font-style:normal;font-size:.62rem;color:rgba(255,215,200,.35);font-weight:600}
+
+.footer-mini{text-align:center;margin:16px 0 8px;font-size:.6rem;color:rgba(255,215,200,.2);letter-spacing:1px}
+
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;background:#16263d;
+  display:flex;padding:10px 4px 12px;border-top:1px solid rgba(255,255,255,.06);
+  padding-bottom:max(12px,env(safe-area-inset-bottom));
+}
+.bottom-nav button{
+  flex:1;background:none;border:none;color:#cfd8e3;display:flex;flex-direction:column;
+  align-items:center;gap:2px;padding:6px 2px;font-weight:600;cursor:pointer;font-family:inherit;border-radius:10px;
+}
+.bottom-nav button .bn-icon{font-size:1.15rem}
+.bottom-nav button .bn-label{font-size:.58rem}
+.bottom-nav button.bn-active{color:#FFB800;background:rgba(255,184,0,.1)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <button type="button" class="back" onclick="if(history.length>1)history.back();else location.href='dashboard.html'">←</button>
+    <div>
+      <div class="title">🎯 Missões Safari</div>
+      <div class="subtitle">Safari Match · complete e ganhe</div>
+    </div>
+  </div>
+
+  <div class="login-warn" id="loginWarn">
+    ⚠️ Sessão não encontrada. <a href="login.html">Inicia sessão</a> para ver o teu progresso real dos jogos.
+  </div>
+
+  <div class="download-area">
+    <div class="icone">📱</div>
+    <div class="titulo">Baixe o <span>Safari Match</span></div>
+    <div class="descricao">Instale o APK ou, se não conseguir baixar, jogue online no navegador. Complete metas para receber recompensas. Sem prazo de 30 dias.</div>
+    <div class="info-row">
+      <span>📦 v1.0.0</span>
+      <span>📏 ~2 MB</span>
+      <span>🤖 Android 5+</span>
+    </div>
+    <a class="btn-download" id="btnDownloadAPK" href="#" target="_blank" rel="noopener">⬇️ Baixar APK</a>
+    <a class="btn-play-web" id="btnPlayWeb" href="https://safari-match.nomarte.workers.dev/" target="_blank" rel="noopener">🌐 Jogar no navegador</a>
+    <div class="hint-dl">💡 Não conseguiu baixar o APK? Jogue online no navegador — mesmo progresso e recompensas.</div>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-head">
+      <span>Último nível concluído</span>
+      <strong><span id="nivelAtual">0</span> / 1000</strong>
+    </div>
+    <div class="bar"><div class="fill" id="progressFill"></div></div>
+    <div class="progress-note" id="progressNote">A carregar...</div>
+  </div>
+
+  <div class="section-title">
+    <h3>🏅 Metas</h3>
+    <span id="metaCount">9</span>
+  </div>
+  <div id="goals"></div>
+  <div class="footer-mini">SAFARI MATCH · NOMARTEMZ</div>
+</div>
+
+<nav class="bottom-nav">
+  <button type="button" onclick="location.href='dashboard.html'"><span class="bn-icon">📋</span><span class="bn-label">Tarefas</span></button>
+  <button type="button" onclick="location.href='ganhos.html'"><span class="bn-icon">➕</span><span class="bn-label">Ganhos</span></button>
+  <button type="button" class="bn-active" onclick="location.href='safari-match.html'"><span class="bn-icon">🎯</span><span class="bn-label">Missões</span></button>
+  <button type="button" onclick="location.href='chatmz.html'"><span class="bn-icon">💬</span><span class="bn-label">ChatMZ</span></button>
+  <button type="button" onclick="location.href='perfil.html'"><span class="bn-icon">👤</span><span class="bn-label">Perfil</span></button>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script>
+(function () {
+  var firebaseConfig = {
+    apiKey: "AIzaSyDarJP3MngONYBSfXbt8JeT4e4aUXEWFIo",
+    authDomain: "nomartemz.firebaseapp.com",
+    projectId: "nomartemz",
+    storageBucket: "nomartemz.firebasestorage.app",
+    messagingSenderId: "1018600526778",
+    appId: "1:1018600526778:web:ef96916cbe30dbcb8f4383"
+  };
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  var db = firebase.firestore();
+  var auth = firebase.auth();
+
+  var TAXA = 63.9;
+  var LINK_APK = "https://drive.google.com/file/d/1GoMc9rF8cv8GP3u-Tdx3Mz0v-hE-OqJZ/view?usp=drivesdk";
+  document.getElementById('btnDownloadAPK').href = LINK_APK;
+
+  var metas = [
+    { nivel: 5, premioMZN: 10, icon: '🌱', nome: 'Primeira conquista' },
+    { nivel: 20, premioMZN: 15, icon: '🍃', nome: 'Primeiro desafio' },
+    { nivel: 50, premioMZN: 40, icon: '🦒', nome: 'Explorador da savana' },
+    { nivel: 150, premioMZN: 70, icon: '🌴', nome: 'Trilha da savana' },
+    { nivel: 250, premioMZN: 100, icon: '🐘', nome: 'Força da savana' },
+    { nivel: 400, premioMZN: 110, icon: '🦓', nome: 'Caçador de desafios' },
+    { nivel: 500, premioMZN: 120, icon: '🐆', nome: 'Mestre da aventura' },
+    { nivel: 700, premioMZN: 150, icon: '🦁', nome: 'Rei da savana' },
+    { nivel: 1000, premioMZN: 333, icon: '🏆', nome: 'Grande Campeão' }
+  ];
+
+  var userID = null;
+  var unsubUser = null;
+
+  function normalizar(v) {
+    var n = parseInt(v, 10);
+    if (isNaN(n) || n < 0) return 0;
+    return Math.min(1000, n);
+  }
+
+  function maxNivelDeMap(mapObj) {
+    var m = 0;
+    if (!mapObj || typeof mapObj !== 'object') return 0;
+    Object.keys(mapObj).forEach(function (k) {
+      if (mapObj[k] === true || mapObj[k] === 1 || mapObj[k] === 'true') {
+        var n = normalizar(k);
+        if (n > m) m = n;
+      }
+    });
+    return m;
+  }
+
+  function getUserIdLocal() {
+    var keys = [
+      'fruitMergeUserID',
+      'safariMatchUserID',
+      'nomarteUserID',
+      'userID',
+      'uid'
+    ];
+    for (var i = 0; i < keys.length; i++) {
+      var v = localStorage.getItem(keys[i]);
+      if (v && String(v).length > 5) return String(v);
+    }
+    return null;
+  }
+
+  function nivelFromLocalStorage() {
+    var melhor = 0;
+    [
+      'safariUltimoNivel',
+      'safariNivelAtual',
+      'safariNivel',
+      'nivelAtual'
+    ].forEach(function (k) {
+      var n = normalizar(localStorage.getItem(k));
+      // safariNivelAtual = próximo a jogar → último concluído é n-1
+      if (k === 'safariNivelAtual' && n > 1) n = n - 1;
+      if (n > melhor) melhor = n;
+    });
+    return melhor;
+  }
+
+  function nivelFromUserData(d) {
+    d = d || {};
+    var melhor = 0;
+
+    // Mapas de níveis concluídos
+    melhor = Math.max(melhor, maxNivelDeMap(d.safariNiveis));
+    melhor = Math.max(melhor, maxNivelDeMap(d.safari && d.safari.niveis));
+
+    // Campos numéricos do jogo
+    var candidatos = [
+      d.safariUltimoNivel,
+      d.safariMaxNivel,
+      d.safari && d.safari.ultimoNivel
+    ];
+    candidatos.forEach(function (v) {
+      var n = normalizar(v);
+      if (n > melhor) melhor = n;
+    });
+
+    // safariNivelAtual = próximo nível → concluído = atual - 1
+    var atual = normalizar(d.safariNivelAtual || (d.safari && d.safari.nivelAtual));
+    if (atual > 1 && (atual - 1) > melhor) melhor = atual - 1;
+
+    return melhor;
+  }
+
+  function renderComNivel(nivel) {
+    nivel = normalizar(nivel);
+    var progresso = Math.min(100, (nivel / 1000) * 100);
+    document.getElementById('progressFill').style.width = progresso + '%';
+    document.getElementById('nivelAtual').textContent = String(nivel);
+
+    var proxima = metas.find(function (m) { return nivel < m.nivel; });
+    var concluidas = metas.filter(function (m) { return nivel >= m.nivel; }).length;
+    document.getElementById('progressNote').innerHTML = proxima
+      ? '<strong>' + concluidas + '</strong> de ' + metas.length + ' metas · faltam <strong>' + (proxima.nivel - nivel) + '</strong> níveis para a próxima'
+      : (nivel > 0
+          ? '🎉 <strong>Parabéns!</strong> Todas as metas concluídas!'
+          : 'Joga o Safari Match para começar a desbloquear metas.');
+    document.getElementById('metaCount').textContent = concluidas + ' / ' + metas.length;
+
+    var box = document.getElementById('goals');
+    box.innerHTML = '';
+    metas.forEach(function (meta, index) {
+      var concluida = nivel >= meta.nivel;
+      var atual = !concluida && (index === 0 || nivel >= metas[index - 1].nivel);
+      var bloqueada = !concluida && !atual;
+      var cls = 'meta-card' + (concluida ? ' done' : '') + (atual ? ' current' : '') + (bloqueada ? ' locked' : '');
+      var badge = concluida ? 'done' : (atual ? 'current' : 'locked');
+      var badgeTxt = concluida ? '✅ Concluída' : (atual ? '▶ Em progresso' : '🔒 Bloqueada');
+      var div = document.createElement('div');
+      div.className = cls;
+      div.innerHTML =
+        '<div class="meta-icon">' + meta.icon + '</div>' +
+        '<div class="meta-info">' +
+          '<div class="meta-name">' + meta.nome + '</div>' +
+          '<div class="meta-level">Nível ' + meta.nivel + '</div>' +
+          '<span class="badge ' + badge + '">' + badgeTxt + '</span>' +
+        '</div>' +
+        '<div class="reward">' +
+          '<small>Prémio</small>' +
+          '<strong>' + meta.premioMZN + ' MT</strong>' +
+          '<em>≈ $' + (meta.premioMZN / TAXA).toFixed(2) + '</em>' +
+        '</div>';
+      box.appendChild(div);
+    });
+  }
+
+  async function carregarProgresso(uid) {
+    var melhor = nivelFromLocalStorage();
+    if (uid) {
+      try {
+        var doc = await db.collection('users').doc(uid).get();
+        if (doc.exists) {
+          var n = nivelFromUserData(doc.data());
+          if (n > melhor) melhor = n;
+        }
+      } catch (e) {
+        console.warn('progresso firebase', e);
+      }
+    }
+    renderComNivel(melhor);
+    return melhor;
+  }
+
+  function escutarUser(uid) {
+    if (unsubUser) { try { unsubUser(); } catch (e) {} unsubUser = null; }
+    if (!uid) return;
+    unsubUser = db.collection('users').doc(uid).onSnapshot(function (doc) {
+      var melhor = nivelFromLocalStorage();
+      if (doc.exists) {
+        var n = nivelFromUserData(doc.data());
+        if (n > melhor) melhor = n;
+      }
+      renderComNivel(melhor);
+    }, function (err) {
+      console.warn('snapshot', err);
+    });
+  }
+
+  // Auth Firebase (fonte principal) + fallback localStorage
+  auth.onAuthStateChanged(function (user) {
+    var warn = document.getElementById('loginWarn');
+    if (user && user.uid) {
+      userID = user.uid;
+      try {
+        localStorage.setItem('fruitMergeUserID', user.uid);
+        localStorage.setItem('safariMatchUserID', user.uid);
+      } catch (e) {}
+      if (warn) warn.style.display = 'none';
+      carregarProgresso(userID);
+      escutarUser(userID);
+    } else {
+      userID = getUserIdLocal();
+      if (!userID) {
+        if (warn) warn.style.display = 'block';
+        renderComNivel(nivelFromLocalStorage());
+      } else {
+        if (warn) warn.style.display = 'none';
+        carregarProgresso(userID);
+        escutarUser(userID);
+      }
+    }
+  });
+
+  // Atualização periódica (local + server)
+  setInterval(function () {
+    if (userID) carregarProgresso(userID);
+    else renderComNivel(nivelFromLocalStorage());
+  }, 20000);
+
+  window.addEventListener('storage', function () {
+    if (userID) carregarProgresso(userID);
+  });
+})();
+</script>
+<script src="js/assistente-widget.js" defer></script>
+</body>
+</html>

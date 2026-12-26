@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>O teu E-book — Venda Sem Aparecer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;min-height:100vh;background:#0f0f17;color:#e2e8f0;display:flex;align-items:center;justify-content:center;padding:16px;line-height:1.6}
+.card{width:100%;max-width:440px;background:linear-gradient(135deg,#1a1833,#2a2445);border:1px solid rgba(234,179,8,.15);border-radius:20px;padding:28px 20px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.icon{font-size:3.2rem;margin-bottom:8px}
+h1{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:800;color:#4cd964;margin-bottom:6px}
+.titulo-ebook{font-size:1.05rem;font-weight:800;color:#eab308;margin:10px 0 12px;line-height:1.35}
+.sub{font-size:0.85rem;color:#94a3b8;margin-bottom:14px}
+.capa{width:100%;border-radius:14px;margin:12px 0 16px;border:1px solid rgba(255,255,255,.06)}
+.btn{display:inline-block;width:100%;padding:15px;border:none;border-radius:50px;font-family:Inter,sans-serif;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;margin-bottom:10px}
+.btn-dl{background:linear-gradient(90deg,#eab308,#f59e0b);color:#0a0a0a;box-shadow:0 8px 28px rgba(234,179,8,.3)}
+.btn-sec{background:rgba(255,255,255,.06);color:#94a3b8;border:1px solid rgba(255,255,255,.08)}
+.aviso{margin:8px 0 16px;font-size:0.75rem;color:#94a3b8;line-height:1.55;background:rgba(234,179,8,.07);border:1px solid rgba(234,179,8,.15);border-radius:14px;padding:12px 14px;text-align:left}
+.aviso strong{color:#eab308}
+.motivo{margin-top:8px;font-size:0.8rem;color:#cbd5e1;line-height:1.6;text-align:left;background:rgba(255,255,255,.03);border-radius:12px;padding:12px 14px}
+.contacto{margin-top:14px;font-size:0.78rem;color:#94a3b8;line-height:1.55}
+.contacto a{color:#eab308;font-weight:700;text-decoration:none}
+.ref{margin-top:14px;font-size:0.6rem;color:#4a4a6a;word-break:break-all}
+.err{color:#ff6b6b}
+.loading{color:#eab308;font-size:0.9rem}
+</style>
+</head>
+<body>
+<div class="card" id="card"><div class="loading">A verificar o teu pagamento...</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const EBOOK_URL = "https://drive.google.com/file/d/1pi3GVR6a-5-HaHR68uxjSQpkMf0D49Sz/view?usp=drivesdk";
+const EBOOK_NOME = "Estratégias de Marketing — Venda Sem Aparecer";
+const EBOOK_IMG = "images/Estrategias-de-marketing-venda-sem-aparacer.png";
+const EMAIL_SUPORTE = "nomartedigital@gmail.com";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDarJP3MngONYBSfXbt8JeT4e4aUXEWFIo",
+  authDomain: "nomartemz.firebaseapp.com",
+  projectId: "nomartemz",
+  storageBucket: "nomartemz.firebasestorage.app",
+  messagingSenderId: "1018600526778",
+  appId: "1:1018600526778:web:ef96916cbe30dbcb8f4383"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const params = new URLSearchParams(window.location.search);
+const ref = params.get("ref") || localStorage.getItem("ebookUnlock") || localStorage.getItem("ebookRef") || "";
+
+async function verificar() {
+  var card = document.getElementById("card");
+  if (!ref || ref.indexOf("EBOOK-") !== 0) {
+    card.innerHTML = '<div class="icon">🔒</div><h1 class="err">Acesso bloqueado</h1><p class="sub">Não encontrámos um pagamento válido.</p><a class="btn btn-sec" href="checkout.html">Ir para o checkout</a><p class="contacto">Precisas de ajuda? <a href="mailto:' + EMAIL_SUPORTE + '">' + EMAIL_SUPORTE + '</a></p>';
+    return;
+  }
+  try {
+    var doc = await db.collection("pagamentos").doc(ref).get();
+    if (!doc.exists) {
+      card.innerHTML = '<div class="icon">⏳</div><h1>Pagamento não encontrado</h1><p class="sub">Tenta pagar de novo ou contacta-nos.</p><a class="btn btn-sec" href="checkout.html">Voltar ao checkout</a><p class="contacto">📧 <a href="mailto:' + EMAIL_SUPORTE + '">' + EMAIL_SUPORTE + '</a></p><p class="ref">' + ref + '</p>';
+      return;
+    }
+    var d = doc.data();
+    var pago = d.creditado === true || d.status === "paid";
+    if (!pago) {
+      card.innerHTML = '<div class="icon">⏳</div><h1>Aguardando pagamento</h1><p class="sub">Confirma o USSD e atualiza esta página.</p><button class="btn btn-sec" onclick="location.reload()">Atualizar</button><p class="contacto">Se já pagaste e não recebeste acesso: <a href="mailto:' + EMAIL_SUPORTE + '?subject=E-book%20acesso%20' + encodeURIComponent(ref) + '">' + EMAIL_SUPORTE + '</a></p><p class="ref">' + ref + '</p>';
+      return;
+    }
+    localStorage.setItem("ebookUnlock", ref);
+    card.innerHTML =
+      '<div class="icon">🎉</div>' +
+      '<h1>Parabéns!</h1>' +
+      '<p class="sub">O teu pagamento foi confirmado. Estás a um passo de vender sem aparecer.</p>' +
+      '<div class="titulo-ebook">' + EBOOK_NOME + '</div>' +
+      '<img class="capa" src="' + EBOOK_IMG + '" alt="' + EBOOK_NOME + '" onerror="this.style.display=\'none\'">' +
+      '<div class="motivo">🚀 <strong style="color:#eab308">Agora é contigo.</strong> Abre o material, aplica as estratégias e começa a construir vendas no automático — sem precisar mostrar o rosto.</div>' +
+      '<a class="btn btn-dl" href="' + EBOOK_URL + '" target="_blank" rel="noopener">⬇ Baixar e-book</a>' +
+      '<div class="aviso">⚠️ <strong>Atenção:</strong> ao clicar em <strong>Baixar e-book</strong>, vais ser levado para o <strong>Google Drive</strong> para ver ou descarregar o ficheiro.</div>' +
+      '<p class="contacto">Não conseguiste receber o e-book? Escreve para<br><a href="mailto:' + EMAIL_SUPORTE + '?subject=Problema%20e-book%20' + encodeURIComponent(ref) + '">' + EMAIL_SUPORTE + '</a></p>' +
+      '<p class="ref">Ref: ' + ref + '</p>';
+  } catch (e) {
+    card.innerHTML = '<div class="icon">⚠️</div><h1 class="err">Erro de verificação</h1><p class="sub">' + (e.message || e) + '</p><button class="btn btn-sec" onclick="location.reload()">Tentar de novo</button><p class="contacto">Suporte: <a href="mailto:' + EMAIL_SUPORTE + '">' + EMAIL_SUPORTE + '</a></p>';
+  }
+}
+verificar();
+</script>
+</body>
+</html>

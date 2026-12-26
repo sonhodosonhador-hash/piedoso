@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Desbloquear níveis — Safari Match</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:Poppins,sans-serif;min-height:100vh;color:#fff;background:#0a0f0a;overflow-x:hidden}
+.bg{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(56,189,248,0.2), transparent 50%),
+    radial-gradient(ellipse at 90% 70%, rgba(244,208,63,0.12), transparent 45%),
+    linear-gradient(180deg,#0c1520 0%,#122018 45%,#0a120a 100%);
+}
+.wrap{position:relative;z-index:1;max-width:420px;margin:0 auto;padding:20px 16px 100px;text-align:center}
+.selo{
+  display:inline-block;margin-top:8px;
+  background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);
+  color:#7dd3fc;font-size:.65rem;font-weight:800;letter-spacing:1px;
+  padding:6px 14px;border-radius:30px;text-transform:uppercase;
+}
+.hero-icon{
+  font-size:3.8rem;margin:12px 0 6px;
+  filter:drop-shadow(0 0 18px rgba(56,189,248,0.45));
+  animation:bounce 2.2s ease-in-out infinite;
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+h1{
+  font-size:1.5rem;font-weight:900;line-height:1.2;margin:8px 0 12px;
+  background:linear-gradient(135deg,#38bdf8,#7dd3fc,#f4d03f);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:#a8c5a8;font-size:.88rem;line-height:1.55;margin-bottom:18px}
+.sub strong{color:#ffd700}
+
+.card-custo{
+  background:linear-gradient(145deg,#1a2a3a,#152820);
+  border:2px solid rgba(56,189,248,0.4);
+  border-radius:20px;padding:18px 16px;margin-bottom:18px;
+  box-shadow:0 0 30px rgba(56,189,248,0.12);
+}
+.card-custo .preco-big{
+  font-size:2.2rem;font-weight:900;color:#38bdf8;line-height:1;
+}
+.card-custo .preco-big span{font-size:1rem;color:#f4d03f}
+.card-custo .label{font-size:.75rem;color:#94a3b8;margin-top:6px}
+
+.beneficios{text-align:left;margin:0 auto 18px;max-width:340px}
+.ben{
+  display:flex;gap:12px;align-items:flex-start;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(56,189,248,0.12);
+  border-radius:14px;padding:12px 14px;margin-bottom:8px;
+}
+.ben .i{font-size:1.35rem}
+.ben .t{font-weight:700;font-size:.9rem}
+.ben .d{font-size:.72rem;color:#8fad8f;margin-top:2px;line-height:1.4}
+
+.passos{
+  text-align:left;max-width:340px;margin:0 auto 20px;
+  background:rgba(0,0,0,0.25);border-radius:16px;padding:14px 16px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.passos h3{font-size:.8rem;color:#f4d03f;margin-bottom:10px;text-align:center}
+.passo{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;font-size:.8rem;color:#c5d9c5}
+.passo .n{
+  width:22px;height:22px;border-radius:50%;flex-shrink:0;
+  background:rgba(56,189,248,0.2);color:#38bdf8;
+  font-weight:800;font-size:.7rem;display:flex;align-items:center;justify-content:center;
+}
+
+.btn-mapa{
+  display:block;width:100%;max-width:340px;margin:0 auto 10px;padding:16px;
+  border:none;border-radius:50px;text-decoration:none;text-align:center;
+  background:linear-gradient(90deg,#38bdf8,#2563eb);color:#fff;
+  font-weight:900;font-size:1.05rem;font-family:Poppins,sans-serif;
+  box-shadow:0 8px 28px rgba(37,99,235,0.35);
+}
+.btn-loja{
+  display:block;width:100%;max-width:340px;margin:0 auto;padding:14px;
+  border:2px solid #f4d03f;border-radius:50px;text-decoration:none;text-align:center;
+  background:transparent;color:#f4d03f;font-weight:800;font-size:.95rem;
+  font-family:Poppins,sans-serif;
+}
+.nota{font-size:.7rem;color:#6a8a6a;margin-top:14px;line-height:1.45}
+
+.barra-jogo{
+  display:none;position:sticky;top:0;z-index:50;
+  background:rgba(10,15,16,0.96);border-bottom:1px solid rgba(56,189,248,0.25);
+  padding:12px 16px;text-align:center;
+}
+.barra-jogo.ativo{display:block}
+.timer-num{font-size:1.5rem;font-weight:900;color:#38bdf8}
+.timer-label{font-size:.65rem;color:#8fad8f;margin-bottom:2px}
+.btn-continuar{
+  display:none;width:100%;max-width:340px;margin:14px auto 0;padding:14px;
+  border:none;border-radius:50px;background:linear-gradient(90deg,#27ae60,#2ecc71);
+  color:#fff;font-weight:800;font-family:Poppins,sans-serif;font-size:.95rem;
+  opacity:0.35;pointer-events:none;cursor:pointer;
+}
+.btn-continuar.liberado{opacity:1;pointer-events:auto;box-shadow:0 8px 24px rgba(46,204,113,0.3)}
+.msg-ok{display:none;color:#2ecc71;font-weight:700;font-size:.85rem;margin-top:8px}
+.msg-ok.visible{display:block}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="barra-jogo" id="barraJogo">
+  <div class="timer-label">ANÚNCIO · Lê com atenção</div>
+  <div class="timer-num" id="timerJogo">0:30</div>
+  <div class="msg-ok" id="msgOk">✅ Podes voltar ao jogo</div>
+  <button type="button" class="btn-continuar" id="btnContinuar">Continuar a jogar</button>
+</div>
+
+<div class="wrap">
+  <span class="selo">🔑 Atalho no mapa</span>
+  <div class="hero-icon">🔑</div>
+  <h1>Desbloqueia o próximo nível<br>com só 2 vidas extras</h1>
+  <p class="sub">
+    Não precisas de ficar preso no mesmo nível.
+    No mapa, toca na <strong>chave</strong> e abre o nível seguinte —
+    <strong>sem gastar dinheiro</strong>, só 2 vidas extras.
+  </p>
+
+  <div class="card-custo">
+    <div class="preco-big">2 <span>vidas extras</span></div>
+    <div class="label">Custo para desbloquear o nível imediatamente a seguir</div>
+  </div>
+
+  <div class="beneficios">
+    <div class="ben"><div class="i">🚀</div><div><div class="t">Avança quando quiseres</div><div class="d">Se um nível está a atrasar-te, desbloqueia o próximo e continua a correr.</div></div></div>
+    <div class="ben"><div class="i">💎</div><div><div class="t">Usa as vidas que já tens</div><div class="d">Compras vidas na loja uma vez e usas no mapa sempre que precisares.</div></div></div>
+    <div class="ben"><div class="i">🗺️</div><div><div class="t">Ordem respeitada</div><div class="d">Só o nível logo a seguir ao teu progresso — justo e simples.</div></div></div>
+  </div>
+
+  <div class="passos">
+    <h3>Como fazer</h3>
+    <div class="passo"><span class="n">1</span><span>Abre o <strong>Mapa de níveis</strong></span></div>
+    <div class="passo"><span class="n">2</span><span>Toca no nível com a <strong>🔑 chave</strong> (o seguinte ao atual)</span></div>
+    <div class="passo"><span class="n">3</span><span>Confirma: <strong>2 vidas extras</strong> e entra a jogar</span></div>
+  </div>
+
+  <a class="btn-mapa" href="levels.html">🗺️ Ir ao mapa de níveis</a>
+  <a class="btn-loja" href="loja.html">🛒 Preciso de vidas extras</a>
+  <p class="nota">Sem vidas extras? Compra um pacote rápido na loja (2 vidas = 3 MZN) e volta ao mapa.</p>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var fromRaw = (params.get('from') || '').toLowerCase();
+  var fromGame = fromRaw === 'game' || fromRaw.indexOf('safari') >= 0 || fromRaw.indexOf('fruit') >= 0 || fromRaw === 'ingame';
+  var nivel = params.get('nivel') || localStorage.getItem('safariNivelAtual') || '1';
+  if (!fromGame) return;
+
+  var TEMPO = 30, rest = TEMPO;
+  var barra = document.getElementById('barraJogo');
+  var timerEl = document.getElementById('timerJogo');
+  var btn = document.getElementById('btnContinuar');
+  var msg = document.getElementById('msgOk');
+  barra.classList.add('ativo');
+  btn.style.display = 'block';
+  function fmt(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+  timerEl.textContent = fmt(TEMPO);
+  var iv = setInterval(function(){
+    rest--;
+    if(rest<=0){ clearInterval(iv); timerEl.textContent='OK'; msg.classList.add('visible'); btn.classList.add('liberado'); return; }
+    timerEl.textContent = fmt(rest);
+  },1000);
+  btn.onclick = function(){
+    if(!btn.classList.contains('liberado')) return;
+    localStorage.setItem('safariNivelAtual', String(nivel));
+    location.href = 'game.html?nivel=' + encodeURIComponent(nivel);
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>App de Filmes — Black Dezembro 50 MT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{
+      font-family:Poppins,sans-serif;min-height:100vh;color:#fff;
+      background:#050508;overflow-x:hidden;
+    }
+    .bg{
+      position:fixed;inset:0;z-index:0;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(229,9,20,0.42), transparent 50%),
+        radial-gradient(ellipse at 90% 60%, rgba(255,215,0,0.12), transparent 45%),
+        linear-gradient(180deg,#0a0a12 0%,#120808 50%,#050508 100%);
+    }
+    .wrap{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:12px 0 110px}
+
+    .topo{padding:10px 14px 6px;text-align:center}
+    .selo{
+      display:inline-block;
+      background:linear-gradient(90deg,rgba(229,9,20,0.4),rgba(0,0,0,0.45));
+      border:1px solid rgba(255,215,0,0.5);
+      color:#ffd700;font-size:.68rem;font-weight:900;letter-spacing:1px;
+      padding:6px 14px;border-radius:30px;text-transform:uppercase;
+      animation:pulseSelo 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseSelo{
+      0%,100%{box-shadow:0 0 0 0 rgba(255,215,0,0.35);transform:scale(1)}
+      50%{box-shadow:0 0 22px 4px rgba(255,215,0,0.45);transform:scale(1.03)}
+    }
+    h1{
+      font-size:1.35rem;font-weight:900;line-height:1.25;margin:12px 14px 8px;
+      background:linear-gradient(135deg,#fff,#ffd700,#e50914);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .sub{color:#c5d0e0;font-size:.84rem;line-height:1.55;padding:0 16px 12px}
+
+    .urgencia-bar{
+      margin:0 14px 14px;padding:10px 12px;border-radius:12px;text-align:center;
+      background:linear-gradient(90deg,rgba(229,9,20,0.35),rgba(255,215,0,0.15),rgba(229,9,20,0.35));
+      border:1px solid rgba(255,215,0,0.4);
+      font-size:.78rem;font-weight:700;color:#ffe8a3;
+      animation:urgGlow 2s ease-in-out infinite;
+    }
+    @keyframes urgGlow{
+      0%,100%{box-shadow:0 0 8px rgba(229,9,20,0.3)}
+      50%{box-shadow:0 0 20px rgba(255,215,0,0.45),0 0 8px rgba(229,9,20,0.5)}
+    }
+
+    .roll-label{
+      font-size:.68rem;font-weight:800;color:#ffd700;letter-spacing:.5px;
+      padding:0 12px 6px;text-transform:uppercase;
+    }
+    .roll{
+      display:flex;gap:10px;overflow-x:auto;padding:4px 12px 16px;
+      scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    .roll::-webkit-scrollbar{display:none}
+
+    /* Formato VERTICAL (poster cinema) — imagens 1,2,3 e resto */
+    .poster{
+      flex:0 0 min(48vw, 180px);
+      width:min(48vw, 180px);
+      aspect-ratio:2 / 3;
+      height:auto;
+      scroll-snap-align:center;
+      border-radius:12px;overflow:hidden;
+      border:1px solid rgba(255,255,255,0.14);
+      background:#111;
+      position:relative;
+      box-shadow:0 10px 28px rgba(0,0,0,0.55);
+    }
+    .poster.destaque{
+      flex:0 0 min(56vw, 210px);
+      width:min(56vw, 210px);
+      border-color:rgba(255,215,0,0.55);
+      animation:posterShine 2.4s ease-in-out infinite;
+    }
+    @keyframes posterShine{
+      0%,100%{box-shadow:0 10px 28px rgba(0,0,0,0.55),0 0 0 0 rgba(255,215,0,0.2)}
+      50%{box-shadow:0 12px 32px rgba(0,0,0,0.5),0 0 24px 2px rgba(255,215,0,0.45),0 0 8px rgba(229,9,20,0.35)}
+    }
+    .poster img{
+      width:100%;height:100%;
+      object-fit:cover;object-position:center top;
+      display:block;
+    }
+    .poster .ph{
+      position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+      font-size:2.5rem;background:linear-gradient(145deg,#1a1520,#2a1018);
+      color:rgba(255,255,255,0.2);
+    }
+    .poster .cap{
+      position:absolute;left:0;right:0;bottom:0;
+      font-size:.65rem;padding:8px 10px;color:#fff;font-weight:700;
+      background:linear-gradient(transparent, rgba(0,0,0,0.88));
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .poster .badge-hot{
+      position:absolute;top:8px;left:8px;
+      background:#e50914;color:#fff;font-size:.58rem;font-weight:900;
+      padding:3px 7px;border-radius:6px;letter-spacing:0.3px;
+      box-shadow:0 0 12px rgba(229,9,20,0.6);
+    }
+
+    .cats{padding:2px 12px 14px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+    .cat{
+      font-size:.65rem;font-weight:700;padding:6px 11px;border-radius:20px;
+      background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+      color:#e2e8f0;
+    }
+    .cat.hot{border-color:rgba(229,9,20,0.5);color:#ff8a8a;background:rgba(229,9,20,0.12)}
+
+    .card-preco{
+      margin:0 14px 14px;padding:18px 16px;
+      background:linear-gradient(145deg,#1a1018,#12101a);
+      border:2px solid rgba(255,215,0,0.4);border-radius:18px;text-align:center;
+      box-shadow:0 0 32px rgba(255,215,0,0.15);
+      animation:cardUrg 2.5s ease-in-out infinite;
+    }
+    @keyframes cardUrg{
+      0%,100%{border-color:rgba(255,215,0,0.35)}
+      50%{border-color:rgba(229,9,20,0.65);box-shadow:0 0 36px rgba(229,9,20,0.25)}
+    }
+    .black-tag{
+      display:inline-block;margin-bottom:8px;
+      background:#e50914;color:#fff;font-size:.7rem;font-weight:900;
+      padding:5px 12px;border-radius:8px;letter-spacing:0.5px;
+      text-transform:uppercase;
+      animation:pulseSelo 1.6s ease-in-out infinite;
+    }
+    .preco-antigo{font-size:1.05rem;color:#94a3b8;margin-bottom:4px}
+    .preco-antigo s{color:#64748b;font-weight:700}
+    .preco{font-size:2.6rem;font-weight:900;color:#ffd700;line-height:1}
+    .preco span{font-size:1rem;color:#e50914}
+    .preco-sub{font-size:.75rem;color:#94a3b8;margin-top:8px;line-height:1.45}
+    .preco-sub strong{color:#ffd700}
+
+    .info-pos{
+      margin:0 14px 16px;padding:12px 14px;border-radius:14px;
+      background:rgba(37,99,235,0.12);border:1px solid rgba(96,165,250,0.35);
+      font-size:.78rem;line-height:1.5;color:#bfdbfe;text-align:left;
+    }
+    .info-pos strong{color:#93c5fd}
+
+    .beneficios{padding:0 14px 14px}
+    .ben{
+      display:flex;gap:10px;align-items:flex-start;
+      background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);
+      border-radius:12px;padding:10px 12px;margin-bottom:8px;
+    }
+    .ben .i{font-size:1.2rem}
+    .ben .t{font-weight:700;font-size:.85rem}
+    .ben .d{font-size:.7rem;color:#8a9bb0;margin-top:2px;line-height:1.35}
+
+    .btn-comprar{
+      display:block;width:calc(100% - 28px);max-width:360px;margin:0 auto 10px;
+      padding:16px;border:none;border-radius:50px;text-align:center;text-decoration:none;
+      background:linear-gradient(90deg,#e50914,#b20710);color:#fff;
+      font-weight:900;font-size:1.05rem;font-family:Poppins,sans-serif;
+      box-shadow:0 8px 28px rgba(229,9,20,0.45);
+      animation:btnPulse 2s ease-in-out infinite;
+    }
+    @keyframes btnPulse{
+      0%,100%{box-shadow:0 8px 28px rgba(229,9,20,0.4)}
+      50%{box-shadow:0 8px 36px rgba(255,215,0,0.35),0 0 16px rgba(229,9,20,0.5)}
+    }
+    .btn-whats{
+      display:block;width:calc(100% - 28px);max-width:360px;margin:0 auto;
+      padding:14px;border:2px solid #25D366;border-radius:50px;text-align:center;text-decoration:none;
+      background:transparent;color:#25D366;font-weight:800;font-size:.95rem;
+      font-family:Poppins,sans-serif;
+    }
+    .nota{text-align:center;font-size:.68rem;color:#64748b;margin-top:12px;padding:0 18px;line-height:1.4}
+
+    .barra-jogo{
+      display:none;position:sticky;top:0;z-index:50;
+      background:rgba(5,5,8,0.96);border-bottom:1px solid rgba(229,9,20,0.3);
+      padding:12px 16px;text-align:center;
+    }
+    .barra-jogo.ativo{display:block}
+    .timer-num{font-size:1.4rem;font-weight:900;color:#ffd700}
+    .timer-label{font-size:.65rem;color:#8a9bb0;margin-bottom:2px}
+    .btn-continuar{
+      display:none;width:100%;max-width:340px;margin:12px auto 0;padding:14px;
+      border:none;border-radius:50px;background:linear-gradient(90deg,#27ae60,#2ecc71);
+      color:#fff;font-weight:800;font-family:Poppins,sans-serif;font-size:.95rem;
+      opacity:0.35;pointer-events:none;cursor:pointer;
+    }
+    .btn-continuar.liberado{opacity:1;pointer-events:auto;box-shadow:0 8px 24px rgba(46,204,113,0.3)}
+    .msg-ok{display:none;color:#2ecc71;font-weight:700;font-size:.85rem;margin-top:8px}
+    .msg-ok.visible{display:block}
+
+    .pm{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);align-items:flex-end;justify-content:center}
+    .pm.on{display:flex}
+    .pm-box{width:100%;max-width:440px;max-height:92vh;overflow-y:auto;background:#14101a;border:1px solid rgba(255,215,0,.35);border-radius:22px 22px 0 0;padding:20px 18px 26px;position:relative}
+    .pm-x{position:absolute;top:10px;right:14px;background:none;border:none;color:#94a3b8;font-size:1.6rem;cursor:pointer}
+    .pm h2{font-size:1.1rem;font-weight:900;color:#ffd700;margin-bottom:4px}
+    .pm-res{font-size:.8rem;color:#c5d0e0;margin-bottom:14px}.pm-res b{color:#ffd700;font-size:1.1rem}
+    .pm-ms{display:flex;gap:8px;margin-bottom:12px}
+    .pm-m{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#e2e8f0;font:700 .72rem Poppins,sans-serif;cursor:pointer}
+    .pm-m img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+    .pm-m .ic{width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;background:rgba(255,255,255,.1);border-radius:10px}
+    .pm-m.sel{border-color:#ffd700;background:rgba(255,215,0,.12);color:#ffd700}
+    .pm label{display:block;font-size:.72rem;color:#94a3b8;margin-bottom:5px}
+    .pm input{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0a0810;color:#fff;font:600 1rem Poppins,sans-serif;margin-bottom:6px}
+    .pm-dica{font-size:.68rem;color:#8a9bb0;margin-bottom:12px}
+    .pm-go{width:100%;padding:15px;border:none;border-radius:50px;background:linear-gradient(90deg,#e50914,#b20710);color:#fff;font:900 1rem Poppins,sans-serif;cursor:pointer}
+    .pm-go:disabled{opacity:.5}
+    .pm-st{display:none;margin-top:12px;padding:10px 12px;border-radius:10px;font-size:.8rem;line-height:1.4}
+    .pm-st.v{display:block}.pm-st.ld{background:rgba(96,165,250,.15);color:#bfdbfe}.pm-st.er{background:rgba(229,9,20,.18);color:#ffb4b4}
+    .parab{display:none;position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 0%,rgba(229,9,20,.45),#050508 70%);align-items:center;justify-content:center;padding:22px;text-align:center}
+    .parab.on{display:flex}
+    .parab-in{max-width:380px}
+    .parab .em{font-size:4rem;margin-bottom:8px}
+    .parab h2{font-size:1.5rem;font-weight:900;background:linear-gradient(135deg,#fff,#ffd700);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+    .parab p{color:#c5d0e0;font-size:.88rem;line-height:1.55;margin-bottom:12px}
+    .parab .ref{font-size:.7rem;color:#8a9bb0;margin-bottom:16px}
+  </style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="barra-jogo" id="barraJogo">
+  <div class="timer-label">ANÚNCIO · App de Filmes · Black Dezembro</div>
+  <div class="timer-num" id="timerJogo">0:30</div>
+  <div class="msg-ok" id="msgOk">✅ Podes continuar</div>
+  <button type="button" class="btn-continuar" id="btnContinuar">Continuar</button>
+</div>
+
+<div class="wrap">
+  <div class="topo">
+    <span class="selo">🖤 Black Dezembro</span>
+    <h1>APP de filmes, séries, animes, novelas e muito mais</h1>
+    <p class="sub">
+      Para você curtir neste dezembro — tudo num só aplicativo, no telemóvel.
+    </p>
+  </div>
+
+  <div class="urgencia-bar">⚡ Oferta limitada · De 150 MT por apenas 50 MT · Black Dezembro</div>
+
+  <div class="roll-label">Em destaque</div>
+  <div class="roll" id="roll1"></div>
+
+  <div class="roll-label">Mais títulos</div>
+  <div class="roll" id="roll2"></div>
+
+  <div class="cats" id="cats"></div>
+
+  <div class="card-preco">
+    <div class="black-tag">Black Dezembro</div>
+    <div class="preco-antigo">Antes: <s>150 MT</s></div>
+    <div class="preco">50 <span>MT</span></div>
+    <div class="preco-sub">
+      Poupas <strong>100 MT</strong> · pagamento único<br>
+      Preço normal <strong>150 MT</strong> — só em dezembro por <strong>50 MT</strong>
+    </div>
+  </div>
+
+  <div class="info-pos">
+    📲 <strong>Depois do pagamento</strong> serás redirecionado ao aplicativo para fazer o
+    <strong>download</strong> e curtir este <strong>Black December</strong> —
+    filmes, séries, animes, novelas e muito mais.
+  </div>
+
+  <div class="beneficios">
+    <div class="ben"><div class="i">🎬</div><div><div class="t">Filmes, séries, animes e novelas</div><div class="d">Um app para curtir neste dezembro, com várias categorias.</div></div></div>
+    <div class="ben"><div class="i">📱</div><div><div class="t">No teu telemóvel</div><div class="d">Formato vertical, fácil de navegar e descarregar após o pagamento.</div></div></div>
+    <div class="ben"><div class="i">⚡</div><div><div class="t">Black Dezembro</div><div class="d">De 150 MT para 50 MT. Oferta deste mês.</div></div></div>
+  </div>
+
+  <a class="btn-comprar" id="btnComprar" href="https://wa.me/258862237687?text=Quero%20o%20APP%20de%20filmes%20Black%20Dezembro%20por%2050%20MT%20(antes%20150)%20—%20filmes%2C%20séries%2C%20animes%20e%20novelas">🛒 Comprar por 50 MT</a>
+  <a class="btn-whats" href="https://wa.me/258862237687?text=Quero%20saber%20mais%20do%20app%20de%20filmes">💬 Falar no WhatsApp</a>
+  <p class="nota">Após o pagamento serás redirecionado ao app para download. Preço normal 150 MT — Black Dezembro 50 MT.</p>
+</div>
+
+
+<div class="pm" id="pm"><div class="pm-box">
+  <button type="button" class="pm-x" id="pmX" aria-label="Fechar">×</button>
+  <h2>🛒 Finalizar compra</h2>
+  <div class="pm-res"><b>50 MT</b> · APP de filmes, séries, animes e novelas · Black Dezembro</div>
+  <div class="pm-ms">
+    <button type="button" class="pm-m sel" id="pmMpesa" data-m="mpesa"><img src="Assets/images/m-pesa-logo.png" alt="" onerror="this.style.display='none'">M-Pesa</button>
+    <button type="button" class="pm-m" id="pmMola" data-m="emola"><img src="Assets/images/m-mola-logo.png" alt="" onerror="this.style.display='none'">M-Mola</button>
+    <button type="button" class="pm-m" id="pmCard" data-m="card" style="display:none"><span class="ic">💳</span>Cartão</button>
+  </div>
+  <div id="pmTelBox"><label id="pmLbl">Número M-Pesa</label>
+  <input id="pmTel" type="tel" inputmode="numeric" maxlength="9" placeholder="8X XXX XXXX" autocomplete="tel">
+  <div class="pm-dica" id="pmDica">🔹 Usa 84 ou 85</div></div>
+  <button type="button" class="pm-go" id="pmGo">💳 Pagar 50 MT</button>
+  <div class="pm-st" id="pmSt"></div>
+</div></div>
+
+<div class="parab" id="parab"><div class="parab-in">
+  <div class="em">🎉</div>
+  <h2>Parabéns! Pagamento confirmado</h2>
+  <p>Obrigado pela tua compra do <strong>APP de filmes</strong> · Black Dezembro. Vais ser redirecionado ao <strong>WhatsApp</strong> para receberes o aplicativo.</p>
+  <div class="ref" id="parabRef"></div>
+  <a class="btn-comprar" id="parabWa" href="#">💬 Abrir WhatsApp agora</a>
+</div></div>
+
+<script>
+(function () {
+  var TOTAL = 15;
+  var cats = [
+    { n: '🔥 Tendências', hot: true },
+    { n: '🎬 Filmes' },
+    { n: '📺 Séries' },
+    { n: '🎌 Animes' },
+    { n: '💕 Novelas' },
+    { n: '💥 Acção' },
+    { n: '😂 Comédia' },
+    { n: '⭐ Mais' }
+  ];
+
+  function posterHtml(i, destaque) {
+    var src = 'filmes/' + i + '.jpg';
+    var cls = 'poster' + (destaque ? ' destaque' : '');
+    var badge = destaque ? '<span class="badge-hot">HOT</span>' : '';
+    return (
+      '<div class="' + cls + '">' +
+        badge +
+        '<img src="' + src + '" alt="Capa ' + i + '" loading="lazy" ' +
+        'onerror="this.style.display=\'none\';var p=this.nextElementSibling;if(p)p.style.display=\'flex\'">' +
+        '<div class="ph">🎬</div>' +
+        '<div class="cap">Título ' + i + '</div>' +
+      '</div>'
+    );
+  }
+
+  var r1 = document.getElementById('roll1');
+  var r2 = document.getElementById('roll2');
+  var h1 = '', h2 = '';
+  // 1, 2, 3 em destaque (verticais + brilho)
+  for (var i = 1; i <= 8; i++) h1 += posterHtml(i, i <= 3);
+  for (var j = 9; j <= TOTAL; j++) h2 += posterHtml(j, false);
+  for (var k = 1; k <= 3; k++) h1 += posterHtml(k, true);
+  r1.innerHTML = h1;
+  r2.innerHTML = h2;
+
+  document.getElementById('cats').innerHTML = cats.map(function (c) {
+    return '<span class="cat' + (c.hot ? ' hot' : '') + '">' + c.n + '</span>';
+  }).join('');
+
+  function autoRoll(el) {
+    if (!el) return;
+    setInterval(function () {
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: Math.min(el.clientWidth * 0.55, 200), behavior: 'smooth' });
+      }
+    }, 3000);
+  }
+  setTimeout(function () { autoRoll(r1); autoRoll(r2); }, 1000);
+
+  var params = new URLSearchParams(location.search);
+  var fromRaw = (params.get('from') || '').toLowerCase();
+  var fromGame = fromRaw === 'game' || fromRaw.indexOf('safari') >= 0 ||
+    fromRaw.indexOf('fruit') >= 0 || fromRaw === 'central' || fromRaw === 'embed' ||
+    params.get('embed') === '1' || (window !== window.top);
+  var nivel = params.get('nivel') || localStorage.getItem('safariNivelAtual') ||
+    localStorage.getItem('fruitMergeNivel') || '1';
+
+  if (fromGame || params.get('from')) {
+    var TEMPO = 30, rest = TEMPO;
+    var barra = document.getElementById('barraJogo');
+    var timerEl = document.getElementById('timerJogo');
+    var btn = document.getElementById('btnContinuar');
+    var msg = document.getElementById('msgOk');
+    if (barra) {
+      barra.classList.add('ativo');
+      btn.style.display = 'block';
+      function fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+      timerEl.textContent = fmt(TEMPO);
+      var iv = setInterval(function () {
+        rest--;
+        if (rest <= 0) {
+          clearInterval(iv);
+          timerEl.textContent = 'OK';
+          msg.classList.add('visible');
+          btn.classList.add('liberado');
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ source: 'nmz-anuncio-filmes', type: 'adView' }, '*');
+            }
+          } catch (e) {}
+          return;
+        }
+        timerEl.textContent = fmt(rest);
+      }, 1000);
+      btn.onclick = function () {
+        if (!btn.classList.contains('liberado')) return;
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ source: 'nmz-ad-central', type: 'adComplete', from: fromRaw || 'filmes' }, '*');
+          }
+        } catch (e2) {}
+        var ret = params.get('return');
+        if (ret) {
+          try { location.href = decodeURIComponent(ret); return; } catch (e3) {}
+        }
+        if (fromRaw.indexOf('fruit') >= 0) {
+          location.href = 'https://fruitmergmz.nomarte.workers.dev/game.html?nivel=' + encodeURIComponent(nivel);
+        } else if (fromRaw.indexOf('safari') >= 0 || fromRaw === 'game') {
+          location.href = 'https://safari-match.nomarte.workers.dev/game.html?nivel=' + encodeURIComponent(nivel);
+        } else {
+          try { history.back(); } catch (e4) {}
+        }
+      };
+    }
+  }
+})();
+
+/* ===== CHECKOUT (Worker nomarte-pagamentos / Netshop) ===== */
+(function () {
+  var API = 'https://nomarte-pagamentos.nomarte.workers.dev/pagamentos', GAME = 'filmes', PROD = 'app50', WA = '258862237687';
+  var met = 'mpesa', busy = false;
+  function $(i) { return document.getElementById(i); }
+  function ld(k) { try { return JSON.parse(localStorage.getItem('filmes.' + k)); } catch (e) { return null; } }
+  function sv(k, v) { try { localStorage.setItem('filmes.' + k, JSON.stringify(v)); } catch (e) {} }
+  function rm(k) { try { localStorage.removeItem('filmes.' + k); } catch (e) {} }
+  function api(a, d) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ action: a }, d || {})) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ('Erro ' + r.status)); return j; }); });
+  }
+  function dev() { var d = ld('dev'); if (!d) { d = 'dev' + Math.random().toString(36).slice(2, 12); sv('dev', d); } return GAME + '_' + d; }
+  function st(m, t) { var e = $('pmSt'); e.className = 'pm-st v ' + t; e.textContent = m; }
+  function nome() { return met === 'emola' ? 'M-Mola' : met === 'card' ? 'Cartão' : 'M-Pesa'; }
+  function btn() { $('pmGo').disabled = busy; $('pmGo').textContent = '💳 Pagar 50 MT' + (met === 'card' ? ' com cartão' : ' com ' + nome()); }
+  function sel(m) {
+    met = m;
+    [['mpesa', 'pmMpesa'], ['emola', 'pmMola'], ['card', 'pmCard']].forEach(function (x) { $(x[1]).className = 'pm-m' + (x[0] === m ? ' sel' : ''); });
+    $('pmTelBox').style.display = m === 'card' ? 'none' : 'block';
+    $('pmLbl').textContent = 'Número ' + nome();
+    $('pmDica').textContent = m === 'emola' ? '🔹 Usa 86 ou 87' : '🔹 Usa 84 ou 85';
+    btn();
+  }
+  function abrir(e) { if (e) e.preventDefault(); busy = false; $('pmSt').className = 'pm-st'; $('pmTel').value = ''; sel('mpesa'); $('pm').className = 'pm on'; }
+  function fechar() { $('pm').className = 'pm'; }
+  function parabens(ref) {
+    sv('pago', ref); rm('pend');
+    fechar();
+    var txt = 'Olá! Acabei de pagar o APP de filmes (Black Dezembro, 50 MT). Referência: ' + ref + '. Quero receber o aplicativo.';
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txt);
+    $('parabWa').href = url; $('parabRef').textContent = 'Referência do pagamento: ' + ref;
+    $('parab').className = 'parab on';
+    setTimeout(function () { location.href = url; }, 5000);
+  }
+  async function pagar() {
+    if (busy) return;
+    var tel = $('pmTel').value.replace(/\D/g, '');
+    if (met !== 'card') {
+      if (tel.length !== 9) { st('❌ O número deve ter 9 dígitos.', 'er'); return; }
+      if ((met === 'emola' ? ['86', '87'] : ['84', '85']).indexOf(tel.substring(0, 2)) < 0) { st('❌ Número inválido para ' + nome() + '.', 'er'); return; }
+    }
+    busy = true; btn(); st('🔄 A criar pagamento... Aguarde.', 'ld');
+    try {
+      var rr = await api('loja_pagar', { jogo: GAME, produto: PROD, userId: dev(), tel: tel, metodo: met });
+      sv('pend', rr.ref);
+      if (met === 'card' && rr.hostedUrl) { st('🔒 A abrir a página segura de pagamento...', 'ld'); location.href = rr.hostedUrl; return; }
+      await poll(rr);
+    } catch (e) { st('❌ ' + (e.message || e), 'er'); busy = false; btn(); }
+  }
+  async function poll(rr) {
+    var ref = rr.ref;
+    if (rr.status === 'pendente') st('📱 Confirma o pagamento no telemóvel com o teu PIN.', 'ld');
+    for (var i = 0; i < 40 && rr.status === 'pendente'; i++) {
+      await new Promise(function (r) { setTimeout(r, 3000); });
+      try { rr = await api('loja_pagamento', { ref: ref }); } catch (e) { console.warn(e); }
+      if (rr.status === 'pendente' && (i + 1) % 5 === 0) st('⏳ A aguardar confirmação... (' + Math.floor((i + 1) * 3 / 60) + ' min)', 'ld');
+    }
+    busy = false; btn();
+    if (rr.status !== 'pendente') rm('pend');
+    if (rr.status === 'pago') return parabens(ref);
+    if (rr.status === 'falhou') st('❌ Pagamento recusado ou cancelado. Tenta novamente.', 'er');
+    else if (rr.status === 'expirado') st('❌ O pedido expirou. Tenta novamente.', 'er');
+    else if (rr.status === 'divergente') st('⚠️ O valor pago é diferente do pedido. Fala connosco no WhatsApp.', 'er');
+    else st('⏳ Se já pagaste, volta a abrir esta página: confirmamos automaticamente.', 'ld');
+  }
+  $('pmTel').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').substring(0, 9); });
+  $('pmGo').onclick = pagar; $('pmX').onclick = fechar;
+  ['pmMpesa', 'pmMola', 'pmCard'].forEach(function (i) { $(i).onclick = function () { sel(this.getAttribute('data-m')); }; });
+  $('btnComprar').addEventListener('click', abrir);
+  $('btnComprar').removeAttribute('href');
+  $('btnComprar').setAttribute('role', 'button');
+  $('btnComprar').style.cursor = 'pointer';
+  // Voltou do pagamento por cartão (ou fechou a página): confirma o pedido pendente
+  (async function () {
+    var p = ld('pend'); if (!p) return;
+    try { var x = await api('loja_pagamento', { ref: p }); if (x.status === 'pago') parabens(p); else if (x.status !== 'pendente') rm('pend'); } catch (e) { console.warn(e); }
+  })();
+})();
+</script>
+</body>
+</html>

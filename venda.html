@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Por que os brasileiros ganham milhares de dólares na internet e os moçambicanos não?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#0f0f17;color:#e2e8f0;line-height:1.8;padding:12px}
+        .container{max-width:760px;margin:0 auto;padding:0 4px}
+
+        /* ===== TÍTULO PROFISSIONAL ===== */
+        .titulo-principal {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            line-height: 1.3;
+            text-align: justify;
+            color: #c4d0ff;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+            word-break: break-word;
+        }
+        .titulo-principal .destaque-amarelo { color: #eab308; }
+        .titulo-principal .destaque-roxo { color: #a78bfa; }
+        .titulo-principal .destaque-verde { color: #4cd964; }
+        .titulo-principal br { display: none; }
+        @media (min-width: 500px) { .titulo-principal br { display: inline; } }
+
+        .subtitulo {
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+            color: #94a3b8;
+            text-align: justify;
+            margin-bottom: 16px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        .subtitulo strong { color: #eab308; font-weight: 600; }
+
+        .section{background:#1e1b2e;border-radius:16px;padding:18px;margin:16px 0}
+        .section h2{color:#c4d0ff;font-size:clamp(1rem, 3vw, 1.4rem);font-weight:700;margin-bottom:12px}
+        .section p{text-align:justify;color:#cbd5e1;font-size:clamp(0.8rem, 2.2vw, 0.95rem);margin-bottom:10px;line-height:1.8}
+        .section p strong{color:#eab308}
+        .section ul{list-style:none;padding:0;margin:12px 0 20px}
+        .section ul li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:10px;color:#cbd5e1;font-size:clamp(0.75rem, 2vw, 0.9rem);text-align:justify}
+        .section ul li:last-child{border-bottom:none}
+        .section ul li .icone{font-size:1.2rem;min-width:28px}
+
+        /* ===== COMENTÁRIOS ===== */
+        .comentario{display:flex;gap:12px;background:#2a243f;padding:14px;border-radius:14px;margin-bottom:14px;opacity:0;transform:translateY(12px);animation:fadeInUp .5s ease forwards;transition:transform .3s ease,box-shadow .3s ease}
+        .comentario:hover{transform:translateY(-3px)scale(1.01);box-shadow:0 8px 25px rgba(102,126,234,.15)}
+        @keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
+        .comentario.destaque{border-left:4px solid #eab308;background:#2f2845;animation:fadeInUp .5s ease forwards,floatHighlight 3s ease-in-out infinite;position:relative}
+        .comentario.destaque::before{content:'⭐ MAIS CURTIDO';position:absolute;top:-8px;right:10px;background:#eab308;color:#1e0f2e;font-size:.45rem;font-weight:700;padding:2px 10px;border-radius:40px;letter-spacing:.5px}
+        @keyframes floatHighlight{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+        .comentario:nth-child(1){animation-delay:.05s}
+        .comentario:nth-child(2){animation-delay:.12s}
+        .comentario:nth-child(3){animation-delay:.19s}
+        .comentario:nth-child(4){animation-delay:.26s}
+        .comentario:nth-child(5){animation-delay:.33s}
+        .comentario:nth-child(6){animation-delay:.40s}
+        .comentario:nth-child(7){animation-delay:.47s}
+        .comentario:nth-child(8){animation-delay:.54s}
+        .comentario img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#4a4a6a;flex-shrink:0}
+        @media (min-width: 480px) { .comentario img { width:58px;height:58px; } }
+        .comentario .conteudo{flex:1;min-width:0}
+        .comentario .conteudo .estrelas{color:#94a3b8;font-size:clamp(0.8rem, 2vw, 1.2rem)}
+        .comentario .conteudo .estrelas .ativa{color:#eab308}
+        .comentario .conteudo .estrelas .desativa{color:#4a4a6a}
+        .comentario .conteudo p{color:#cbd5e1;font-size:clamp(0.75rem, 2vw, 0.85rem);margin:2px 0;text-align:justify}
+        .comentario .conteudo strong{color:#c4d0ff;font-size:clamp(0.7rem, 1.8vw, 0.85rem)}
+        .like-btn{cursor:pointer;color:#94a3b8;font-size:.8rem;transition:.2s;display:inline-block;user-select:none}
+        .like-btn:hover{color:#22c55e}
+        .like-btn.liked{color:#22c55e}
+
+        .btn-ver-mais{background:#4f46e5;color:#fff;border:none;padding:10px 24px;border-radius:50px;margin-top:12px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;font-size:0.8rem;width:100%}
+        .btn-ver-mais:hover{background:#6366f1}
+
+        /* ===== FORMULÁRIO ===== */
+        .avaliacao-estrelas{display:flex;gap:6px;font-size:clamp(1.5rem, 5vw, 2rem);cursor:pointer;justify-content:center;margin:6px 0}
+        .avaliacao-estrelas span{transition:.2s;color:#4a4a6a}
+        .avaliacao-estrelas span.ativa{color:#eab308}
+        .avaliacao-estrelas span:hover{transform:scale(1.2)}
+        .texto-avaliacao{font-size:clamp(0.7rem, 2vw, 0.8rem);color:#94a3b8;margin-top:4px}
+
+        .campo-foto{display:flex;align-items:center;gap:12px;background:#2a243f;padding:10px 14px;border-radius:12px;margin:10px 0;flex-wrap:wrap;justify-content:center}
+        .campo-foto .preview{width:40px;height:40px;border-radius:50%;background:#4a4a6a;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#94a3b8;overflow:hidden;flex-shrink:0}
+        .campo-foto .preview img{width:100%;height:100%;object-fit:cover}
+        .campo-foto input[type=file]{display:none}
+        .campo-foto .btn-foto{background:#4f46e5;color:#fff;border:none;padding:6px 16px;border-radius:40px;cursor:pointer;font-family:'Inter',sans-serif;font-size:.7rem;font-weight:600}
+        .campo-foto .btn-foto:hover{background:#6366f1}
+        .campo-foto .nome-arquivo{font-size:.65rem;color:#94a3b8}
+
+        textarea#comentarioInput{width:100%;height:120px;background:#2a243f;border:none;border-radius:14px;padding:14px;color:#fff;margin-top:10px;font-family:'Inter',sans-serif;font-size:0.85rem;resize:vertical}
+
+        /* ===== PROVA SOCIAL ===== */
+        .prova-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+        .prova-card{background:linear-gradient(135deg,#1a1833,#2a2445);border-radius:14px;padding:14px;border:1px solid rgba(234,179,8,.08);text-align:center;transition:transform .3s ease}
+        .prova-card:hover{transform:translateY(-3px)}
+        .prova-card .numero{font-size:clamp(1.5rem, 4vw, 2rem);font-weight:900;color:#eab308;line-height:1.2}
+        .prova-card .rotulo{color:#94a3b8;font-size:.65rem;text-transform:uppercase;letter-spacing:.5px;margin:2px 0 4px}
+        .prova-card .depoimento{color:#c4d0ff;font-size:.75rem;font-style:italic;margin:0}
+        .prova-card .depoimento::before{content:'"';color:#eab308}
+        .prova-card .depoimento::after{content:'"';color:#eab308}
+        .prova-card .autor{color:#718096;font-size:.65rem;margin-top:4px}
+
+        /* ===== CARDS FINAIS ===== */
+        .card-final{background:linear-gradient(135deg,#1a1833,#2a2445);border-radius:14px;padding:16px;border:1px solid rgba(234,179,8,.08);text-align:center;margin:12px 0}
+        .card-final .rotulo{color:#94a3b8;font-size:.65rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+        .card-final .texto{color:#c4d0ff;font-size:clamp(0.75rem, 2.2vw, 0.85rem);margin:4px 0;line-height:1.8;text-align:justify}
+        .card-final .destaque{color:#eab308;font-weight:700}
+
+        /* ===== LOGOS GRANDES COM ANIMAÇÃO ===== */
+        .logo-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+        .logo-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
+            transition: transform 0.3s ease;
+            animation: glowPulse 2.5s ease-in-out infinite;
+        }
+        .logo-item:nth-child(2) { animation-delay: 0.3s; }
+        .logo-item:nth-child(3) { animation-delay: 0.6s; }
+        .logo-item:hover {
+            transform: scale(1.12);
+            animation-play-state: paused;
+        }
+        .logo-item img {
+            height: 48px;
+            width: auto;
+            display: block;
+        }
+        @media (min-width: 480px) {
+            .logo-item img { height: 56px; }
+            .logo-wrapper { gap: 35px; }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 5px rgba(234,179,8,0.1));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(234,179,8,0.4));
+            }
+        }
+
+        .btn-adquirir{display:inline-block;background:#eab308;color:#1e0f2e;padding:14px 40px;border-radius:50px;text-decoration:none;font-weight:700;font-size:clamp(0.9rem, 2.5vw, 1rem);transition:.3s;font-family:'Inter',sans-serif;border:none;cursor:pointer;margin-top:6px;width:100%}
+        .btn-adquirir:hover{transform:scale(1.02);background:#fbbf24}
+
+        .imagem-destaque{width:100%;border-radius:14px;margin:14px 0}
+
+        .btn-enviar{background:#eab308;color:#1e0f2e;border:none;padding:12px 40px;border-radius:50px;font-weight:700;font-size:clamp(0.85rem, 2vw, 1rem);cursor:pointer;font-family:'Inter',sans-serif;width:100%}
+        .btn-enviar:hover{background:#fbbf24}
+    
+        .barra-jogo {
+            display: none;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(90deg, #1a2a1a, #1e1b2e);
+            border: 1px solid rgba(76,217,100,.35);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,.35);
+        }
+        .barra-jogo.visivel { display: block; }
+        .barra-jogo .txt { color: #c8e0c8; font-size: 0.8rem; margin-bottom: 8px; line-height: 1.45; }
+        .barra-jogo .txt strong { color: #4cd964; }
+        .barra-jogo .timer { font-size: 1.6rem; font-weight: 900; color: #eab308; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+        .barra-jogo .btn-voltar {
+            display: inline-block;
+            width: 100%;
+            max-width: 340px;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            color: #fff;
+            font-weight: 800;
+            font-family: Inter, sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            opacity: 0.4;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+        .barra-jogo .btn-voltar.liberado {
+            opacity: 1;
+            pointer-events: auto;
+            box-shadow: 0 6px 20px rgba(46,204,113,.35);
+        }
+
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="barra-jogo" id="barraJogo">
+        <div class="txt">🎮 Vieste do <strong>Safari Match</strong>. Lê a página com calma — podes voltar ao jogo após <strong>60 segundos</strong>.</div>
+        <div class="timer" id="timerJogo">1:00</div>
+        <button type="button" class="btn-voltar" id="btnVoltarJogo">Continuar a jogar</button>
+    </div>
+
+
+    <!-- ===== TÍTULO ===== -->
+    <h1 class="titulo-principal">
+        Por que os <span class="destaque-amarelo">brasileiros</span> ganham milhares de dólares na internet<br>
+        e os <span class="destaque-roxo">moçambicanos</span> <span class="destaque-verde">não</span>?
+    </h1>
+    <p class="subtitulo">
+        <strong>Não é sorte.</strong> Não é talento. É uma <strong>estratégia</strong> que poucos conhecem — e que está ao alcance de qualquer moçambicano com um celular.
+    </p>
+
+    <img src="images/imagem1.jpg" alt="" class="imagem-destaque">
+
+    <div class="section">
+        <h2>A diferença não está no esforço</h2>
+        <p>Os brasileiros que faturam alto não trabalham mais horas que nós. Eles simplesmente dominam as <strong>ferramentas certas</strong> e usam <strong>estratégias mais inteligentes</strong>.</p>
+        <p>Enquanto muitos ainda dependem de sorte ou de aparecer todos os dias, eles criaram <strong>sistemas automáticos</strong> que vendem por eles — usando apenas o celular.</p>
+    </div>
+
+    <img src="images/Estrategias-de-marketing-venda-sem-aparacer.png" alt="Estratégias de Marketing" class="imagem-destaque">
+
+    <div class="section">
+        <p>É exatamente isso que nós estudamos. Num só material juntamos todas as <strong>estratégias brasileiras</strong> no <strong>contexto moçambicano</strong>.</p>
+        <p>Porque não adianta assistir vídeos no YouTube de brasileiros e tentar aplicar no contexto moçambicano.</p>
+
+        <h2>Abaixo estão alguns tópicos e ensinos disponíveis no material:</h2>
+        <ul>
+            <li><span class="icone">🎯</span> Como criar produtos digitais que vendem sem você aparecer</li>
+            <li><span class="icone">📱</span> Estratégias de conteúdo que atraem clientes mesmo enquanto você trabalha</li>
+            <li><span class="icone">💬</span> Como montar funis de venda automáticos no WhatsApp</li>
+            <li><span class="icone">🔥</span> As 3 ofertas que mais convertem no mercado moçambicano</li>
+            <li><span class="icone">🚀</span> Como escalar as vendas sem aumentar o trabalho diário</li>
+        </ul>
+        <p><strong>Atenção:</strong> Nós só pedimos uma coisa, depois de adquirir o material não esqueça de voltar nessa página e enviar o seu comentário.</p>
+    </div>
+
+    <!-- ===== COMENTÁRIOS ===== -->
+    <div class="section">
+        <h2>Abaixo estão os comentários de quem já adquiriu o material</h2>
+
+        <div class="comentario destaque">
+            <img src="images/comentario3.jpg" alt="">
+            <div class="conteudo">
+                <div class="estrelas"><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span></div>
+                <p>"Melhor investimento que fiz este ano. Consegui meu primeiro salário online em 12 dias!"</p>
+                <strong>— Lúcia Tembe, Beira</strong>
+                <span class="like-btn" onclick="curtir(this)">❤️ 40</span>
+            </div>
+        </div>
+
+        <div class="comentario">
+            <img src="images/comentario1.jpg" alt="">
+            <div class="conteudo">
+                <div class="estrelas"><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span></div>
+                <p>"Investi os 250 MZN e em menos de 20 dias já tinha recuperado tudo e ainda lucrei. Recomendo!"</p>
+                <strong>— Carlos Mabunda, Maputo</strong>
+                <span class="like-btn" onclick="curtir(this)">❤️ 27</span>
+            </div>
+        </div>
+
+        <div id="maisComentarios" style="display:none;">
+            <div class="comentario">
+                <img src="images/comentario2.jpg" alt="">
+                <div class="conteudo">
+                    <div class="estrelas"><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="desativa">★</span><span class="desativa">★</span></div>
+                    <p>"O material é bom, mas algumas estratégias já conhecia. Ainda assim, valeu o investimento."</p>
+                    <strong>— João Sitoe, Nampula</strong>
+                    <span class="like-btn" onclick="curtir(this)">❤️ 19</span>
+                </div>
+            </div>
+            <div class="comentario">
+                <img src="images/comentario4.jpg" alt="">
+                <div class="conteudo">
+                    <div class="estrelas"><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span></div>
+                    <p>"Pensei que era mais um livro, mas é realmente prático. Apliquei e já vi resultados."</p>
+                    <strong>— Mário Raul, Tete</strong>
+                    <span class="like-btn" onclick="curtir(this)">❤️ 15</span>
+                </div>
+            </div>
+            <div class="comentario">
+                <img src="images/comentario5.jpg" alt="">
+                <div class="conteudo">
+                    <div class="estrelas"><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span></div>
+                    <p>"Já estou a aplicar o que aprendi. O material é directo e adaptado à nossa realidade."</p>
+                    <strong>— Eduardo Muianga, Quelimane</strong>
+                    <span class="like-btn" onclick="curtir(this)">❤️ 9</span>
+                </div>
+            </div>
+            <div class="comentario">
+                <img src="images/comentario6.jpg" alt="">
+                <div class="conteudo">
+                    <div class="estrelas"><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="desativa">★</span><span class="desativa">★</span></div>
+                    <p>"Esperava um pouco mais de exemplos práticos. Mas o conteúdo é útil para quem está a começar."</p>
+                    <strong>— Abel Martins J, Maputo</strong>
+                    <span class="like-btn" onclick="curtir(this)">❤️ 12</span>
+                </div>
+            </div>
+            <div class="comentario">
+                <img src="images/comentario7.jpg" alt="">
+                <div class="conteudo">
+                    <div class="estrelas"><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span></div>
+                    <p>"Recomendo a todos que querem começar a vender online. Vale cada metical."</p>
+                    <strong>— Armando Cossa, Inhambane</strong>
+                    <span class="like-btn" onclick="curtir(this)">❤️ 7</span>
+                </div>
+            </div>
+            <div class="comentario">
+                <img src="images/comentario8.jpg" alt="">
+                <div class="conteudo">
+                    <div class="estrelas"><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span><span class="ativa">★</span></div>
+                    <p>"Já li o livro duas vezes. Cada vez aprendo algo novo. Excelente!"</p>
+                    <strong>— Marcelo Nuvunga, Pemba</strong>
+                    <span class="like-btn" onclick="curtir(this)">❤️ 5</span>
+                </div>
+            </div>
+        </div>
+        <button class="btn-ver-mais" onclick="document.getElementById('maisComentarios').style.display='block';this.style.display='none'">Ver mais comentários</button>
+    </div>
+
+    <!-- ===== FORMULÁRIO ===== -->
+    <div class="section" style="text-align:center;">
+        <h2>Deixe seu comentário</h2>
+        <p style="color:#94a3b8;font-size:.8rem;">Avalie o material com estrelas</p>
+        <div class="avaliacao-estrelas" id="estrelasAvaliacao">
+            <span data-valor="1">☆</span><span data-valor="2">☆</span><span data-valor="3">☆</span><span data-valor="4">☆</span><span data-valor="5">☆</span>
+        </div>
+        <div class="texto-avaliacao" id="textoAvaliacao">Clique nas estrelas para avaliar</div>
+
+        <div class="campo-foto">
+            <div class="preview" id="previewFoto">📷</div>
+            <span style="color:#94a3b8;font-size:.7rem;">Sua foto (opcional)</span>
+            <input type="file" id="inputFoto" accept="image/*" onchange="previewImagem(event)">
+            <label for="inputFoto" class="btn-foto">Escolher foto</label>
+            <span class="nome-arquivo" id="nomeFoto">Nenhum arquivo</span>
+        </div>
+
+        <textarea id="comentarioInput" placeholder="Escreva aqui sua experiência..."></textarea><br>
+        <button class="btn-enviar" onclick="enviarComentario()">Enviar Comentário</button>
+    </div>
+
+    <!-- ===== PROVA SOCIAL ===== -->
+    <div class="prova-grid">
+        <div class="prova-card">
+            <div class="numero">+200</div>
+            <div class="rotulo">Pessoas já adquiriram</div>
+            <p class="depoimento">Lançado em 12 de julho de 2026</p>
+            <div class="autor">— Em menos de 1 semana</div>
+        </div>
+        <div class="prova-card">
+            <div class="numero" style="font-size:1.5rem;">📈</div>
+            <div class="rotulo">Crescimento</div>
+            <p class="depoimento">Mais de 200 pessoas em 5 dias</p>
+            <div class="autor">— Demanda crescente</div>
+        </div>
+    </div>
+
+        <!-- ===== CARD: MÉTODOS DE PAGAMENTO ===== -->
+    <div class="card-final">
+        <div class="rotulo">💳 Métodos de Pagamento</div>
+        <div class="texto" style="text-align:center;">
+            Para adquirir o material, basta colocar o seu número de telefone — o pagamento é <strong>manual</strong> (API em manutenção): envias ao agente e registas o ID.
+        </div>
+
+        <div class="logo-wrapper">
+            <div class="logo-item">
+                <img src="images/m-pesa-logo.png" alt="M-Pesa" title="M-Pesa">
+            </div>
+            <div class="logo-item">
+                <img src="images/m-mola-logo.png" alt="M-Mola" title="M-Mola">
+            </div>
+            <div class="logo-item">
+                <img src="images/paypal-logo.png" alt="PayPal" title="PayPal">
+            </div>
+        </div>
+
+        <div style="color:#94a3b8;font-size:.75rem;margin-bottom:6px;">✅ Aceitamos M-Pesa, M-Mola e PayPal</div>
+        <a href="check-out.html" class="btn-adquirir">📥 Adquirir Material</a>
+    </div>
+
+</div>
+
+<script>
+// ESTRELAS
+let avaliacaoSelecionada=0;
+document.querySelectorAll('#estrelasAvaliacao span').forEach(s=>{
+    s.onclick=function(){avaliacaoSelecionada=parseInt(this.dataset.valor);atualizarEstrelas(avaliacaoSelecionada)}
+    s.onmouseenter=function(){atualizarEstrelas(parseInt(this.dataset.valor),1)}
+    s.onmouseleave=function(){avaliacaoSelecionada?atualizarEstrelas(avaliacaoSelecionada):(document.querySelectorAll('#estrelasAvaliacao span').forEach(x=>x.textContent='☆'),document.getElementById('textoAvaliacao').textContent='Clique nas estrelas para avaliar')}
+})
+function atualizarEstrelas(v,h){const t=['','⭐ Terrível','⭐ Ruim','⭐ Médio','⭐ Bom','⭐ Excelente!'],th=['','⭐ 1 estrela','⭐ 2 estrelas','⭐ 3 estrelas','⭐ 4 estrelas','⭐ 5 estrelas'];document.querySelectorAll('#estrelasAvaliacao span').forEach((s,i)=>{s.textContent=i<v?'★':'☆';s.style.color=i<v?'#eab308':'#4a4a6a'});document.getElementById('textoAvaliacao').textContent=h?th[v]||'':t[v]||'Clique nas estrelas para avaliar'}
+
+// FOTO
+function previewImagem(e){const f=e.target.files[0],p=document.getElementById('previewFoto'),n=document.getElementById('nomeFoto');if(f){const r=new FileReader();r.onload=function(e){p.innerHTML='<img src="'+e.target.result+'" alt="">'};r.readAsDataURL(f);n.textContent=f.name}}
+
+// LIKE
+function curtir(el){el.classList.toggle('liked');const t=el.textContent.trim(),n=parseInt(t.match(/\d+/)?.[0]||0);el.textContent='❤️ '+(el.classList.contains('liked')?n+1:n-1)}
+
+// ENVIAR
+function enviarComentario(){const i=document.getElementById('comentarioInput');if(i.value.trim()==='')return alert('Por favor, escreva seu comentário.');if(avaliacaoSelecionada===0)return alert('Por favor, avalie o material com estrelas.');let m='✅ Comentário enviado com sucesso!';const f=document.getElementById('inputFoto');if(f.files.length>0)m+='\n\n📷 Foto selecionada: '+f.files[0].name;alert(m);i.value='';f.value='';document.getElementById('previewFoto').innerHTML='📷';document.getElementById('nomeFoto').textContent='Nenhum arquivo';avaliacaoSelecionada=0;document.querySelectorAll('#estrelasAvaliacao span').forEach(s=>{s.textContent='☆';s.style.color='#4a4a6a'});document.getElementById('textoAvaliacao').textContent='Clique nas estrelas para avaliar'}
+
+// RETORNO AO JOGO — 60 segundos (como anúncios de vídeo)
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var fromGame = params.get('from') === 'game' || !!localStorage.getItem('safariVoltarNivel');
+  var nivel = params.get('nivel') || localStorage.getItem('safariVoltarNivel') || localStorage.getItem('safariNivelAtual') || '1';
+  if (!fromGame) return;
+
+  var barra = document.getElementById('barraJogo');
+  var timerEl = document.getElementById('timerJogo');
+  var btn = document.getElementById('btnVoltarJogo');
+  if (!barra || !btn) return;
+
+  barra.classList.add('visivel');
+  var TEMPO = 60; // 60 segundos
+  var rest = TEMPO;
+  function fmt(s) {
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  timerEl.textContent = fmt(TEMPO);
+  var iv = setInterval(function () {
+    rest--;
+    if (rest <= 0) {
+      clearInterval(iv);
+      timerEl.textContent = '✅ Pronto';
+      btn.classList.add('liberado');
+      btn.textContent = '▶ Continuar a jogar (nível ' + nivel + ')';
+      return;
+    }
+    timerEl.textContent = fmt(rest);
+  }, 1000);
+
+  btn.onclick = function () {
+    if (!btn.classList.contains('liberado')) return;
+    localStorage.setItem('safariNivelAtual', String(nivel));
+    localStorage.removeItem('safariVoltarNivel');
+    window.location.href = 'game.html?nivel=' + encodeURIComponent(nivel);
+  };
+})();
+
+</script>
+</body>
+</html>

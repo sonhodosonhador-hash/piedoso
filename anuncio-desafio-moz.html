@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Publicidade · NomarteMZ Ads</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        body{font-family:'Poppins',sans-serif;min-height:100vh;background:#0a0a0a;overflow:hidden;color:#e2e8f0;position:relative}
+        .overlay-info{position:fixed;top:0;left:0;right:0;z-index:20;padding:12px 16px;background:linear-gradient(180deg,rgba(0,0,0,0.8) 0%,transparent 100%);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+        .nivel-info{font-size:0.75rem;color:rgba(255,255,255,0.55)}
+        .nivel-info strong{color:#00ff88;font-weight:800}
+        .timer-top{font-size:0.7rem;color:rgba(255,255,255,0.45);background:rgba(0,0,0,0.45);padding:4px 12px;border-radius:20px;border:1px solid rgba(255,255,255,0.08)}
+        .timer-top strong{color:#00ff88}
+        .video-container{position:fixed;top:0;left:0;width:100vw;height:100vh;background:#111;z-index:0}
+        .video-container iframe{width:100%;height:100%;border:none}
+        .start-screen{position:fixed;inset:0;z-index:25;background:radial-gradient(ellipse at center,#0f1f18 0%,#0a0a0a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:16px;transition:opacity 0.4s ease}
+        .start-screen.hidden{opacity:0;pointer-events:none}
+        .start-icon{font-size:3.2rem;margin-bottom:4px}
+        .start-title{font-size:1.35rem;font-weight:900;text-align:center;background:linear-gradient(135deg,#00ff88,#2ecc71);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .start-sub{font-size:0.8rem;color:rgba(200,255,220,0.45);text-align:center;max-width:280px;line-height:1.5}
+        .btn-assistir{width:100%;max-width:320px;padding:16px 20px;border:none;border-radius:50px;background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;font-weight:800;font-size:1.05rem;font-family:'Poppins',sans-serif;cursor:pointer;box-shadow:0 8px 30px rgba(46,204,113,0.3)}
+        .btn-assistir:active{transform:scale(0.97)}
+        .btn-material{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:30;width:calc(100% - 32px);max-width:360px;padding:16px 18px;border:none;border-radius:50px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-weight:900;font-size:1.05rem;font-family:'Poppins',sans-serif;cursor:pointer;text-align:center;box-shadow:0 0 40px rgba(37,211,102,0.35);animation:pulseMaterial 2s ease-in-out infinite}
+        @keyframes pulseMaterial{0%,100%{box-shadow:0 0 30px rgba(37,211,102,0.3);transform:translateX(-50%) scale(1)}50%{box-shadow:0 0 50px rgba(37,211,102,0.55);transform:translateX(-50%) scale(1.02)}}
+        .btn-material:active{transform:translateX(-50%) scale(0.96)!important}
+        .btn-material-start{width:100%;max-width:320px;padding:14px 18px;border:none;border-radius:50px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-weight:900;font-size:1rem;font-family:'Poppins',sans-serif;cursor:pointer;box-shadow:0 0 35px rgba(37,211,102,0.35);animation:pulseMaterialStart 2s ease-in-out infinite}
+        @keyframes pulseMaterialStart{0%,100%{box-shadow:0 0 25px rgba(37,211,102,0.3);transform:scale(1)}50%{box-shadow:0 0 45px rgba(37,211,102,0.55);transform:scale(1.03)}}
+        .btn-continuar{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:28;padding:11px 26px;border:none;border-radius:30px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.55);font-size:0.75rem;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;border:1px solid rgba(255,255,255,0.1);opacity:0;pointer-events:none;transition:opacity 0.4s}
+        .btn-continuar.liberado{opacity:1;pointer-events:auto}
+        .msg-bottom{position:fixed;bottom:160px;left:50%;transform:translateX(-50%);z-index:22;color:rgba(255,255,255,0.4);font-size:0.65rem;background:rgba(0,0,0,0.4);padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.06);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.4s}
+        .msg-bottom.visible{opacity:1}
+        .msg-bottom strong{color:#00ff88}
+        .msg-bottom.oculto{opacity:0}
+        .toast{position:fixed;bottom:210px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(37,211,102,0.15);border:1px solid rgba(37,211,102,0.25);color:#25D366;padding:10px 20px;border-radius:12px;font-size:0.8rem;font-weight:600;opacity:0;transition:opacity 0.4s;pointer-events:none}
+        .toast.visible{opacity:1}
+        @media(max-width:420px){.btn-material{bottom:20px;font-size:0.95rem;padding:14px}.btn-continuar{bottom:85px}.msg-bottom{bottom:135px}}
+    </style>
+</head>
+<body>
+    <div class="overlay-info">
+        <div class="nivel-info">📢 <strong>Publicidade</strong> · NomarteMZ Ads</div>
+        <div class="timer-top">⏱ <strong id="timerContador">0:30</strong></div>
+    </div>
+    <div class="video-container" id="videoContainer">
+        <div id="videoPlaceholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.15);font-size:0.85rem;">Aguardando início do anúncio...</div>
+    </div>
+    <div class="start-screen" id="startScreen">
+        <div class="start-icon">📢</div>
+        <div class="start-title">Publicidade</div>
+        <div class="start-sub">Clica em <strong style="color:#2ecc71">Assistir anúncio</strong> para começar com som. Dura 30 segundos.</div>
+        <button class="btn-assistir" id="btnAssistir" onclick="assistirAnuncio()">▶ Assistir anúncio</button>
+    </div>
+    <button class="btn-material" id="btnMaterial" style="display:none" onclick="verMaterial()">💬 Saber mais</button>
+    <button class="btn-continuar" id="btnContinuar" onclick="continuarJogando()">▶ Continuar jogando</button>
+    <div class="msg-bottom" id="msgBottom">⏳ Aguarde <strong id="timerMsg">0:30</strong> para poder continuar</div>
+    <div class="toast" id="toast">💬 A abrir o WhatsApp...</div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script>
+        // ID correcto da campanha «Desafio moz» no AdSense
+        const DEFAULT_CAMPAIGN_ID = '1N80Zu40w71hnx97x0Hg';
+        const VIDEO_ID = 'M5ruuiihjqc';
+        const TEMPO_TOTAL = 30;
+        const PRECO_VIEW = 0.10;
+        const PRECO_CLICK = 2.00;
+        const WA_NUMERO = '258869517893';
+        const WA_MSG = 'Olá, gostaria de saber mais sobre como criar um site na Desafio Moz.';
+        const MATERIAL_URL = 'https://wa.me/' + WA_NUMERO + '?text=' + encodeURIComponent(WA_MSG);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const CAMPAIGN_ID = (urlParams.get('id') || urlParams.get('campaign') || DEFAULT_CAMPAIGN_ID).trim();
+        const FROM_SAFARI = urlParams.get('from') === 'safari' || urlParams.get('from') === 'safari-ingame';
+        const FROM_FRUIT = urlParams.get('from') === 'fruit' || urlParams.get('from') === 'fruit_merge' || urlParams.get('from') === 'game';
+        const FROM_GAME = FROM_SAFARI || FROM_FRUIT || urlParams.get('from') === 'game';
+        const nivel = urlParams.get('nivel') || localStorage.getItem('safariNivelAtual') || localStorage.getItem('fruitMergeNivel') || '1';
+
+        const EMBED_BASE = 'https://www.youtube.com/embed/' + VIDEO_ID +
+            '?autoplay=1&mute=0&rel=0&modestbranding=1&controls=0&fs=0&playsinline=1&iv_load_policy=3&disablekb=1';
+
+        let segundosRestantes = TEMPO_TOTAL;
+        let timerAtivo = false;
+        let anuncioIniciado = false;
+        let podeContinuar = false;
+
+        const timerSpan = document.getElementById('timerContador');
+        const timerMsg = document.getElementById('timerMsg');
+        const msgBottom = document.getElementById('msgBottom');
+        const btnContinuar = document.getElementById('btnContinuar');
+        const btnMaterial = document.getElementById('btnMaterial');
+        const startScreen = document.getElementById('startScreen');
+
+        function formatarTempo(s) {
+            const m = Math.floor(s / 60);
+            const sec = s % 60;
+            return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+        }
+        timerSpan.textContent = formatarTempo(TEMPO_TOTAL);
+        timerMsg.textContent = formatarTempo(TEMPO_TOTAL);
+
+        var db = null;
+        try {
+            var firebaseConfig = {
+                apiKey: "AIzaSyDarJP3MngONYBSfXbt8JeT4e4aUXEWFIo",
+                authDomain: "nomartemz.firebaseapp.com",
+                projectId: "nomartemz",
+                storageBucket: "nomartemz.firebasestorage.app",
+                messagingSenderId: "1018600526778",
+                appId: "1:1018600526778:web:ef96916cbe30dbcb8f4383"
+            };
+            if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+            db = firebase.firestore();
+        } catch (e) {}
+
+        function diaHoje() {
+            var d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        // Mesmo sistema do anuncio-nicebet-sem-risco.html → ads_submissions
+        function registarEvento(tipo) {
+            if (!db || !CAMPAIGN_ID) return Promise.resolve();
+            var ref = db.collection('ads_submissions').doc(CAMPAIGN_ID);
+            return ref.get().then(function (snap) {
+                if (!snap.exists) {
+                    console.warn('Campanha não existe em ads_submissions:', CAMPAIGN_ID);
+                    return;
+                }
+                var d = snap.data() || {};
+                var orc = Number(d.orcamentoMT != null ? d.orcamentoMT : d.precoMT) || 0;
+                var gasto = Number(d.gastoMT) || 0;
+                if (orc > 0 && gasto >= orc) return;
+
+                var hoje = diaHoje();
+                var views = Number(d.views) || 0;
+                var clicks = Number(d.clicks) || 0;
+                var viewsHoje = Number(d.viewsHoje) || 0;
+                var clicksHoje = Number(d.clicksHoje) || 0;
+                var diaStats = d.diaStats || '';
+                var hist = Array.isArray(d.historicoDiario) ? d.historicoDiario.slice() : [];
+
+                if (diaStats && diaStats !== hoje) {
+                    viewsHoje = 0;
+                    clicksHoje = 0;
+                }
+
+                var custo = tipo === 'click' ? PRECO_CLICK : PRECO_VIEW;
+                if (tipo === 'view') { views++; viewsHoje++; }
+                if (tipo === 'click') { clicks++; clicksHoje++; }
+                var novoGasto = orc > 0 ? Math.min(orc, gasto + custo) : (gasto + custo);
+
+                var found = false;
+                for (var i = 0; i < hist.length; i++) {
+                    if (hist[i].dia === hoje) {
+                        hist[i].views = viewsHoje;
+                        hist[i].clicks = clicksHoje;
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) hist.push({ dia: hoje, views: viewsHoje, clicks: clicksHoje });
+                if (hist.length > 60) hist = hist.slice(-60);
+
+                var updates = {
+                    views: views,
+                    clicks: clicks,
+                    viewsHoje: viewsHoje,
+                    clicksHoje: clicksHoje,
+                    diaStats: hoje,
+                    historicoDiario: hist,
+                    gastoMT: novoGasto,
+                    ultimoEventoEm: new Date().toISOString(),
+                    ultimoEventoTipo: tipo
+                };
+                if (orc > 0 && novoGasto >= orc) updates.status = 'esgotado';
+
+                return ref.set(updates, { merge: true }).then(function () {
+                    var uid = d.uid;
+                    if (!uid) return;
+                    return db.collection('users').doc(uid).get().then(function (us) {
+                        if (!us.exists) return;
+                        var arr = Array.isArray(us.data().adsEnvios) ? us.data().adsEnvios.slice() : [];
+                        var mudou = false;
+                        for (var i = 0; i < arr.length; i++) {
+                            if (arr[i] && (arr[i].id === CAMPAIGN_ID || arr[i].codigoCampanha === CAMPAIGN_ID)) {
+                                arr[i].views = views;
+                                arr[i].clicks = clicks;
+                                arr[i].viewsHoje = viewsHoje;
+                                arr[i].clicksHoje = clicksHoje;
+                                arr[i].diaStats = hoje;
+                                arr[i].historicoDiario = hist;
+                                arr[i].gastoMT = novoGasto;
+                                if (updates.status) arr[i].status = updates.status;
+                                mudou = true;
+                            }
+                        }
+                        if (mudou) return db.collection('users').doc(uid).update({ adsEnvios: arr });
+                    });
+                });
+            }).catch(function (e) {
+                console.warn('track', e && e.message);
+            });
+        }
+
+        (function () {
+            var key = 'nmz_view_' + CAMPAIGN_ID;
+            try {
+                if (sessionStorage.getItem(key) === '1') return;
+                sessionStorage.setItem(key, '1');
+            } catch (e) {}
+            registarEvento('view');
+        })();
+
+        function assistirAnuncio() {
+            if (anuncioIniciado) return;
+            anuncioIniciado = true;
+            startScreen.classList.add('hidden');
+            setTimeout(function () { startScreen.style.display = 'none'; }, 400);
+            btnMaterial.style.display = 'block';
+            document.getElementById('videoContainer').innerHTML =
+                '<iframe id="videoIframe" src="' + EMBED_BASE + '" title="Publicidade NomarteMZ Ads" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager"></iframe>';
+            msgBottom.classList.add('visible');
+            timerAtivo = true;
+            segundosRestantes = TEMPO_TOTAL;
+            atualizarTimer();
+        }
+        function atualizarTimer() {
+            if (!timerAtivo) return;
+            if (segundosRestantes <= 0) { liberarContinuar(); return; }
+            var t = formatarTempo(segundosRestantes);
+            timerSpan.textContent = t;
+            timerMsg.textContent = t;
+            segundosRestantes--;
+            setTimeout(atualizarTimer, 1000);
+        }
+        function liberarContinuar() {
+            timerAtivo = false;
+            podeContinuar = true;
+            timerSpan.textContent = '✅';
+            msgBottom.classList.add('oculto');
+            btnContinuar.classList.add('liberado');
+        }
+        function verMaterial() {
+            registarEvento('click');
+            document.getElementById('toast').classList.add('visible');
+            setTimeout(function () { window.location.href = MATERIAL_URL; }, 500);
+        }
+        function continuarJogando() {
+            if (!podeContinuar) return;
+            if (FROM_SAFARI) {
+                localStorage.setItem('safariNivelAtual', nivel);
+                window.location.href = 'game.html?nivel=' + encodeURIComponent(nivel);
+                return;
+            }
+            if (FROM_FRUIT) {
+                window.location.href = 'game.html?nivel=' + encodeURIComponent(nivel);
+                return;
+            }
+            if (history.length > 1) history.back();
+            else window.location.href = 'game.html?nivel=' + encodeURIComponent(nivel);
+        }
+        (function applyGameMode() {
+            if (!FROM_GAME) return;
+            var sub = document.querySelector('.start-sub');
+            if (sub) sub.innerHTML = 'Para <strong style="color:#2ecc71">continuar a jogar</strong> é <strong>obrigatório</strong> assistir o anúncio até ao fim.';
+            var startTitle = document.querySelector('.start-title');
+            if (startTitle) startTitle.textContent = 'Publicidade · NomarteMZ Ads';
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Vidas Ilimitadas — Safari Match</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:Poppins,sans-serif;min-height:100vh;color:#fff;
+  background:#0a0f0a;
+  overflow-x:hidden;
+}
+.bg{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(244,208,63,0.22), transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(231,76,60,0.12), transparent 45%),
+    linear-gradient(180deg,#0d1a0d 0%,#152015 40%,#0a120a 100%);
+}
+.wrap{position:relative;z-index:1;max-width:420px;margin:0 auto;padding:20px 16px 100px;text-align:center}
+
+.selo{
+  display:inline-block;margin-top:8px;
+  background:rgba(231,76,60,0.15);border:1px solid rgba(231,76,60,0.4);
+  color:#ff6b6b;font-size:.65rem;font-weight:800;letter-spacing:1px;
+  padding:6px 14px;border-radius:30px;text-transform:uppercase;
+}
+h1{
+  font-size:1.55rem;font-weight:900;line-height:1.2;margin:16px 0 10px;
+  background:linear-gradient(135deg,#ffd700,#f4d03f,#ff6b35);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:#a8c5a8;font-size:.88rem;line-height:1.55;margin-bottom:18px}
+
+.hero-icon{
+  font-size:4rem;margin:8px 0 4px;
+  filter:drop-shadow(0 0 20px rgba(244,208,63,0.4));
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+.beneficios{text-align:left;margin:0 auto 20px;max-width:340px}
+.ben{
+  display:flex;align-items:flex-start;gap:12px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(244,208,63,0.12);
+  border-radius:14px;padding:12px 14px;margin-bottom:8px;
+}
+.ben .i{font-size:1.4rem;flex-shrink:0}
+.ben .t{font-weight:700;font-size:.9rem;color:#fff}
+.ben .d{font-size:.72rem;color:#8fad8f;margin-top:2px;line-height:1.4}
+
+.urgencia{
+  background:linear-gradient(135deg,rgba(231,76,60,0.2),rgba(244,208,63,0.1));
+  border:1px solid rgba(231,76,60,0.35);
+  border-radius:16px;padding:14px;margin-bottom:18px;
+  font-size:.85rem;line-height:1.5;color:#f5e6d3;
+}
+.urgencia strong{color:#ffd700}
+
+.planos{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.plano{
+  display:block;text-decoration:none;color:inherit;
+  background:#1a301a;border:2px solid #2d4a2d;border-radius:18px;
+  padding:14px 16px;text-align:left;transition:0.2s;
+}
+.plano:active{transform:scale(0.98)}
+.plano.destaque{
+  border-color:#f4d03f;
+  box-shadow:0 0 24px rgba(244,208,63,0.2);
+  background:linear-gradient(135deg,#1f3a1f,#243824);
+}
+.plano .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.plano .nome{font-weight:800;font-size:1rem;color:#fff}
+.plano .preco{font-weight:900;font-size:1.05rem;color:#f4d03f}
+.plano .desc{font-size:.75rem;color:#a8c5a8}
+.plano .tag{
+  display:inline-block;margin-top:6px;
+  background:rgba(244,208,63,0.15);color:#f4d03f;
+  font-size:.6rem;font-weight:800;padding:3px 8px;border-radius:20px;
+}
+
+.btn-loja{
+  display:block;width:100%;max-width:340px;margin:0 auto 12px;
+  padding:16px;border:none;border-radius:50px;
+  background:linear-gradient(90deg,#f4d03f,#e67e22);
+  color:#1a2a1a;font-weight:900;font-size:1.05rem;
+  font-family:Poppins,sans-serif;cursor:pointer;
+  box-shadow:0 8px 28px rgba(244,208,63,0.3);
+  text-decoration:none;
+}
+.btn-loja:active{transform:scale(0.97)}
+
+/* Modo jogo */
+.barra-jogo{
+  display:none;position:sticky;top:0;z-index:50;
+  background:rgba(10,15,10,0.95);border-bottom:1px solid rgba(244,208,63,0.2);
+  padding:12px 16px;text-align:center;
+}
+.barra-jogo.ativo{display:block}
+.timer-num{font-size:1.5rem;font-weight:900;color:#f4d03f}
+.timer-label{font-size:.65rem;color:#8fad8f;margin-bottom:2px}
+.btn-continuar{
+  display:none;width:100%;max-width:340px;margin:14px auto 0;
+  padding:14px;border:none;border-radius:50px;
+  background:linear-gradient(90deg,#27ae60,#2ecc71);color:#fff;
+  font-weight:800;font-family:Poppins,sans-serif;font-size:.95rem;
+  opacity:0.35;pointer-events:none;cursor:pointer;
+}
+.btn-continuar.liberado{opacity:1;pointer-events:auto;box-shadow:0 8px 24px rgba(46,204,113,0.3)}
+.msg-ok{display:none;color:#2ecc71;font-weight:700;font-size:.85rem;margin-top:8px}
+.msg-ok.visible{display:block}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="barra-jogo" id="barraJogo">
+  <div class="timer-label">ANÚNCIO · Lê com atenção</div>
+  <div class="timer-num" id="timerJogo">0:30</div>
+  <div class="msg-ok" id="msgOk">✅ Podes voltar ao jogo</div>
+  <button type="button" class="btn-continuar" id="btnContinuar">Continuar a jogar</button>
+</div>
+
+<div class="wrap">
+  <span class="selo">🔥 Oferta para jogadores sérios</span>
+  <div class="hero-icon">♾️</div>
+  <h1>Vidas ilimitadas.<br>Sem parar. Até ao fim.</h1>
+  <p class="sub">
+    Cansado de ficar sem vidas a meio da savana?
+    Com vidas ilimitadas jogas <strong style="color:#ffd700">sem limites</strong> —
+    movimentos, dicas e níveis sem esperar.
+  </p>
+
+  <div class="beneficios">
+    <div class="ben"><div class="i">❤️</div><div><div class="t">Vidas sem fim</div><div class="d">Perdes uma partida? Entras logo na seguinte. Zero espera.</div></div></div>
+    <div class="ben"><div class="i">🎯</div><div><div class="t">Termina o jogo mais rápido</div><div class="d">Quem joga sem limites avança em horas o que outros levam dias.</div></div></div>
+    <div class="ben"><div class="i">💡</div><div><div class="t">Ajudas sempre disponíveis</div><div class="d">Dicas e embaralhar sem medo de gastar a última vida.</div></div></div>
+    <div class="ben"><div class="i">👑</div><div><div class="t">Foco total nos 1000 níveis</div><div class="d">Menos frustração, mais progresso — e as recompensas no caminho.</div></div></div>
+  </div>
+
+  <div class="urgencia">
+    ⚡ <strong>Meta ousada:</strong> com ilimitadas, muitos jogadores cruzam dezenas de níveis no mesmo dia.
+    Sem vidas a bloquear, o mapa deixa de ser uma espera — vira uma corrida.
+  </div>
+
+  <div class="planos">
+    <a class="plano" href="loja.html">
+      <div class="topo"><span class="nome">⏱️ 24 horas</span><span class="preco">20 MZN</span></div>
+      <div class="desc">Um dia inteiro a jogar sem gastar vidas</div>
+    </a>
+    <a class="plano destaque" href="loja.html">
+      <div class="topo"><span class="nome">🔥 7 dias</span><span class="preco">50 MZN</span></div>
+      <div class="desc">Uma semana completa — ideal para avançar a sério</div>
+      <span class="tag">MAIS ESCOLHIDO</span>
+    </a>
+    <a class="plano" href="loja.html">
+      <div class="topo"><span class="nome">👑 Vitalício</span><span class="preco">100 MZN</span></div>
+      <div class="desc">Para sempre. Uma vez. Sem voltar a preocupar-te com vidas.</div>
+    </a>
+  </div>
+
+  <a class="btn-loja" href="loja.html">🛒 Quero vidas ilimitadas</a>
+  <p style="font-size:.7rem;color:#6a8a6a;margin-top:8px;">Pagamento manual na loja (API em manutenção)</p>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var fromRaw = (params.get('from') || '').toLowerCase();
+  var fromGame = fromRaw === 'game' || fromRaw.indexOf('safari') >= 0 || fromRaw.indexOf('fruit') >= 0 || fromRaw === 'ingame';
+  var nivel = params.get('nivel') || localStorage.getItem('safariNivelAtual') || '1';
+  if (!fromGame) return;
+
+  var TEMPO = 30;
+  var rest = TEMPO;
+  var barra = document.getElementById('barraJogo');
+  var timerEl = document.getElementById('timerJogo');
+  var btn = document.getElementById('btnContinuar');
+  var msg = document.getElementById('msgOk');
+  barra.classList.add('ativo');
+  btn.style.display = 'block';
+
+  function fmt(s) {
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  timerEl.textContent = fmt(TEMPO);
+
+  var iv = setInterval(function () {
+    rest--;
+    if (rest <= 0) {
+      clearInterval(iv);
+      timerEl.textContent = 'OK';
+      msg.classList.add('visible');
+      btn.classList.add('liberado');
+      return;
+    }
+    timerEl.textContent = fmt(rest);
+  }, 1000);
+
+  btn.onclick = function () {
+    if (!btn.classList.contains('liberado')) return;
+    localStorage.setItem('safariNivelAtual', String(nivel));
+    location.href = 'game.html?nivel=' + encodeURIComponent(nivel);
+  };
+})();
+</script>
+</body>
+</html>

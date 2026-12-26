@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NomarteMZ - Convidar amigos</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#0F1C2E;color:#EFF3F8;min-height:100vh;padding-bottom:40px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,184,0,.12)}
+.back{width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px}
+h1{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+.lead{color:#A0AEC0;font-size:.9rem;line-height:1.55;margin-bottom:20px}
+.card{background:#16263d;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;margin-bottom:14px}
+.card h2{font-size:.85rem;color:#FFB800;margin-bottom:10px;font-weight:700}
+.codigo-box{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0F1C2E;border:1px dashed rgba(255,184,0,.35);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.codigo-box span{font-size:1.4rem;font-weight:800;letter-spacing:2px;color:#FFD966}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border:0;border-radius:12px;font-weight:700;font-size:.9rem;cursor:pointer;margin-top:8px;font-family:inherit}
+.btn-gold{background:linear-gradient(90deg,#FFB347,#FF8C00);color:#0A0C10}
+.btn-outline{background:transparent;border:1.5px solid rgba(255,184,0,.4);color:#FFD966}
+.link-box{word-break:break-all;font-size:.75rem;color:#A0AEC0;background:#0F1C2E;padding:12px;border-radius:12px;margin-top:8px;line-height:1.45}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#0F1C2E;border-radius:14px;padding:14px;text-align:center}
+.stat .n{font-size:1.4rem;font-weight:800;color:#4cd964}
+.stat .l{font-size:.7rem;color:#8892a4;margin-top:4px}
+.beneficios li{margin:8px 0;font-size:.85rem;color:#cfd8e3;list-style:none}
+.beneficios li::before{content:"✓ ";color:#4cd964;font-weight:700}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#4cd964;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:.85rem;display:none;z-index:99}
+.note{font-size:.78rem;color:#8892a4;margin-top:10px;line-height:1.5}
+.premio-box{background:linear-gradient(135deg,rgba(76,217,100,.12),rgba(168,85,247,.08));border:1px solid rgba(76,217,100,.3);border-radius:14px;padding:14px;margin-bottom:14px;text-align:center}
+.premio-box .big{font-size:1.5rem;font-weight:900;color:#4cd964}
+.premio-box .sub{font-size:.8rem;color:#A0AEC0;margin-top:4px}
+.lista-ref{margin-top:4px;max-height:320px;overflow-y:auto}
+.ref-item{padding:12px;background:#0F1C2E;border-radius:12px;margin-bottom:8px;border:1px solid rgba(255,255,255,.06)}
+.ref-item .nome{font-size:.85rem;font-weight:700;color:#fff}
+.ref-item .email{font-size:.78rem;color:#FFD966;word-break:break-all;margin-top:4px}
+.ref-item .uid{font-size:.65rem;color:#718096;margin-top:3px}
+.ref-empty{text-align:center;padding:18px;color:#718096;font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="toast" id="toast">Copiado!</div>
+<div class="top"><button class="back" onclick="history.back()">←</button><strong>Convidar amigos</strong></div>
+<div class="wrap">
+  <h1>Traga amigos e ganhe 50 MT</h1>
+  <p class="lead">
+    Partilhe o seu código ou link. Quando um amigo criar conta com o seu convite
+    e fizer saque, você recebe <strong style="color:#4cd964">50 MT</strong>
+    em cada um dos <strong>3 primeiros saques</strong> (até <strong style="color:#FFD966">150 MT</strong> por amigo).
+  </p>
+
+  <div class="premio-box">
+    <div class="big">50 MT × 3 saques</div>
+    <div class="sub">Máximo 150 MT por cada amigo convidado</div>
+  </div>
+
+  <div class="card">
+    <h2>O seu código</h2>
+    <div class="codigo-box">
+      <span id="codigo">····</span>
+      <button class="btn btn-outline" style="width:auto;padding:8px 14px;margin:0" onclick="copiarCodigo()">Copiar</button>
+    </div>
+    <h2 style="margin-top:14px">Link de convite</h2>
+    <div class="link-box" id="link">—</div>
+    <button class="btn btn-gold" onclick="copiarLink()">📋 Copiar link</button>
+    <button class="btn btn-outline" onclick="partilharWhatsApp()">WhatsApp</button>
+  </div>
+
+  <div class="card">
+    <h2>Estatísticas</h2>
+    <div class="stats">
+      <div class="stat"><div class="n" id="numRef">0</div><div class="l">Convidados</div></div>
+      <div class="stat"><div class="n" id="comissao">0</div><div class="l">Comissões (MT)</div></div>
+    </div>
+    <p class="note">Comissões creditadas nos 3 primeiros saques de cada convidado (histórico: “Comissão indicação 50 MT”).</p>
+  </div>
+
+  <div class="card">
+    <h2>Os seus convidados</h2>
+    <p class="note" style="margin-top:0;margin-bottom:10px">Nome e email de quem se registou com o seu código.</p>
+    <div class="lista-ref" id="listaRef">
+      <div class="ref-empty">A carregar...</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Como funciona</h2>
+    <ul class="beneficios">
+      <li>Gera o seu código único automaticamente</li>
+      <li>O amigo regista-se com o código ou pelo link</li>
+      <li>Nos 3 primeiros saques dele, você ganha 50 MT cada</li>
+      <li>Não está ligado à Missão Especial</li>
+      <li>Sem comissão sobre pesquisas ou tarefas — só nos saques</li>
+    </ul>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/referral.js"></script>
+<script src="referral.js"></script>
+<script>
+function toast(m){
+  var t=document.getElementById('toast');
+  t.textContent=m;t.style.display='block';
+  setTimeout(function(){t.style.display='none'},2000);
+}
+function esc(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function copiarCodigo(){
+  var c=document.getElementById('codigo').textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(c).then(function(){toast('Código copiado!')});
+}
+function copiarLink(){
+  var l=document.getElementById('link').textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(l).then(function(){toast('Link copiado!')});
+}
+function partilharWhatsApp(){
+  var l=document.getElementById('link').textContent;
+  var c=document.getElementById('codigo').textContent;
+  var txt='Junta-te ao NomarteMZ e ganha dinheiro online! Usa o meu código '+c+' ou abre: '+l;
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
+
+async function carregarConvidados(d){
+  var box=document.getElementById('listaRef');
+  if(!box)return;
+  var ids=Array.isArray(d.referidos)?d.referidos.slice(0,60):[];
+  if(!ids.length){
+    box.innerHTML='<div class="ref-empty">Ainda sem convidados. Partilhe o seu código!</div>';
+    return;
+  }
+  box.innerHTML='<div class="ref-empty">A carregar '+ids.length+' convidado(s)...</div>';
+  var db=firebase.firestore();
+  var html='';
+  for(var i=0;i<ids.length;i++){
+    try{
+      var snap=await db.collection('users').doc(ids[i]).get();
+      if(!snap.exists){
+        html+='<div class="ref-item"><div class="nome">Utilizador</div><div class="email">Email não disponível</div><div class="uid">'+esc(ids[i].substring(0,16))+'…</div></div>';
+        continue;
+      }
+      var u=snap.data()||{};
+      var nome=u.nome||u.name||u.displayName||'Utilizador';
+      var email=u.email||'—';
+      html+='<div class="ref-item">';
+      html+='<div class="nome">'+esc(nome)+'</div>';
+      html+='<div class="email">'+esc(email)+'</div>';
+      html+='<div class="uid">'+esc(ids[i].substring(0,16))+'…</div>';
+      html+='</div>';
+    }catch(e){
+      html+='<div class="ref-item"><div class="nome">Erro ao carregar</div><div class="uid">'+esc(String(ids[i]).substring(0,12))+'</div></div>';
+    }
+  }
+  box.innerHTML=html||'<div class="ref-empty">Sem dados</div>';
+}
+
+firebase.auth().onAuthStateChanged(async function(user){
+  if(!user){location.href='login.html';return}
+  var ref=firebase.firestore().collection('users').doc(user.uid);
+  var snap=await ref.get();
+  var d=snap.exists?snap.data():{};
+  var codigo=d.codigoRef||d.codigoConvite;
+  if(!codigo&&window.NMZReferral){
+    codigo=await NMZReferral.processarAposRegisto(firebase.firestore(),user,null);
+  }
+  if(!codigo){
+    var base=(user.uid||'').replace(/[^a-zA-Z0-9]/g,'').slice(-6).toUpperCase();
+    codigo='NMZ'+base;
+    await ref.set({codigoRef:codigo,codigoConvite:codigo},{merge:true});
+  }
+  document.getElementById('codigo').textContent=codigo||'—';
+  document.getElementById('link').textContent=(location.origin||'')+'/login.html?ref='+encodeURIComponent(codigo||'');
+  var n=Array.isArray(d.referidos)?d.referidos.length:(d.referidosCount||d.totalReferidos||0);
+  document.getElementById('numRef').textContent=String(n);
+  var mt=parseFloat(d.totalComissoesMZN);
+  if(isNaN(mt))mt=(parseFloat(d.totalComissoesUSD)||0)*63.9;
+  document.getElementById('comissao').textContent=mt.toFixed(0);
+  carregarConvidados(d);
+});
+</script>
+<script src="js/notificacoes.js"></script>
+<script src="js/assistente-widget.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Anúncio • NomarteMZ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;width:100%;background:#000;color:#e2e8f0;font-family:system-ui,sans-serif;overflow:hidden}
+#loading{
+  position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#0a0a12;z-index:5;padding:24px;text-align:center;
+}
+#loading h1{font-size:1.1rem;color:#FFD966;margin:12px 0 6px}
+#loading p{font-size:.8rem;color:#94a3b8;max-width:280px;line-height:1.4}
+.spin{width:36px;height:36px;border:3px solid rgba(255,215,0,.15);border-top-color:#FFD966;border-radius:50%;animation:s .7s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+#frameFull{
+  display:none;position:fixed;inset:0;border:0;width:100%;height:100%;background:#000;z-index:1
+}
+#bar{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,rgba(0,0,0,.92));
+  text-align:center;
+}
+#btnContinuar{
+  width:100%;max-width:360px;border:0;border-radius:14px;padding:16px;
+  font-weight:800;font-size:1rem;cursor:pointer;
+  background:linear-gradient(135deg,#FFD966,#FFB347);color:#1a1a2e;
+  opacity:.4;pointer-events:none;
+}
+#btnContinuar.on{opacity:1;pointer-events:auto}
+#timer{color:#FFD966;font-size:.78rem;font-weight:700;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="loading">
+  <div class="spin"></div>
+  <h1 id="loadTitle">A preparar anúncio…</h1>
+  <p id="loadSub">Um momento</p>
+</div>
+<iframe id="frameFull" title="Anúncio" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+<div id="bar">
+  <div id="timer">—</div>
+  <button type="button" id="btnContinuar">Continuar</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/vast-hilltop.js"></script>
+<script>
+(function(){
+  var CFG = {
+    apiKey: "AIzaSyDarJP3MngONYBSfXbt8JeT4e4aUXEWFIo",
+    authDomain: "nomartemz.firebaseapp.com",
+    projectId: "nomartemz",
+    storageBucket: "nomartemz.firebasestorage.app",
+    messagingSenderId: "1018600526778",
+    appId: "1:1018600526778:web:ef96916cbe30dbcb8f4383"
+  };
+  if (!firebase.apps.length) firebase.initializeApp(CFG);
+  var db = firebase.firestore();
+
+  var DEFAULT_VAST = "https://surefootedpause.com/dnmzFHzTd.G-NSv/Z/GhUF/-eRm/9/ubZ/Ubl/knPhTLcU1iNGDZYw3gNYT/cOtzNozUUu0DNRjmcN2HMGQY";
+  var DEFAULT_LOCAIS = [
+    { id: "anuncio4", titulo: "NomarteMZ Ads", url: "anuncio4.html", peso: 20, ativo: true },
+    { id: "nicebet", titulo: "Nicebet", url: "anuncio-nicebet-sem-risco.html", peso: 10, ativo: true },
+    { id: "desafio", titulo: "Desafio Moz", url: "anuncio-desafio-moz.html", peso: 10, ativo: true },
+    { id: "ilimitadas", titulo: "Vidas ilimitadas", url: "anuncio-ilimitadas.html", peso: 8, ativo: true },
+    { id: "anuncio1", titulo: "Anúncio 1", url: "anuncio1.html", peso: 8, ativo: true },
+    { id: "anuncio2", titulo: "Anúncio 2", url: "anuncio2.html", peso: 8, ativo: true }
+  ];
+
+  var params = new URLSearchParams(location.search);
+  var from = params.get("from") || "site";
+  var returnUrl = params.get("return") || "";
+  var embed = params.get("embed") === "1" || (window !== window.top);
+  var minSec = parseInt(params.get("sec") || "12", 10);
+  if (isNaN(minSec) || minSec < 5) minSec = 12;
+  if (minSec > 90) minSec = 90;
+
+  var escolha = null;
+  var done = false;
+  var left = minSec;
+
+  function $(id){ return document.getElementById(id); }
+
+  function avisarPai(payload) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(Object.assign({ source: "nmz-ad-central" }, payload), "*");
+      }
+    } catch (e) {}
+  }
+
+  function finalizar() {
+    if (done) return;
+    done = true;
+    avisarPai({ type: "adComplete", from: from, ad: escolha });
+    if (returnUrl) {
+      try {
+        var u = decodeURIComponent(returnUrl);
+        if (/^https?:\/\//i.test(u) || /^[\w./-]+\.html/i.test(u) || u.charAt(0) === "/") {
+          location.href = u;
+          return;
+        }
+      } catch (e) {}
+    }
+    if (!embed) {
+      try { history.back(); } catch (e2) {}
+    }
+  }
+
+  function escolherPonderado(lista) {
+    var ativos = (lista || []).filter(function(a){ return a && a.ativo !== false && a.url; });
+    if (!ativos.length) return null;
+    var total = 0;
+    ativos.forEach(function(a){ total += Math.max(1, Number(a.peso) || 10); });
+    var r = Math.random() * total;
+    for (var i = 0; i < ativos.length; i++) {
+      r -= Math.max(1, Number(ativos[i].peso) || 10);
+      if (r <= 0) return ativos[i];
+    }
+    return ativos[ativos.length - 1];
+  }
+
+  async function carregarConfig() {
+    try {
+      var snap = await db.collection("config").doc("ads_central").get();
+      if (snap.exists) return snap.data() || {};
+    } catch (e) { console.warn(e); }
+    return {};
+  }
+
+  function absUrl(url) {
+    if (!url) return url;
+    if (/^https?:\/\//i.test(url)) return url;
+    // relativo ao site NomarteMZ
+    try {
+      return new URL(url, location.origin + location.pathname.replace(/[^/]+$/, "")).href;
+    } catch (e) {
+      return url;
+    }
+  }
+
+  function urlComParams(url) {
+    var u = absUrl(url);
+    var sep = u.indexOf("?") >= 0 ? "&" : "?";
+    return u + sep + "from=" + encodeURIComponent(from) + (embed ? "&embed=1" : "");
+  }
+
+  /** LOCAL: página completa (vertical, como antes) — não mete iframe pequenino */
+  function mostrarLocalFullPage(ad, cfg) {
+    escolha = { tipo: "local", id: ad.id, url: ad.url };
+    $("loadTitle").textContent = ad.titulo || "Anúncio";
+    $("loadSub").textContent = "A abrir em ecrã completo…";
+
+    // Se veio em iframe do jogo (embed): carrega a página no iframe FULLSCREEN
+    if (embed) {
+      $("loading").style.display = "none";
+      $("frameFull").style.display = "block";
+      $("frameFull").src = urlComParams(ad.url);
+      $("bar").style.display = "block";
+      left = minSec;
+      tick();
+      return;
+    }
+
+    // Navegação completa (mapa levels sem embed): full page nativa
+    var ret = returnUrl || document.referrer || "";
+    var dest = urlComParams(ad.url);
+    if (ret) {
+      dest += (dest.indexOf("?") >= 0 ? "&" : "?") + "return=" + encodeURIComponent(ret);
+    }
+    location.href = dest;
+  }
+
+  function tick() {
+    left--;
+    $("timer").textContent = left > 0 ? ("Aguarde " + left + "s…") : "Pode continuar";
+    if (left <= 0) {
+      $("btnContinuar").classList.add("on");
+      $("btnContinuar").disabled = false;
+      return;
+    }
+    setTimeout(tick, 1000);
+  }
+
+  function mostrarHilltop(cfg) {
+    escolha = { tipo: "hilltop", id: "hilltop" };
+    $("loadTitle").textContent = "Anúncio em vídeo";
+    $("loadSub").textContent = "Vídeo de parceiro · ecrã completo";
+
+    var vast = (cfg && cfg.vastUrl) || DEFAULT_VAST;
+
+    function aposHilltop(ok) {
+      $("loading").style.display = "none";
+      if (ok) {
+        finalizar();
+        return;
+      }
+      // se VAST falhar, local fullscreen
+      var loc = escolherPonderado((cfg && cfg.locais) || DEFAULT_LOCAIS) || DEFAULT_LOCAIS[0];
+      if (loc) mostrarLocalFullPage(loc, cfg);
+      else finalizar();
+    }
+
+    if (window.NMZVast && typeof NMZVast.show === "function") {
+      try {
+        $("loading").style.display = "none";
+        if (typeof NMZVast.setVastUrl === "function") NMZVast.setVastUrl(vast);
+        if (typeof NMZVast.setCooldownMs === "function") NMZVast.setCooldownMs(0);
+        NMZVast.show({
+          vastUrl: vast,
+          onComplete: function(info) {
+            aposHilltop(info && info.played);
+          }
+        });
+        // se a UI VAST não aparecer, fallback local aos 6s
+        setTimeout(function(){
+          if (!done && $("loading").style.display === "none" && !$("frameFull").src) {
+            // ainda pode estar o overlay VAST; não forçar cedo demais
+          }
+        }, 6000);
+      } catch (e) {
+        aposHilltop(false);
+      }
+    } else {
+      aposHilltop(false);
+    }
+  }
+
+  async function iniciar() {
+    var cfg = await carregarConfig();
+    var locais = Array.isArray(cfg.locais) && cfg.locais.length ? cfg.locais : DEFAULT_LOCAIS;
+    var ratio = typeof cfg.hilltopRatio === "number" ? cfg.hilltopRatio : 0.7;
+    var primeiroId = cfg.primeiroAnuncioId || cfg.primeiroAnuncio || "";
+    var forcar = cfg.forcarPrimeiro === true;
+
+    // 1) Prioridade admin
+    if (primeiroId) {
+      var prioritario = null;
+      for (var i = 0; i < locais.length; i++) {
+        if (String(locais[i].id) === String(primeiroId) && locais[i].ativo !== false) {
+          prioritario = locais[i];
+          break;
+        }
+      }
+      if (prioritario) {
+        var key = "nmz_primeiro_ad_visto_" + primeiroId;
+        var jaViu = false;
+        try { jaViu = localStorage.getItem(key) === "1"; } catch (e) {}
+        if (forcar || !jaViu) {
+          try { localStorage.setItem(key, "1"); } catch (e2) {}
+          mostrarLocalFullPage(prioritario, cfg);
+          return;
+        }
+      }
+    }
+
+    // 2) 70/30
+    if (Math.random() < ratio) {
+      mostrarHilltop(cfg);
+    } else {
+      var loc = escolherPonderado(locais);
+      if (loc) mostrarLocalFullPage(loc, cfg);
+      else mostrarHilltop(cfg);
+    }
+  }
+
+  $("btnContinuar").onclick = finalizar;
+  $("btnContinuar").disabled = true;
+  iniciar();
+})();
+</script>
+</body>
+</html>

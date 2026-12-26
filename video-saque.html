@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SAQUEI NA NomarteMZ</title>
+<style>
+:root{
+  --bg:#0F1C2E;
+  --card:#16263d;
+  --gold:#FFD966;
+  --gold2:#FFB347;
+  --green:#4cd964;
+  --text:#EFF3F8;
+  --muted:#94a3b8;
+  --line:rgba(255,255,255,.1);
+  --danger:#e74c3c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);
+  min-height:100vh;
+  color:var(--text);
+  padding:0 0 110px;
+  -webkit-font-smoothing:antialiased;
+}
+.header-nmz {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px;background:#0a1422;border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:100;
+}
+.header-brand{font-weight:800;font-size:1.1rem;color:#fff}
+.header-brand span{color:var(--gold)}
+.header-back{
+  background:rgba(255,255,255,.08);border:1px solid var(--line);
+  color:#fff;width:40px;height:40px;border-radius:12px;
+  cursor:pointer;display:grid;place-items:center;font-size:18px;
+}
+.app{max-width:480px;margin:0 auto;padding:16px}
+.hero-img-container{
+  position:relative;border-radius:20px;overflow:hidden;
+  margin-bottom:20px;border:1px solid var(--line);
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.hero-img-container img{
+  width:100%;height:200px;object-fit:cover;display:block;
+  filter:brightness(.65);
+}
+.hero-brand{
+  background:linear-gradient(145deg,#0f1c2e 0%,#1a1040 45%,#0d2818 100%);
+  min-height:220px;
+}
+.hero-visual{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;padding:28px 16px 90px;min-height:220px;
+}
+.hero-phone{
+  width:110px;height:150px;border-radius:18px;
+  background:linear-gradient(160deg,#1e293b,#0f172a);
+  border:3px solid rgba(244,208,63,.55);
+  box-shadow:0 12px 28px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,255,255,.06);
+  padding:10px;display:flex;align-items:center;justify-content:center;
+}
+.hero-phone-screen{
+  width:100%;height:100%;border-radius:12px;
+  background:radial-gradient(circle at 50% 30%,rgba(76,217,100,.2),transparent 55%),#0b1220;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+}
+.hero-rec{color:#e74c3c;font-size:.65rem;font-weight:800;letter-spacing:1px}
+.hero-face{font-size:2rem;line-height:1}
+.hero-check{
+  font-size:.62rem;font-weight:700;color:#4cd964;
+  background:rgba(76,217,100,.12);border:1px solid rgba(76,217,100,.35);
+  border-radius:999px;padding:3px 8px;
+}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hero-badges span{
+  font-size:.68rem;font-weight:700;color:#e2e8f0;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;padding:5px 10px;
+}
+.hero-brand .hero-text-overlay{
+  background:linear-gradient(to top, rgba(15,28,46,.98) 15%, transparent);
+}
+.hero-text-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px;background:linear-gradient(to top, rgba(15,28,46,1) 10%, transparent);
+}
+.hero-text-overlay h1{font-size:1.4rem;font-weight:800;margin-bottom:6px;color:#fff}
+.hero-text-overlay p{font-size:.85rem;color:#cbd5e1;line-height:1.4}
+.reward-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(76,217,100,.15);border:1px solid rgba(76,217,100,.4);
+  border-radius:999px;padding:8px 16px;margin-top:12px;
+}
+.reward-pill strong{color:var(--green);font-size:1.1rem}
+.reward-pill span{color:var(--gold);font-size:.75rem;font-weight:600}
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:18px;margin-bottom:16px;
+}
+.card h3{
+  font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--gold);margin-bottom:14px;font-weight:700;
+}
+.step-list{display:flex;flex-direction:column;gap:10px}
+.step-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:12px;background:rgba(0,0,0,.15);border-radius:12px;
+}
+.step-num{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--gold);color:#0F1C2E;
+  display:grid;place-items:center;
+  font-size:.8rem;font-weight:800;flex-shrink:0;
+}
+.step-item p{font-size:.85rem;color:#cbd5e1;line-height:1.4;margin-top:2px}
+.step-item strong{color:#fff}
+.rule-box{
+  display:flex;gap:12px;align-items:center;
+  background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);
+  border-radius:12px;padding:12px;margin-top:12px;
+}
+.rule-box .icon{font-size:1.4rem}
+.rule-box p{font-size:.82rem;color:#fecdd3}
+.rule-box strong{color:#fff}
+label{
+  display:block;font-size:.75rem;color:var(--muted);
+  margin:16px 0 8px;font-weight:600;text-transform:uppercase;
+}
+.field{
+  width:100%;padding:14px;border-radius:12px;
+  border:1px solid var(--line);background:#0F1C2E;
+  color:#fff;font-family:inherit;font-size:.9rem;
+}
+.field:focus{outline:none;border-color:var(--gold)}
+textarea.field{min-height:80px;resize:vertical}
+.file-box{
+  border:2px dashed rgba(255,217,102,.3);
+  border-radius:14px;padding:20px;text-align:center;
+  background:rgba(255,217,102,.03);cursor:pointer;position:relative;
+  transition:all .2s;
+}
+.file-box:hover{background:rgba(255,217,102,.08);border-color:var(--gold)}
+.file-box input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.file-box .ico{font-size:1.8rem;margin-bottom:6px}
+.file-box .t{font-size:.85rem;font-weight:600;color:#fff}
+.file-box .s{font-size:.72rem;color:var(--muted);margin-top:4px}
+.preview-wrapper{
+  margin-top:12px;border-radius:12px;overflow:hidden;
+  display:none;border:1px solid var(--line);background:#000;
+}
+.preview-wrapper.active{display:block}
+.preview-wrapper video{width:100%;max-height:200px;object-fit:contain;display:block}
+.duration-bar{
+  background:rgba(0,0,0,.8);padding:8px 12px;display:flex;align-items:center;
+  justify-content:space-between;font-size:.72rem;font-weight:600;
+}
+.duration-text.ok{color:var(--green)}
+.duration-text.bad{color:var(--danger)}
+.progress-track{
+  flex-grow:1;height:6px;background:rgba(255,255,255,.1);
+  border-radius:3px;margin:0 12px;overflow:hidden;
+}
+.progress-fill{height:100%;width:0%;background:var(--green);transition:width .3s ease}
+.progress-fill.bad{background:var(--danger)}
+.btn{
+  width:100%;border:0;border-radius:14px;padding:16px;
+  font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;margin-top:16px;
+  transition:transform .15s,opacity .2s;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#0F1C2E;box-shadow:0 4px 15px rgba(255,179,71,.2);
+}
+.btn-primary:active:not(:disabled){transform:scale(.98)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed}
+.btn-sec{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.status-box{
+  text-align:center;padding:40px 20px;border-radius:20px;
+  background:var(--card);border:1px solid var(--line);
+}
+.status-box .big{font-size:3rem;margin-bottom:12px}
+.status-box h2{font-size:1.2rem;margin-bottom:10px}
+.status-box p{font-size:.9rem;color:var(--muted);line-height:1.5}
+.status-box.ok h2{color:var(--green)}
+.status-box.pend h2{color:var(--gold)}
+.status-box.lock h2{color:var(--danger)}
+.toast{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  background:var(--green);color:#06210c;padding:12px 20px;
+  border-radius:12px;font-weight:700;font-size:.85rem;
+  z-index:999;display:none;max-width:90%;
+}
+.toast.erro{background:var(--danger);color:#fff}
+.cfg-warn{
+  background:rgba(255,217,102,.1);border:1px solid rgba(255,217,102,.35);
+  border-radius:12px;padding:12px;margin-bottom:14px;font-size:.8rem;color:#fde68a;
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="header-nmz">
+  <button class="header-back" type="button" onclick="location.href='dashboard.html'">←</button>
+  <div class="header-brand">Nomarte<span>MZ</span></div>
+  <div style="width:40px"></div>
+</div>
+
+<div class="app">
+  <div id="loading" style="text-align:center;padding:40px;color:var(--muted)">A carregar...</div>
+  <div id="conteudo" style="display:none"></div>
+</div>
+
+<!-- Supabase JS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ============================================================
+   CONFIG SUPABASE — cola aqui as tuas chaves do painel Supabase
+   Project Settings → API → Project URL + anon public key
+   ============================================================ */
+var SUPABASE_URL  = 'https://blcxcnqssycmmefoiasl.supabase.co';
+var SUPABASE_ANON = 'sb_publishable_7NgvFTW28z8GfvcrEIYyCA__OLvvY2s';
+/* ============================================================ */
+
+var TAXA = 63.9, RECOMPENSA_MT = 30, MIN_SEGUNDOS = 20;
+var user = null, userData = {}, db = null, auth = null;
+var PREVIEW_ONLY = true;
+var supabaseClient = null;
+
+function supabaseConfigurado(){
+  return SUPABASE_URL && SUPABASE_ANON &&
+    SUPABASE_URL.indexOf('SEU_PROJECT') < 0 &&
+    SUPABASE_ANON.indexOf('SUA_ANON') < 0;
+}
+
+function initSupabase(){
+  if (!supabaseConfigurado()) return null;
+  if (supabaseClient) return supabaseClient;
+  if (typeof supabase === 'undefined' || !supabase.createClient) return null;
+  supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  return supabaseClient;
+}
+
+function toast(msg, erro){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (erro ? ' erro' : '');
+  t.style.display = 'block';
+  setTimeout(function(){ t.style.display = 'none'; }, 3200);
+}
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderLock(){
+  return '<div class="status-box lock"><div class="big">🔒</div><h2>Ainda não disponível</h2><p>Esta tarefa só aparece depois do <strong>primeiro saque pago</strong> na NomarteMZ.<br><br>Faz um saque, espera a confirmação e volta aqui.</p><button class="btn btn-sec" type="button" onclick="location.href=\'saque.html\'">Ir para Saques</button></div>';
+}
+function renderDone(){
+  return '<div class="status-box ok"><div class="big">✅</div><h2>Já concluíste!</h2><p>O teu vídeo foi verificado e a recompensa de <strong style="color:var(--green)">'+RECOMPENSA_MT+' MT</strong> foi creditada.</p><button class="btn btn-sec" type="button" onclick="location.href=\'dashboard.html\'">Voltar ao dashboard</button></div>';
+}
+function renderPend(){
+  return '<div class="status-box pend"><div class="big">⏳</div><h2>Em verificação</h2><p>Recebemos o teu vídeo. A equipa NomarteMZ vai analisar e, se estiver tudo certo, creditamos automaticamente na tua conta.</p><p style="margin-top:10px;font-size:.8rem">Até 48h úteis.</p><button class="btn btn-sec" type="button" onclick="location.href=\'dashboard.html\'">Voltar</button></div>';
+}
+
+function renderForm(rejeitado){
+  var aviso = rejeitado
+    ? '<div class="card" style="border-color:rgba(231,76,60,.5)"><p style="color:#ff8a8a;font-size:.85rem">O envio anterior foi rejeitado'
+      + (rejeitado.motivo_rejeicao || rejeitado.motivoRejeicao
+          ? ': <strong>'+esc(rejeitado.motivo_rejeicao || rejeitado.motivoRejeicao)+'</strong>'
+          : '')
+      + '. Envia um novo vídeo a cumprir as regras.</p></div>'
+    : '';
+
+  var cfg = !supabaseConfigurado()
+    ? '<div class="cfg-warn">⚠️ Supabase ainda não configurado. Coloca <code>SUPABASE_URL</code> e <code>SUPABASE_ANON</code> no topo do ficheiro para os envios chegarem ao admin.</div>'
+    : '';
+
+  return aviso + cfg +
+  '<div class="hero-img-container hero-brand">'+
+    '<div class="hero-visual" aria-hidden="true">'+
+      '<div class="hero-phone">'+
+        '<div class="hero-phone-screen">'+
+          '<span class="hero-rec">● REC</span>'+
+          '<span class="hero-face">😊</span>'+
+          '<span class="hero-check">✓ Saque pago</span>'+
+        '</div>'+
+      '</div>'+
+      '<div class="hero-badges">'+
+        '<span>🎥 Vídeo</span>'+
+        '<span>📜 Histórico</span>'+
+        '<span>💰 +'+RECOMPENSA_MT+' MT</span>'+
+      '</div>'+
+    '</div>'+
+    '<div class="hero-text-overlay">'+
+      '<h1>Prova de saque · NomarteMZ</h1>'+
+      '<p>Grava antes um vídeo com o teu rosto e o histórico de saque pago. Depois envia aqui o ficheiro da galeria.</p>'+
+      '<div class="reward-pill"><strong>+ '+RECOMPENSA_MT+' MT</strong><span>≈ $'+(RECOMPENSA_MT/TAXA).toFixed(2)+' USD</span></div>'+
+    '</div>'+
+  '</div>'+
+
+  '<div class="card">'+
+    '<h3>Passos Obrigatórios</h3>'+
+    '<div class="step-list">'+
+      '<div class="step-item"><span class="step-num">1</span><p><strong>Grava na câmara do telemóvel</strong> — usa a app normal (não nesta página).</p></div>'+
+      '<div class="step-item"><span class="step-num">2</span><p><strong>Rosto + saque</strong> — fala que sacaste na NomarteMZ e mostra o histórico.</p></div>'+
+      '<div class="step-item"><span class="step-num">3</span><p><strong>Mínimo '+MIN_SEGUNDOS+' segundos</strong> — vídeos mais curtos são rejeitados.</p></div>'+
+      '<div class="step-item"><span class="step-num">4</span><p><strong>Escolhe o vídeo da galeria</strong> — envia o ficheiro já gravado (sem abrir a câmara aqui).</p></div>'+
+    '</div>'+
+    '<div class="rule-box">'+
+      '<span class="icon">⏱️</span>'+
+      '<p>O vídeo deve ter <strong>no mínimo '+MIN_SEGUNDOS+' segundos</strong>.</p>'+
+    '</div>'+
+  '</div>'+
+
+  '<div class="card">'+
+    '<h3>Enviar para Verificação</h3>'+
+    '<label>Vídeo (rosto + prova)</label>'+
+    '<div class="file-box" id="boxVideo">'+
+      '<input type="file" id="fileVideo" accept="video/*">'+
+      '<div class="ico">🎬</div>'+
+      '<div class="t" id="labelVideo">Escolher vídeo da galeria</div>'+
+      '<div class="s">Escolhe um vídeo já gravado · máx. 80 MB · sem câmera direta</div>'+
+    '</div>'+
+    '<div class="preview-wrapper" id="videoWrapper">'+
+      '<video id="previewVideo" controls playsinline></video>'+
+      '<div class="duration-bar">'+
+        '<span class="duration-text" id="durText">0s</span>'+
+        '<div class="progress-track"><div class="progress-fill" id="durFill"></div></div>'+
+        '<span style="color:var(--muted)">Meta: '+MIN_SEGUNDOS+'s</span>'+
+      '</div>'+
+    '</div>'+
+
+    '<label style="margin-top:20px">Link do vídeo (opcional se já enviaste o ficheiro)</label>'+
+    '<input type="text" class="field" id="linkVideo" placeholder="https://...">'+
+
+    '<label>Nota (opcional)</label>'+
+    '<textarea class="field" id="nota" placeholder="Ex.: saquei via M-Pesa..."></textarea>'+
+
+    '<button class="btn btn-primary" id="btnEnviar" type="button" disabled>Enviar para verificação</button>'+
+  '</div>';
+}
+
+function temVideoFicheiro(){
+  var fv = document.getElementById('fileVideo');
+  return !!(fv && fv.files && fv.files[0]);
+}
+function temLinkVideo(){
+  var el = document.getElementById('linkVideo');
+  return !!(el && el.value && el.value.trim().length > 5);
+}
+/** Ativa o botão se houver vídeo VÁLIDO ou link. Link nunca bloqueia se já há vídeo. */
+function atualizarBotaoEnvio(){
+  var btn = document.getElementById('btnEnviar');
+  if (!btn) return;
+  var linkOk = temLinkVideo();
+  var fileOk = temVideoFicheiro();
+  var v = document.getElementById('previewVideo');
+  var durText = document.getElementById('durText');
+  var durFill = document.getElementById('durFill');
+
+  if (fileOk && v && v.duration && isFinite(v.duration)) {
+    var dur = v.duration;
+    if (durText) durText.textContent = Math.round(dur) + 's';
+    if (durFill) {
+      durFill.style.width = Math.min((dur / MIN_SEGUNDOS) * 100, 100) + '%';
+      if (dur >= MIN_SEGUNDOS) {
+        if (durText) durText.className = 'duration-text ok';
+        durFill.className = 'progress-fill';
+      } else {
+        if (durText) durText.className = 'duration-text bad';
+        durFill.className = 'progress-fill bad';
+      }
+    }
+    // Com ficheiro: só exige duração se a conhecermos; link sozinho também serve
+    if (dur >= MIN_SEGUNDOS || linkOk) {
+      btn.disabled = false;
+    } else {
+      btn.disabled = true;
+    }
+    return;
+  }
+
+  if (linkOk) {
+    if (durText && !fileOk) {
+      durText.textContent = 'Link OK (vídeo opcional)';
+      durText.className = 'duration-text ok';
+    }
+    btn.disabled = false;
+    return;
+  }
+
+  if (fileOk) {
+    // Ficheiro escolhido mas metadados ainda não lidos — permite enviar
+    btn.disabled = false;
+    if (durText) {
+      durText.textContent = 'Vídeo selecionado';
+      durText.className = 'duration-text ok';
+    }
+    return;
+  }
+
+  btn.disabled = true;
+}
+function checkVideoDuration(videoElement, btnElement){
+  atualizarBotaoEnvio();
+}
+
+function bindPreviews(){
+  var fv = document.getElementById('fileVideo');
+  var btnEnviar = document.getElementById('btnEnviar');
+  var linkInput = document.getElementById('linkVideo');
+
+  if (fv) fv.onchange = function(){
+    var wrapper = document.getElementById('videoWrapper');
+    var v = document.getElementById('previewVideo');
+    var lab = document.getElementById('labelVideo');
+    if (fv.files && fv.files[0]) {
+      var file = fv.files[0];
+      if (lab) lab.textContent = file.name;
+      v.src = URL.createObjectURL(file);
+      wrapper.classList.add('active');
+      atualizarBotaoEnvio();
+      v.onloadedmetadata = function(){ atualizarBotaoEnvio(); };
+    } else {
+      if (lab) lab.textContent = 'Escolher vídeo da galeria';
+      if (wrapper) wrapper.classList.remove('active');
+      atualizarBotaoEnvio();
+    }
+  };
+
+  if (linkInput) {
+    linkInput.addEventListener('input', function(){
+      // Link é opcional se já houver vídeo; sozinho também basta
+      atualizarBotaoEnvio();
+    });
+  }
+
+  if (btnEnviar) {
+    btnEnviar.onclick = function(){
+      if (PREVIEW_ONLY || !user) {
+        toast('Pré-visualização: envio desativado. Entra com conta online.', true);
+        return;
+      }
+      var v = document.getElementById('previewVideo');
+      var link = (linkInput && linkInput.value || '').trim();
+      if (v && v.duration && v.duration < MIN_SEGUNDOS && !link) {
+        toast('O vídeo deve ter no mínimo '+MIN_SEGUNDOS+' segundos', true);
+        return;
+      }
+      enviarVideoSupabase();
+    };
+  }
+}
+
+function mostrarEstado(tipo){
+  var box = document.getElementById('conteudo');
+  var bar = '<div style="margin-bottom:16px;text-align:center">'+
+    '<p style="color:var(--muted);font-size:.7rem;margin-bottom:8px">Pré-visualização:</p>'+
+    '<button type="button" class="btn btn-sec" style="width:auto;display:inline-block;padding:6px 10px;font-size:.7rem;margin:0 4px" onclick="mostrarEstado(\'lock\')">Bloqueado</button>'+
+    '<button type="button" class="btn btn-sec" style="width:auto;display:inline-block;padding:6px 10px;font-size:.7rem;margin:0 4px" onclick="mostrarEstado(\'pend\')">Pendente</button>'+
+    '<button type="button" class="btn btn-sec" style="width:auto;display:inline-block;padding:6px 10px;font-size:.7rem;margin:0 4px" onclick="mostrarEstado(\'done\')">Concluído</button>'+
+    '<button type="button" class="btn btn-sec" style="width:auto;display:inline-block;padding:6px 10px;font-size:.7rem;margin:0 4px" onclick="mostrarEstado(\'form\')">Formulário</button>'+
+    '</div>';
+  if (tipo === 'lock') box.innerHTML = bar + renderLock();
+  else if (tipo === 'pend') box.innerHTML = bar + renderPend();
+  else if (tipo === 'done') box.innerHTML = bar + renderDone();
+  else { box.innerHTML = bar + renderForm(null); bindPreviews(); }
+}
+
+function mostrarPreviewVisual(){
+  PREVIEW_ONLY = true;
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('conteudo').style.display = 'block';
+  mostrarEstado('form');
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  setTimeout(mostrarPreviewVisual, 200);
+});
+
+/* ===== Envio para Supabase ===== */
+async function enviarVideoSupabase(){
+  var sb = initSupabase();
+  if (!sb) {
+    toast('Configura SUPABASE_URL e SUPABASE_ANON no ficheiro', true);
+    return;
+  }
+  var btn = document.getElementById('btnEnviar');
+  var fileV = document.getElementById('fileVideo').files[0];
+  var link = (document.getElementById('linkVideo').value || '').trim();
+  var nota = (document.getElementById('nota').value || '').trim();
+  var v = document.getElementById('previewVideo');
+
+  // Basta UM dos dois: ficheiro de vídeo OU link
+  if (!fileV && !link) {
+    toast('Envia um vídeo da galeria OU cola um link (Drive/WhatsApp)', true);
+    return;
+  }
+  if (fileV && fileV.size > 80 * 1024 * 1024) {
+    toast('Vídeo demasiado grande (máx. 80 MB)', true);
+    return;
+  }
+  // Duração só se enviou ficheiro (link sozinho não exige segundos)
+  if (fileV && !link && v && v.duration && isFinite(v.duration) && v.duration < MIN_SEGUNDOS) {
+    toast('Mínimo '+MIN_SEGUNDOS+' segundos no vídeo', true);
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'A enviar...';
+
+  try {
+    var videoUrl = '';
+    var ts = Date.now();
+    var uid = user ? user.uid : 'anon';
+
+    if (fileV) {
+      btn.textContent = 'A carregar vídeo...';
+      var ext = (fileV.name.split('.').pop() || 'mp4').toLowerCase();
+      var path = uid + '/' + ts + '_video.' + ext;
+      var up = await sb.storage.from('videos-saque').upload(path, fileV, {
+        cacheControl: '3600',
+        upsert: false,
+        contentType: fileV.type || 'video/mp4'
+      });
+      if (up.error) throw up.error;
+      var pub = sb.storage.from('videos-saque').getPublicUrl(path);
+      videoUrl = (pub && pub.data && pub.data.publicUrl) || '';
+    }
+
+    btn.textContent = 'A guardar...';
+    var row = {
+      uid: uid,
+      email: (user && user.email) || (userData && userData.email) || '',
+      nome: (userData && (userData.nome || userData.name || userData.displayName)) || '',
+      status: 'pendente',
+      video_url: videoUrl || null,
+      video_link: link || null,
+      nota: nota || null,
+      recompensa_mt: RECOMPENSA_MT,
+      min_segundos: MIN_SEGUNDOS,
+      criado_em: new Date().toISOString()
+    };
+
+    var ins = await sb.from('videos_saque').insert([row]).select();
+    if (ins.error) {
+      // Fallback REST (mesmo padrão do ChatMZ)
+      var res = await fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/videos_saque', {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_ANON,
+          'Authorization': 'Bearer ' + SUPABASE_ANON,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=representation'
+        },
+        body: JSON.stringify(row)
+      });
+      var bodyText = await res.text();
+      if (!res.ok) {
+        var errMsg = bodyText;
+        try { errMsg = (JSON.parse(bodyText).message) || bodyText; } catch (e) {}
+        throw new Error(errMsg || ('HTTP ' + res.status));
+      }
+    }
+
+    // Espelho no Firebase (opcional) para o card do dashboard
+    try {
+      if (db && user) {
+        await db.collection('users').doc(user.uid).set({
+          tarefas: Object.assign({}, (userData && userData.tarefas) || {}, { video_saque_pendente: true })
+        }, { merge: true });
+      }
+    } catch (eFb) { console.warn('firebase mirror', eFb); }
+
+    toast('Enviado! Aguarde verificação.');
+    setTimeout(function(){ location.reload(); }, 900);
+  } catch (e) {
+    console.error(e);
+    toast((e && e.message) || 'Erro ao enviar. Verifica Storage e tabela no Supabase.', true);
+    btn.disabled = false;
+    btn.textContent = 'Enviar para verificação';
+  }
+}
+
+/* ===== Firebase só para login / estados (opcional online) ===== */
+(function(){
+  if (!navigator.onLine) return;
+  var urls = [
+    'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js',
+    'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js',
+    'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js'
+  ];
+  var i = 0;
+  function next(){
+    if (i >= urls.length) { tryInitFirebase(); return; }
+    var s = document.createElement('script');
+    s.src = urls[i++]; s.onload = next; s.onerror = function(){};
+    document.head.appendChild(s);
+  }
+  next();
+
+  function tryInitFirebase(){
+    if (typeof firebase === 'undefined') return;
+    try {
+      var firebaseConfig = {
+        apiKey: "AIzaSyDarJP3MngONYBSfXbt8JeT4e4aUXEWFIo",
+        authDomain: "nomartemz.firebaseapp.com",
+        projectId: "nomartemz",
+        storageBucket: "nomartemz.firebasestorage.app",
+        messagingSenderId: "1018600526778",
+        appId: "1:1018600526778:web:ef96916cbe30dbcb8f4383"
+      };
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+      auth = firebase.auth();
+
+      auth.onAuthStateChanged(async function(u){
+        var params = new URLSearchParams(location.search);
+        if (params.get('preview') === '1' || params.get('demo') === '1' || !u) return;
+        PREVIEW_ONLY = false;
+        user = u;
+        try {
+          var doc = await db.collection('users').doc(u.uid).get();
+          userData = doc.exists ? (doc.data() || {}) : {};
+          var saqueOk = await temSaquePago(u.uid);
+          var st = await estadoVideo(u.uid);
+          var box = document.getElementById('conteudo');
+          document.getElementById('loading').style.display = 'none';
+          box.style.display = 'block';
+          if (!saqueOk && st.tipo === 'novo') { box.innerHTML = renderLock(); return; }
+          if (st.tipo === 'concluido' || (userData.tarefas || {}).video_saque_completed) {
+            box.innerHTML = renderDone(); return;
+          }
+          if (st.tipo === 'pendente') { box.innerHTML = renderPend(); return; }
+          box.innerHTML = renderForm(st.tipo === 'rejeitado' ? st.doc : null);
+          bindPreviews();
+        } catch (e) { console.warn(e); }
+      });
+    } catch (e) { console.warn(e); }
+  }
+
+  async function temSaquePago(uid){
+    try {
+      var snap = await db.collection('saques').where('userId','==',uid).limit(40).get();
+      if (snap.empty) {
+        try { snap = await db.collection('saques').where('uid','==',uid).limit(40).get(); } catch(e){}
+      }
+      var ok = false;
+      snap.forEach(function(doc){
+        var s = String((doc.data() || {}).status || '').toLowerCase();
+        if (s === 'pago' || s === 'aprovado' || s === 'paid' || s === 'concluido' || s === 'concluído') ok = true;
+      });
+      return ok || !!(userData.primeiroSaquePago || userData.saquePago || userData.saquesPagos > 0);
+    } catch (e) { return !!(userData.primeiroSaquePago || userData.saquePago); }
+  }
+
+  async function estadoVideo(uid){
+    if ((userData.tarefas || {}).video_saque_completed) return { tipo: 'concluido' };
+    // Preferir Supabase
+    try {
+      var sb = initSupabase();
+      if (sb) {
+        var q = await sb.from('videos_saque').select('*').eq('uid', uid).order('criado_em', { ascending: false }).limit(5);
+        if (!q.error && q.data && q.data.length) {
+          var best = q.data[0];
+          if (best.status === 'aprovado') return { tipo: 'concluido', doc: best };
+          if (best.status === 'pendente') return { tipo: 'pendente', doc: best };
+          if (best.status === 'rejeitado') return { tipo: 'rejeitado', doc: best };
+        }
+      }
+    } catch (e) { console.warn(e); }
+    return { tipo: 'novo' };
+  }
+})();
+</script>
+</body>
+</html>

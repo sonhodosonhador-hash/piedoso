@@ -1,0 +1,96 @@
+// ============================================================
+// SERVICE WORKER PARA NOMARTEMZ (PWA)
+// ============================================================
+
+const CACHE_NAME = 'nomartemz-v1';
+const urlsToCache = [
+    '/',
+    '/index.html',
+    '/dashboard.html',
+    '/login.html',
+    '/offerwalls.html',
+    '/saque.html',
+    '/perfil.html',
+    '/historico-ganhos.html',
+    '/kiwiwal.html',
+    '/adgem.html',
+    '/pesquisa.html',
+    '/oferta-youtube.html',
+    '/sobre.html',
+    '/contacto.html',
+    '/cookies.html',
+    '/privacidade.html',
+    '/termos.html',
+    '/CSS/dashboard.css',
+    '/js/firebase-config.js',
+    '/js/saldo.js',
+    '/js/tarefas.js',
+    '/js/main.js',
+    '/Assets/images/logo.png',
+    '/Assets/images/Mozambique.png',
+    '/Assets/images/m-pesa-logo.png',
+    '/Assets/images/m-mola-logo.png',
+    '/Assets/images/paypal-logo.png',
+    'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js',
+    'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js',
+    'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js'
+];
+
+// INSTALAÇÃO: Guarda os arquivos em cache
+self.addEventListener('install', event => {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(cache => {
+                console.log('✅ Cache aberto');
+                return cache.addAll(urlsToCache);
+            })
+            .catch(err => console.error('❌ Erro ao cachear:', err))
+    );
+});
+
+// ATIVAÇÃO: Remove caches antigos
+self.addEventListener('activate', event => {
+    event.waitUntil(
+        caches.keys().then(cacheNames => {
+            return Promise.all(
+                cacheNames.map(cache => {
+                    if (cache !== CACHE_NAME) {
+                        console.log('🗑️ Cache antigo removido:', cache);
+                        return caches.delete(cache);
+                    }
+                })
+            );
+        })
+    );
+});
+
+// INTERCEPTAÇÃO: Serve os arquivos do cache quando offline
+self.addEventListener('fetch', event => {
+    event.respondWith(
+        caches.match(event.request)
+            .then(response => {
+                // Se encontrou no cache, retorna
+                if (response) {
+                    return response;
+                }
+                // Se não encontrou, busca na rede
+                return fetch(event.request)
+                    .then(response => {
+                        // Se a resposta for válida, guarda no cache
+                        if (!response || response.status !== 200) {
+                            return response;
+                        }
+                        const responseToCache = response.clone();
+                        caches.open(CACHE_NAME)
+                            .then(cache => {
+                                cache.put(event.request, responseToCache);
+                            });
+                        return response;
+                    })
+                    .catch(() => {
+                        // Se offline e não está no cache, mostra mensagem
+                        return new Response('⚠️ Você está offline. Conecte-se para acessar o conteúdo.');
+                    });
+            })
+    );
+});

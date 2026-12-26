@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Assistente NomarteMZ · Chatbot</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;background:#0a0a12;color:#e2e8f0;min-height:100vh;padding:16px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:1.3rem;background:linear-gradient(135deg,#ffd700,#ff6b35);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:4px}
+.sub{font-size:.78rem;color:#94a3b8;margin-bottom:16px;line-height:1.5}
+.card{background:rgba(26,26,46,.92);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{font-size:.82rem;color:#ffd700;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:700;font-family:inherit;cursor:pointer;font-size:.82rem}
+.btn-on{background:linear-gradient(135deg,#4cd964,#2d6a4f);color:#fff}
+.btn-off{background:rgba(231,76,60,.25);color:#ff8a8a;border:1px solid rgba(231,76,60,.4)}
+.btn-sec{background:rgba(255,255,255,.08);color:#e2e8f0}
+label{font-size:.72rem;color:#94a3b8;display:block;margin:8px 0 4px}
+input,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0a0a12;color:#fff;font-family:inherit;font-size:.85rem}
+textarea{min-height:64px;resize:vertical}
+.faq-item{background:rgba(0,0,0,.25);border-radius:12px;padding:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,.06)}
+.hint{font-size:.7rem;color:#64748b;margin-top:8px;line-height:1.45}
+.split{background:rgba(76,217,100,.08);border:1px solid rgba(76,217,100,.25);border-radius:12px;padding:12px;font-size:.78rem;line-height:1.5;color:#c6f6d5;margin-bottom:12px}
+.kb{max-height:160px;overflow-y:auto;font-size:.68rem;color:#94a3b8;line-height:1.45;background:rgba(0,0,0,.3);border-radius:10px;padding:10px;white-space:pre-wrap}
+
+/* Chat local */
+.chat-box{
+  height:380px;overflow-y:auto;background:rgba(0,0,0,.35);
+  border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;
+  margin-bottom:12px;border:1px solid rgba(255,255,255,.06);
+}
+.msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:.85rem;line-height:1.45;word-break:break-word;white-space:pre-wrap}
+.msg.bot{align-self:flex-start;background:rgba(255,184,0,.12);border:1px solid rgba(255,184,0,.28);border-bottom-left-radius:4px}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,#2d6a4f,#1b4d3e);border-bottom-right-radius:4px}
+.msg .who{font-size:.65rem;font-weight:700;color:#FFD966;margin-bottom:4px}
+.msg .when{font-size:.6rem;color:#8892a4;margin-top:4px;text-align:right}
+.composer{display:flex;gap:8px}
+.composer input{flex:1;border-radius:24px;padding:12px 16px}
+.composer button{border:0;border-radius:24px;padding:0 18px;background:linear-gradient(90deg,#FFB347,#FF8C00);color:#0A0C10;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
+.composer button:disabled{opacity:.5}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.quick button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#cbd5e1;border-radius:20px;padding:6px 12px;font-size:.72rem;font-family:inherit;cursor:pointer}
+.quick button:hover{border-color:rgba(255,184,0,.4);color:#FFD966}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🤖 Assistente NomarteMZ</h1>
+  <p class="sub">Chatbot de <strong>dúvidas</strong> — funciona <strong>só neste navegador</strong>. Não envia nada para o ChatMZ nem para a base de dados.</p>
+
+  <div class="split">
+    <strong>Como funciona</strong><br>
+    • <strong>ChatMZ</strong> → conversa entre utilizadores (separado)<br>
+    • <strong>Este assistente</strong> → tira dúvidas aqui, localmente<br>
+    • Histórico e FAQs ficam guardados apenas no teu navegador (localStorage)
+  </div>
+
+  <!-- CHAT LOCAL -->
+  <div class="card">
+    <h2>Conversar com o assistente</h2>
+    <div class="quick" id="quickBtns">
+      <button type="button" onclick="perguntarRapido('O que é a NomarteMZ?')">O que é NomarteMZ?</button>
+      <button type="button" onclick="perguntarRapido('Como faço saque?')">Saque</button>
+      <button type="button" onclick="perguntarRapido('Como funciona a roleta?')">Roleta</button>
+      <button type="button" onclick="perguntarRapido('Como funcionam os convites?')">Convites</button>
+      <button type="button" onclick="perguntarRapido('Vidas e loja')">Vidas</button>
+      <button type="button" onclick="perguntarRapido('Contactos')">Contactos</button>
+    </div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="composer">
+      <input id="txtPergunta" type="text" maxlength="400" placeholder="Escreve a tua dúvida…" autocomplete="off" enterkeyhint="send">
+      <button type="button" id="btnEnviar" onclick="enviarPergunta()">Enviar</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="btn btn-sec" onclick="limparHistorico()">🗑️ Limpar conversa</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Resposta quando não souber</h2>
+    <textarea id="padrao">Olá! 👋 Ainda não tenho essa informação com certeza. Contacta a equipa: nomartedigital@gmail.com · Instagram @nomartemz</textarea>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
+      <input type="checkbox" id="usarPadrao" checked style="width:auto"> Usar esta resposta quando não houver FAQ
+    </label>
+  </div>
+
+  <div class="card">
+    <h2>Base de conhecimento do site</h2>
+    <div class="kb" id="kbResumo"></div>
+  </div>
+
+  <div class="card">
+    <h2>FAQs (editáveis · só no navegador)</h2>
+    <p class="hint" style="margin-top:0;margin-bottom:10px">Primeira palavra-chave encontrada = resposta usada.</p>
+    <div id="faqList"></div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="btn btn-sec" onclick="addFaq()">＋ FAQ</button>
+      <button type="button" class="btn btn-on" onclick="guardarFaqs()">💾 Guardar FAQs</button>
+      <button type="button" class="btn btn-sec" onclick="resetFaqs()">↺ Restaurar padrão</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ASSISTENTE LOCAL — sem Supabase, sem ChatMZ
+   Tudo fica só no navegador (localStorage)
+   ============================================================ */
+
+var CONHECIMENTO = {
+  plataforma: "NomarteMZ: jogos, pesquisas, roleta, sorteio, missões, convites e AdSense para anunciar nos jogos (Moçambique).",
+  contactos: "nomartedigital@gmail.com · Instagram @nomartemz · Facebook/YouTube no rodapé · Blog nomartedigital.blogspot.com",
+  saldo: "Saldo em MZN e USD. Ganhos: pesquisas, jogos, roleta (dinheiro), missões. Histórico para movimentos de dinheiro.",
+  saque: "Perfil → Saque: PayPal, M-Pesa, M-Mola. Pedido em análise até confirmação. Conta bloqueada não saca.",
+  roleta: "1 giro grátis/24h. Extra: 5 MT = 1 giro. Fatias: Perdeu, +1 giro, Dobrar 24h, Bilhete, Missão especial, 100 MT (raro). Só dinheiro no histórico.",
+  x2: "Dobrar 24h: ganhos novos x2 durante 24h; histórico mostra parte x2.",
+  sorteio: "Bilhetes 10 MT. Domingos ~20h. Prémios 500/200/100. Bilhete grátis possível na roleta.",
+  missao: "Missão especial: objectivos na página (convites, bilhetes, ganhos). Prazo tipicamente 48h.",
+  convite: "Link + código de referência. Recompensa do convidador ligada a saques do convidado (até 3x), não 10% de todos os ganhos.",
+  fruit: "FruitMergMZ. Nível 100+: vidas = passaporte (não gasta ao entrar; gasta 1 se refresh a meio).",
+  safari: "Safari Match. Barreira a partir do 312 de 12 em 12: missão isolada; aos 36/40 param peças iguais. Saltar no mapa levels.",
+  ads: "Saldo AdSense próprio. Fixa ou variável (0,10 view / 2 clique). Aprovação admin → activar → stats.",
+  chat: "ChatMZ = users entre si. Este assistente = dúvidas oficiais, só no navegador.",
+  bloqueio: "ID de pagamento falso pode bloquear. Contactar email com dados da conta.",
+  loja: "Pagamento manual M-Pesa/E-Mola. Só ID real.",
+  pesquisas: "Dashboard/Tarefas. Ofertas do parceiro creditam saldo."
+};
+
+var FAQS_DEFAULT = [
+  {keywords:"o que é nomarte,o que e nomartemz,nomartemz,plataforma,site",resposta:"A NomarteMZ junta pesquisas, jogos (FruitMergMZ e Safari Match), roleta, sorteio semanal, missão especial, convites e AdSense para anunciar nos jogos. Menu: Tarefas, +Ganhos, Ads, ChatMZ, Perfil. Contacto: nomartedigital@gmail.com"},
+  {keywords:"saque,levantar,sacar,paypal,m-pesa,mpesa,m-mola,mmola,quando recebo,demora saque",resposta:"Saque em Perfil → Saque (PayPal, M-Pesa ou M-Mola). O pedido fica pendente até a equipa confirmar. Confirma telefone/email. Conta bloqueada não processa saque até resolver."},
+  {keywords:"saldo,dinheiro sumiu,desapareceu,não recebi,nao recebi,conversão,conversao,quanto tenho,historico,histórico",resposta:"Saldo no dashboard/perfil (MZN e USD). Movimentos de dinheiro no histórico. Se algo estiver errado, envia email da conta, valor e origem (pesquisa, jogo, roleta)."},
+  {keywords:"roleta,giro,girar,fatia,100 mt,perdeu,chance",resposta:"Roleta (+Ganhos): 1 giro grátis a cada 24h. Giros extra: 5 MT = 1 giro. Possíveis resultados: Perdeu, +1 giro, Dobrar 24h, Bilhete da sorte, Missão especial, 100 MT (raro). Só prémios em dinheiro entram no histórico."},
+  {keywords:"x2,dobrar,dobro,multiplic",resposta:"«Dobrar 24h» na roleta: durante 24h os novos ganhos são creditados em dobro e o histórico mostra a parte x2. Expira sozinho após 24h."},
+  {keywords:"sorteio,bilhete,semanal,domingo,vencedor",resposta:"Sorteio semanal: bilhetes a 10 MT do saldo. Mais bilhetes = mais hipóteses. Podes ganhar bilhete grátis na roleta. Anúncio aos domingos (500 / 200 / 100 MT). Vê a página do sorteio para os teus bilhetes e a contagem."},
+  {keywords:"missão,missao especial,missão especial,desafio missão",resposta:"Missão especial: cumpre os objectivos da página (convidar, bilhetes, ganhos, etc.) com o teu link/código. Há prazo (ex. 48h) para concluir e receber a recompensa. Detalhes na própria página."},
+  {keywords:"convite,convidar,referência,referencia,código ref,codigo ref,link de convite,10%,comissão,comissao",resposta:"Em Convite tens link e código de referência. Quem se registar com o teu código fica associado a ti. A recompensa do convidador está ligada aos saques do convidado (até 3 vezes, valor da plataforma) — não é 10% de todos os ganhos."},
+  {keywords:"fruit,fruta,fruitmerge,fruit merge,merge",resposta:"FruitMergMZ: junta frutas para subir de nível. Vidas na loja do jogo. A partir do nível 100 as vidas funcionam como passaporte (precisas de vida para jogar; não gasta só por entrar; se recarregares a página a meio podes perder 1 vida)."},
+  {keywords:"safari,animal,safari match,match",resposta:"Safari Match: combina animais. Vidas/loja no jogo. Níveis altos podem exigir passaporte (vidas). A partir do nível 312, de 12 em 12, há barreiras muito difíceis; podes usar salto no mapa de níveis se disponível."},
+  {keywords:"vidas,ilimitad,loja,comprar vidas,sem vidas,passaporte",resposta:"Vidas dão ajudas e, em níveis altos, entrada no nível. Compras na loja com M-Pesa/E-Mola — usa ID real da transação. ID falso pode bloquear a conta. Ilimitadas valem só para o jogo em que compraste (Fruit ou Safari)."},
+  {keywords:"bloqueado,bloqueou,desbloquear,id falso,este id foi bloqueado",resposta:"Bloqueios ligam-se muitas vezes a ID de pagamento inválido. Escreve para nomartedigital@gmail.com com o email da conta, o jogo e o ID indicado. A equipa analisa caso a caso."},
+  {keywords:"ads,anúncio,anuncio,adsense,campanha,publicidade,anunciar",resposta:"AdSense NomarteMZ: recarregas saldo AdSense (não o saldo normal), crias campanha fixa ou variável (0,10 MT/view e 2 MT/clique), envias para aprovação. Depois activas e vês views, cliques e gráficos na página Ads."},
+  {keywords:"pesquisa,survey,cpx,tarefas,dashboard,minutos",resposta:"Pesquisas e tarefas no Dashboard. Completar ofertas credita saldo conforme o parceiro. Se minutos ou crédito não baterem certo, descreve a oferta e o email da conta."},
+  {keywords:"login,entrar,senha,password,registo,registro,criar conta,email",resposta:"Login/registo no site. Podes usar código de referência ao criar conta. Problemas de acesso: confirma email e palavra-passe. Sem acesso ao email: nomartedigital@gmail.com"},
+  {keywords:"chat,chatmz,mensagem,envios,comprar envios",resposta:"O ChatMZ é para conversares com outros utilizadores. Este assistente responde dúvidas oficiais sobre a plataforma e guarda tudo só no teu navegador."},
+  {keywords:"contacto,email,instagram,facebook,youtube,ajuda,suporte,falar",resposta:"Contactos: nomartedigital@gmail.com · Instagram @nomartemz · Facebook e YouTube no rodapé · Blog nomartedigital.blogspot.com. Em problemas de conta, envia o email de registo."},
+  {keywords:"olá,ola,oi,bom dia,boa tarde,boa noite,hello,hi,hey",resposta:"Olá! 👋 Sou o assistente da NomarteMZ. Posso ajudar com saldo, saque, roleta, sorteio, jogos, vidas, convites, AdSense e conta. Escreve a tua dúvida em poucas palavras."},
+  {keywords:"obrigado,obrigada,valeu,thanks,ok obrigado",resposta:"Nós que agradecemos! 🙌 Qualquer outra dúvida sobre a NomarteMZ, manda mensagem."},
+  {keywords:"preço,plano,200 mt,300 mt,500 mt,1000 mt,visualização,clique",resposta:"AdSense: planos fixos (ex. 200 a 1000 MT) ou modo variável a 0,10 MT por visualização e 2 MT por clique. Tudo na página Ads após recarregar o saldo AdSense."}
+];
+
+document.getElementById("kbResumo").textContent = Object.keys(CONHECIMENTO).map(function(k){
+  return "• " + k + ": " + CONHECIMENTO[k];
+}).join("\n\n");
+
+function norm(s){
+  return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
+}
+
+function loadFaqs(){
+  try{
+    var r = localStorage.getItem("nmz_bot_faqs_v2");
+    if(r) return JSON.parse(r);
+  }catch(e){}
+  return FAQS_DEFAULT.slice();
+}
+
+function saveFaqs(a){
+  localStorage.setItem("nmz_bot_faqs_v2", JSON.stringify(a));
+}
+
+function renderFaqs(){
+  var list = loadFaqs();
+  var box = document.getElementById("faqList");
+  var html = "";
+  for(var i=0;i<list.length;i++){
+    html += '<div class="faq-item">' +
+      '<label>Palavras-chave</label>' +
+      '<input type="text" class="faq-kw" value="' + String(list[i].keywords||"").replace(/"/g,"&quot;") + '">' +
+      '<label>Resposta</label>' +
+      '<textarea class="faq-ans">' + String(list[i].resposta||"").replace(/</g,"&lt;") + '</textarea>' +
+      '<button type="button" class="btn btn-off" style="margin-top:6px;padding:6px 10px;font-size:.72rem" onclick="rmFaq('+i+')">Remover</button>' +
+    '</div>';
+  }
+  box.innerHTML = html;
+}
+
+function collectFaqsFromUI(){
+  var items = document.querySelectorAll(".faq-item");
+  var arr = [];
+  for(var i=0;i<items.length;i++){
+    var kw = items[i].querySelector(".faq-kw").value.trim();
+    var ans = items[i].querySelector(".faq-ans").value.trim();
+    if(kw && ans) arr.push({keywords:kw, resposta:ans});
+  }
+  return arr;
+}
+
+function guardarFaqs(){
+  saveFaqs(collectFaqsFromUI());
+  alert("FAQs guardadas neste navegador.");
+}
+
+function addFaq(){
+  var a = collectFaqsFromUI();
+  a.push({keywords:"palavra1, palavra2", resposta:"Resposta…"});
+  saveFaqs(a);
+  renderFaqs();
+}
+
+function rmFaq(i){
+  var a = collectFaqsFromUI();
+  a.splice(i,1);
+  saveFaqs(a);
+  renderFaqs();
+}
+
+function resetFaqs(){
+  if(!confirm("Restaurar FAQs padrão?")) return;
+  localStorage.removeItem("nmz_bot_faqs_v2");
+  renderFaqs();
+}
+
+function matchFaq(texto){
+  var t = norm(texto);
+  if(t.length < 2) return null;
+  var faqs = collectFaqsFromUI();
+  if(!faqs.length) faqs = loadFaqs();
+  for(var i=0;i<faqs.length;i++){
+    var parts = String(faqs[i].keywords||"").split(",");
+    for(var j=0;j<parts.length;j++){
+      var k = norm(parts[j]);
+      if(k.length >= 2 && t.indexOf(k) >= 0) return faqs[i].resposta;
+    }
+  }
+  return null;
+}
+
+/* ---------- Histórico local da conversa ---------- */
+function loadHistorico(){
+  try{
+    var r = localStorage.getItem("nmz_bot_chat_local");
+    if(r) return JSON.parse(r);
+  }catch(e){}
+  return [];
+}
+
+function saveHistorico(arr){
+  try{
+    if(arr.length > 80) arr = arr.slice(-80);
+    localStorage.setItem("nmz_bot_chat_local", JSON.stringify(arr));
+  }catch(e){}
+}
+
+function horaAgora(){
+  return new Date().toLocaleTimeString("pt-MZ", {hour:"2-digit", minute:"2-digit"});
+}
+
+function esc(s){
+  return String(s||"").replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+function renderChat(){
+  var box = document.getElementById("chatBox");
+  var hist = loadHistorico();
+  if(!hist.length){
+    box.innerHTML = '<div class="msg bot"><div class="who">🤖 Assistente</div>Olá! 👋 Sou o assistente da NomarteMZ. Pergunta sobre saque, roleta, jogos, convites, AdSense… Tudo fica só neste navegador.</div>';
+    return;
+  }
+  var html = "";
+  for(var i=0;i<hist.length;i++){
+    var m = hist[i];
+    if(m.tipo === "user"){
+      html += '<div class="msg user">' + esc(m.texto) + '<div class="when">' + esc(m.hora||"") + '</div></div>';
+    } else {
+      html += '<div class="msg bot"><div class="who">🤖 Assistente</div>' + esc(m.texto) + '<div class="when">' + esc(m.hora||"") + '</div></div>';
+    }
+  }
+  box.innerHTML = html;
+  box.scrollTop = box.scrollHeight;
+}
+
+function adicionarMsg(tipo, texto){
+  var hist = loadHistorico();
+  hist.push({tipo: tipo, texto: texto, hora: horaAgora(), em: Date.now()});
+  saveHistorico(hist);
+  renderChat();
+}
+
+function responderLocal(pergunta){
+  var resposta = matchFaq(pergunta);
+  if(!resposta){
+    if(document.getElementById("usarPadrao").checked){
+      resposta = document.getElementById("padrao").value.trim();
+    } else {
+      resposta = "Não encontrei uma resposta para isso nas FAQs. Edita as FAQs em baixo ou contacta nomartedigital@gmail.com";
+    }
+  }
+  adicionarMsg("bot", resposta);
+}
+
+function enviarPergunta(){
+  var input = document.getElementById("txtPergunta");
+  var texto = (input.value || "").trim();
+  if(!texto) return;
+  input.value = "";
+  adicionarMsg("user", texto);
+  setTimeout(function(){ responderLocal(texto); }, 280);
+}
+
+function perguntarRapido(txt){
+  document.getElementById("txtPergunta").value = txt;
+  enviarPergunta();
+}
+
+function limparHistorico(){
+  if(!confirm("Limpar a conversa deste navegador?")) return;
+  localStorage.removeItem("nmz_bot_chat_local");
+  renderChat();
+}
+
+document.getElementById("txtPergunta").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); enviarPergunta(); }
+});
+
+renderFaqs();
+renderChat();
+</script>
+</body>
+</html>

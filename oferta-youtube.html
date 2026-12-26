@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Favicon NomarteMZ -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube - NomarteMZ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <style>
+    
+        <!-- 🔥 MANIFEST PARA PWA (APP) -->
+    <link rel="manifest" href="/manifest.json">
+    
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0A0C10; color: #EFF3F6; font-family: 'Inter', sans-serif; }
+        .top-bar { background: #0F1117; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #252B36; position: sticky; top: 0; z-index: 100; }
+        .title { font-size: 20px; font-weight: 700; background: linear-gradient(135deg, #FFFFFF, #A0AEC0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .balance { background: #1A1F2E; padding: 8px 16px; border-radius: 40px; border: 1px solid #FFB34730; }
+        .balance strong { color: #FFB347; font-size: 18px; }
+        .steps-progress { display: flex; gap: 8px; margin: 16px; }
+        .step-badge { flex: 1; text-align: center; padding: 8px; background: #13171F; border-radius: 40px; font-size: 12px; color: #697894; }
+        .step-badge.active { background: #FFB347; color: #000; font-weight: 700; }
+        .step-badge.done { background: #2D6A4F; color: white; }
+        .survey-card { background: #13171F; margin: 16px; padding: 28px 24px; border-radius: 24px; border: 1px solid #252B36; box-shadow: 0 8px 24px rgba(0,0,0,0.3); min-height: 450px; }
+        .step { display: none; } .step.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .step-icon { text-align: center; margin-bottom: 24px; }
+        .step-icon i { font-size: 56px; color: #FF0000; background: #1E242E; padding: 20px; border-radius: 60px; }
+        .step-title { font-size: 24px; font-weight: 700; margin-bottom: 8px; text-align: center; }
+        .step-desc { text-align: center; color: #A0AEC0; margin-bottom: 28px; }
+        .info-box { background: #1E242E; padding: 16px; border-radius: 16px; margin-bottom: 20px; border-left: 4px solid #FFB347; }
+        .info-box p { margin-bottom: 8px; line-height: 1.5; }
+        .reward-box { background: #1E242E; padding: 16px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .reward-usd { color: #FFB347; font-size: 24px; font-weight: 700; }
+        .reward-mzn { color: #4CD964; font-weight: 600; }
+        .btn { width: 100%; padding: 14px 20px; border: none; border-radius: 60px; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(90deg, #FFB347, #FF8C00); color: #000; }
+        .btn-youtube { background: linear-gradient(90deg, #FF0000, #CC0000); color: white; margin-bottom: 16px; }
+        .btn-reward { background: linear-gradient(90deg, #2D6A4F, #1B4D3E); color: white; }
+        .btn-reward:disabled { opacity: 0.5; cursor: not-allowed; }
+        .confirm-box { background: #1E242E; padding: 16px; border-radius: 16px; display: flex; align-items: center; gap: 12px; margin: 16px 0; cursor: pointer; border: 1px solid #2A3342; }
+        .confirm-box input { width: 20px; height: 20px; cursor: pointer; accent-color: #FFB347; }
+        .upload-area { background: #1E242E; border: 2px dashed #2A3342; border-radius: 16px; padding: 24px; text-align: center; cursor: pointer; margin: 16px 0; transition: all 0.2s; }
+        .upload-area:hover { border-color: #FFB347; background: #252C38; }
+        .upload-area i { font-size: 40px; color: #FFB347; margin-bottom: 12px; }
+        .file-name { font-size: 12px; color: #8892B0; margin-top: 8px; }
+        .status { background: #1E242E; padding: 12px; border-radius: 60px; text-align: center; font-size: 14px; margin: 16px 0; }
+        .loading { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center; flex-direction: column; gap: 16px; }
+        .loading.active { display: flex; }
+        .spinner { width: 50px; height: 50px; border: 4px solid #FFB347; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .success-box { text-align: center; padding: 60px 20px; }
+        .btn-voltar { margin-top: 20px; padding: 14px 40px; background: linear-gradient(90deg, #2D6A4F, #1B4D3E); border: none; border-radius: 60px; color: white; font-weight: 700; cursor: pointer; }
+    </style>
+
+<style id="nmz-nav">
+.bottom-nav{position:fixed!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;z-index:1000!important;background:#16263d!important;display:flex!important;justify-content:space-around!important;padding:10px 4px 12px!important;box-shadow:0 -8px 20px rgba(0,0,0,.3)!important;border-top:1px solid rgba(255,255,255,.06)!important}
+.bottom-nav button{flex:1!important;background:none!important;border:none!important;cursor:pointer!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;color:#cfd8e3!important;font-weight:600!important;font-family:inherit!important;padding:6px 2px!important;border-radius:10px!important;font-size:inherit!important}
+.bottom-nav button .bn-icon{font-size:1.2rem!important;line-height:1!important}
+.bottom-nav button .bn-label{font-size:.62rem!important;font-weight:600!important}
+.bottom-nav button:hover{color:#FFB800!important}
+.bottom-nav button.bn-active{color:#FFB800!important;background:rgba(255,184,0,.1)!important}
+body{padding-bottom:90px!important}
+.nmz-footer{background:#0F1C2E;padding:40px 16px 110px;border-top:1px solid rgba(255,184,0,.15);margin-top:40px;color:#EFF3F8;font-family:inherit}
+.nmz-footer a{text-decoration:none;color:inherit}
+.nmz-footer-inner{max-width:1100px;margin:0 auto}
+.nmz-footer-brand{text-align:center;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.nmz-footer-brand .name{font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,#FFD966,#FFB347);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nmz-footer-brand .slogan{font-size:.88rem;color:#A0AEC0;margin-top:6px}
+.nmz-footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;margin-bottom:24px}
+.nmz-footer-col h4{font-size:.82rem;font-weight:700;color:#FFB800;margin:0 0 10px}
+.nmz-footer-col ul{list-style:none;padding:0;margin:0}
+.nmz-footer-col li{margin-bottom:8px}
+.nmz-footer-col a{color:#cfd8e3;font-size:.8rem}
+.nmz-footer-contact{text-align:center;font-size:.8rem;color:#A0AEC0;margin-bottom:16px;line-height:1.7}
+.nmz-footer-contact a{color:#FFB800}
+.nmz-footer-bottom{text-align:center;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.nmz-footer-social{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.nmz-footer-social a{width:40px;height:40px;border-radius:50%;background:#16263d;border:1px solid rgba(255,255,255,.1);display:inline-flex;align-items:center;justify-content:center;color:#cfd8e3;font-weight:700;font-size:.85rem}
+.nmz-footer-copy{font-size:.72rem;color:#7A8292}
+</style>
+
+</head>
+<body>
+<header class="top-bar"><div class="title">▶️ YouTube • NomarteMZ</div><div class="balance">💰 Recompensa: <strong>0.10</strong> USD</div></header>
+<div class="steps-progress" id="stepsProgress">
+    <div class="step-badge active" id="stepBadge1">1. Explicação</div>
+    <div class="step-badge" id="stepBadge2">2. Seguir</div>
+    <div class="step-badge" id="stepBadge3">3. Comprovar</div>
+</div>
+<div class="survey-card" id="surveyCard">
+    <div id="step1" class="step active">
+        <div class="step-icon"><i class="fab fa-youtube"></i></div>
+        <div class="step-title">Ganhe +0.10 USD</div>
+        <div class="step-desc">Siga o canal NomarteMZ no YouTube</div>
+        <div class="info-box">
+            <p><strong>📋 Como fazer:</strong></p>
+            <p>▶️ Abrir o canal do YouTube</p>
+            <p>🔴 Clicar em "Inscrever-se"</p>
+            <p>📸 Tirar um print da tela</p>
+            <p>📤 Enviar o comprovativo</p>
+        </div>
+        <div class="reward-box"><span>Sua recompensa:</span><span class="reward-usd">+0.10 USD</span><span class="reward-mzn">+6.39 MZN</span></div>
+        <button class="btn btn-primary" id="btnStep2">Continuar ➡️</button>
+    </div>
+    <div id="step2" class="step">
+        <div class="step-icon"><i class="fab fa-youtube"></i></div>
+        <div class="step-title">Siga o canal</div>
+        <div class="step-desc">Siga os passos abaixo</div>
+        <div class="info-box">
+            <p>1️⃣ Clique no botão vermelho abaixo</p>
+            <p>2️⃣ No YouTube, clique em <strong>"Inscrever-se"</strong></p>
+            <p>3️⃣ Tire um print mostrando que seguiu</p>
+        </div>
+        <button class="btn btn-youtube" id="openYT"><i class="fab fa-youtube"></i> Abrir Canal YouTube</button>
+        <div class="confirm-box" id="confirmArea"><input type="checkbox" id="confirmCheck"><label for="confirmCheck">✅ Já segui o canal e tirei o print</label></div>
+        <button class="btn btn-primary" id="btnStep3" disabled>Continuar ➡️</button>
+    </div>
+    <div id="step3" class="step">
+        <div class="step-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+        <div class="step-title">Enviar comprovativo</div>
+        <div class="step-desc">Faça upload do print da sua inscrição</div>
+        <div class="upload-area" id="uploadArea"><i class="fas fa-camera"></i><p>Clique para selecionar o print</p><input type="file" id="fileInput" accept="image/*" style="display:none"><div class="file-name" id="fileName">Nenhum arquivo selecionado</div></div>
+        <div class="status" id="statusMsg"><i class="fas fa-hourglass-half"></i> Aguardando screenshot</div>
+        <button class="btn btn-reward" id="claimBtn" disabled><i class="fas fa-gift"></i> Receber Recompensa</button>
+    </div>
+</div>
+<div class="loading" id="loading"><div class="spinner"></div><div style="color:#FFB347;">Processando recompensa...</div></div>
+<script src="js/firebase-config.js"></script>
+<script src="js/saldo.js"></script>
+<script>
+    const step1=document.getElementById('step1'),step2=document.getElementById('step2'),step3=document.getElementById('step3'),
+          stepBadge1=document.getElementById('stepBadge1'),stepBadge2=document.getElementById('stepBadge2'),stepBadge3=document.getElementById('stepBadge3'),
+          stepsProgress=document.getElementById('stepsProgress'),surveyCard=document.getElementById('surveyCard'),
+          btnStep2=document.getElementById('btnStep2'),btnStep3=document.getElementById('btnStep3'),openYT=document.getElementById('openYT'),
+          confirmCheck=document.getElementById('confirmCheck'),confirmArea=document.getElementById('confirmArea'),
+          uploadArea=document.getElementById('uploadArea'),fileInput=document.getElementById('fileInput'),
+          fileName=document.getElementById('fileName'),statusMsg=document.getElementById('statusMsg'),
+          claimBtn=document.getElementById('claimBtn'),loading=document.getElementById('loading');
+    let fileSelecionado=false;
+    function goToStep(s){[step1,step2,step3].forEach(e=>e.classList.remove('active'));[stepBadge1,stepBadge2,stepBadge3].forEach(e=>e.classList.remove('active','done'));if(s===1){step1.classList.add('active');stepBadge1.classList.add('active')}if(s===2){step2.classList.add('active');stepBadge1.classList.add('done');stepBadge2.classList.add('active')}if(s===3){step3.classList.add('active');stepBadge1.classList.add('done');stepBadge2.classList.add('done');stepBadge3.classList.add('active')}}
+    btnStep2.onclick=()=>goToStep(2);
+    confirmCheck.onchange=()=>{btnStep3.disabled=!confirmCheck.checked};
+    confirmArea.onclick=(e)=>{if(e.target!==confirmCheck){confirmCheck.checked=!confirmCheck.checked;btnStep3.disabled=!confirmCheck.checked}};
+    btnStep3.onclick=()=>goToStep(3);
+    openYT.onclick=()=>window.open('https://youtube.com/@nomartemz.oficial?si=ds-wUtVPwjnAFKhw','_blank');
+    uploadArea.onclick=()=>fileInput.click();
+    fileInput.onchange=(e)=>{
+        const file=e.target.files[0];
+        if(file&&file.type.startsWith('image/')){
+            if(file.size>5*1024*1024){statusMsg.innerHTML='<i class="fas fa-exclamation-triangle"></i> Max 5MB';fileName.innerHTML='Muito grande';fileInput.value='';fileSelecionado=false;claimBtn.disabled=true;return}
+            const n=file.name.length>25?file.name.slice(0,22)+'...':file.name;
+            fileName.innerHTML=`<i class="fas fa-check-circle" style="color:#4cd964"></i> ${n}`;
+            statusMsg.innerHTML='<i class="fas fa-check-circle" style="color:#2ecc71"></i> Válido! Clique em receber';
+            fileSelecionado=true;claimBtn.disabled=false;
+        }else if(file){statusMsg.innerHTML='<i class="fas fa-times-circle"></i> Formato inválido';fileName.innerHTML='Use PNG/JPG';fileInput.value='';fileSelecionado=false;claimBtn.disabled=true}
+    };
+    // Escritas no Firebase: só pelo servidor (Supabase hyper-api). O navegador nunca escreve no Firestore.
+    const NMZ_API_URL = "https://blcxcnqssycmmefoiasl.supabase.co/functions/v1/hyper-api";
+    async function chamarUserAPI(action, dados) {
+        const user = firebase.auth().currentUser;
+        if (!user) throw new Error("Sessão expirada");
+        const token = await user.getIdToken();
+        const res = await fetch(NMZ_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+            body: JSON.stringify(Object.assign({ action: action }, dados || {}))
+        });
+        let data = {};
+        try { data = await res.json(); } catch (e) {}
+        if (!res.ok) throw new Error(data.error || "Erro no servidor.");
+        return data;
+    }
+
+    firebase.auth().onAuthStateChanged(async(user)=>{
+        if(!user){alert("Faça login primeiro!");window.location.href="login.html";return}
+        const userRef=firebase.firestore().collection("users").doc(user.uid);
+        const doc=await userRef.get();
+        if(doc.exists&&doc.data().tarefas?.youtube_completed===true){
+            surveyCard.innerHTML=`<div class="success-box"><div style="font-size:64px;margin-bottom:20px;">✅</div><h2>Tarefa concluída!</h2><p>Obrigado por participar!<br><br><span style="background:#1F3A2F;padding:8px 20px;border-radius:40px;color:#4CD964;font-size:20px;">+0.10 USD</span><br><br>foi adicionado ao seu saldo.</p><button class="btn-voltar" onclick="window.location.href='dashboard.html'">🏠 Voltar ao Dashboard</button></div>`;
+            stepsProgress.style.display='none';
+        }
+    });
+    function showSuccessScreen(){
+        stepsProgress.style.display='none';
+        var v=(typeof window.__nmzLastRewardUSD==="number")?window.__nmzLastRewardUSD:0.10;
+        var x2=!!window.__nmzLastRewardX2;
+        var label=x2?("+"+v.toFixed(2)+" USD (x2)"):("+"+v.toFixed(2)+" USD");
+        surveyCard.innerHTML=`<div class="success-box"><div style="font-size:64px;margin-bottom:20px;">🎉</div><h2>Tarefa concluída!</h2><p>Obrigado por completar a tarefa!<br><br><span style="background:#1F3A2F;padding:8px 20px;border-radius:40px;color:#4CD964;font-size:20px;">${label}</span><br><br>foi adicionado ao seu saldo.</p><button class="btn-voltar" onclick="window.location.href='dashboard.html'">🏠 Voltar ao Dashboard</button></div>`;
+        for(let i=0;i<50;i++){const c=document.createElement('div');c.style.cssText=`position:fixed;width:${Math.random()*8+4}px;height:${Math.random()*8+4}px;background:${['#FFB347','#4CD964','#FF0000'][Math.floor(Math.random()*3)]};border-radius:${Math.random()>0.5?'50%':'0'};left:${Math.random()*window.innerWidth}px;top:-20px;pointer-events:none;z-index:9999;`;document.body.appendChild(c);c.animate([{transform:'translateY(0px)',opacity:1},{transform:`translateY(${window.innerHeight+50}px)`,opacity:0}],{duration:1000});setTimeout(()=>c.remove(),1000)}
+    }
+    claimBtn.onclick=async()=>{
+        if(!fileSelecionado){alert("Selecione o screenshot primeiro!");return}
+        const user=firebase.auth().currentUser;
+        if(!user){alert("Faça login!");window.location.href="login.html";return}
+        claimBtn.disabled=true;claimBtn.innerHTML='<i class="fas fa-spinner fa-pulse"></i> Validando...';loading.classList.add('active');
+        try{
+            // O crédito é feito pelo servidor
+            const resp=await chamarUserAPI("tarefa_youtube");
+            const valorCreditadoUSD=resp.valorUSD;
+            const foiX2=!!resp.x2;
+            loading.classList.remove('active');
+            window.__nmzLastRewardUSD=valorCreditadoUSD;
+            window.__nmzLastRewardX2=foiX2;
+            showSuccessScreen();
+        }catch(error){
+            loading.classList.remove('active');
+            if(error.message==="JA_COMPLETOU"){statusMsg.innerHTML='<i class="fas fa-check-circle"></i> Você já completou esta tarefa!';setTimeout(()=>showSuccessScreen(),1500);}
+            else{claimBtn.innerHTML='<i class="fas fa-exclamation-triangle"></i> Tentar novamente';claimBtn.disabled=false;statusMsg.innerHTML='<i class="fas fa-times-circle"></i> Erro ao processar. Tente novamente.';}
+        }
+    };
+</script>
+
+<footer class="nmz-footer">
+  <div class="nmz-footer-inner">
+    <div class="nmz-footer-brand">
+      <div class="name">NomarteMZ</div>
+      <div class="slogan">Uma plataforma, várias oportunidades</div>
+    </div>
+    <div class="nmz-footer-grid">
+      <div class="nmz-footer-col"><h4>Empresa</h4><ul>
+        <li><a href="sobre.html">Sobre nós</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+      </ul></div>
+      <div class="nmz-footer-col"><h4>Legal</h4><ul>
+        <li><a href="termos.html">Termos de Uso</a></li>
+        <li><a href="privacidade.html">Política de Privacidade</a></li>
+      </ul></div>
+      <div class="nmz-footer-col"><h4>Como ganhar</h4><ul>
+        <li><a href="dashboard.html">Pesquisas</a></li>
+        <li><a href="ganhos.html">+ Ganhos</a></li>
+        <li><a href="chatmz.html">ChatMZ</a></li>
+        <li><a href="convite.html">Convidar</a></li>
+      </ul></div>
+      <div class="nmz-footer-col"><h4>Pagamentos</h4><ul>
+        <li><a href="saque.html">PayPal / M-Pesa / M-Mola</a></li>
+      </ul></div>
+    </div>
+    <div class="nmz-footer-contact">
+      Email: <a href="mailto:nomartedigital@gmail.com">nomartedigital@gmail.com</a><br>
+      Blog: <a href="https://nomartedigital.blogspot.com/2026/08/nomartemz-como-ganhar-dinheiro-online.html?m=1" target="_blank" rel="noopener">nomartedigital.blogspot.com</a>
+    </div>
+    <div class="nmz-footer-bottom">
+      <div class="nmz-footer-social">
+        <a href="https://www.instagram.com/nomartemz?stkn=ZGt2ZjZsNWxqeDFo" target="_blank" rel="noopener">IG</a>
+        <a href="https://www.facebook.com/profile.php?id=61588196927834" target="_blank" rel="noopener">FB</a>
+        <a href="https://youtube.com/@nomartemz.oficial?si=jvScO-zxGoALQ5-h" target="_blank" rel="noopener">YT</a>
+        <a href="mailto:nomartedigital@gmail.com">@</a>
+      </div>
+      <div class="nmz-footer-copy">© NomarteMZ — Todos os direitos reservados.</div>
+    </div>
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <button onclick="window.location.href='dashboard.html'"><span class="bn-icon">📋</span><span class="bn-label">Tarefas</span></button>
+  <button onclick="window.location.href='ganhos.html'"><span class="bn-icon">➕</span><span class="bn-label">Ganhos</span></button>
+  <button onclick="window.location.href='ads.html'"><span class="bn-icon">📢</span><span class="bn-label">Ads</span></button>
+  <button onclick="window.location.href='chatmz.html'"><span class="bn-icon">💬</span><span class="bn-label">ChatMZ</span></button>
+  <button onclick="window.location.href='perfil.html'"><span class="bn-icon">👤</span><span class="bn-label">Perfil</span></button>
+</nav>
+<script src="js/assistente-widget.js" defer></script>
+</body>
+</html>

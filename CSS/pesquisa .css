@@ -1,0 +1,66 @@
+/* ====================== PESQUISA ====================== */
+.survey-progress {
+    text-align: center;
+    padding: 15px;
+    background: #1A2539;
+    color: #FFB800;
+    font-weight: 500;
+    margin: 10px 15px;
+    border-radius: 12px;
+}
+
+.survey-card {
+    background: #1A2539;
+    margin: 15px;
+    padding: 25px 20px;
+    border-radius: 16px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+}
+
+#question-text {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.options-container {
+    flex: 1;
+}
+
+.input-field {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    background: #2A3749;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+}
+
+.survey-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+#btn-anterior, #btn-proxima {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#btn-anterior {
+    background: #2A3749;
+    color: white;
+}
+
+#btn-proxima {
+    background: #FFB800;
+    color: #000;
+}
