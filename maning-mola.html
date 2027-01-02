@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
+<script src="js/i18n.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Maning Mola | NomarteMZ</title>
@@ -590,16 +591,6 @@
     .previa[hidden]{display:none;}
     .previa button{width:100%;padding:11px;border:0;border-radius:10px;background:#FFB800;color:#1A0B33;font:700 0.85rem 'Poppins',sans-serif;cursor:pointer;}
   </style>
-  <script>
-    const SOLO = location.hash.startsWith('#p=');
-    if (SOLO) document.documentElement.classList.add('solo');
-  </script>
-  <style>
-    .vazio{text-align:center;color:#C4B5FD;font-size:0.82rem;padding:24px 0;}
-    .solo .top-bar, .solo .bottom-nav, .solo #pagina > .btn-voltar, .solo #pv-linkbox, .solo .section:not(#pagina){display:none !important;}
-    .solo body{padding-bottom:0;}
-    .solo .content{padding-top:0;}
-  </style>
 </head>
 <body>
 
@@ -611,7 +602,7 @@
     </div>
     <div class="saldo-box">
       <div class="label">Vendas</div>
-      <div class="valor">0 MT</div>
+      <div class="valor">1.250 MT</div>
     </div>
   </div>
 
@@ -661,7 +652,71 @@
         <i class="fas fa-plus"></i> Publicar Novo Produto
       </button>
 
-      <p class="vazio" id="sem-produtos">Ainda não tem produtos.</p>
+      <!-- Produto 1 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-thumb">📘</div>
+          <div class="card-info">
+            <h3>Como Ganhar Online em Moçambique</h3>
+            <p>Ebook · 890 MT</p>
+          </div>
+        </div>
+        <div class="link-box">
+          <input type="text" value="nomartemz.com/mola/como-ganhar-online" readonly>
+          <button onclick="copiarLink(this)">Copiar</button>
+        </div>
+        <div class="card-footer">
+          <span class="badge no-ar">No ar</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-sm btn-visitar" onclick="alert('Abriria a página do produto')">Visitar página</button>
+            <button class="btn-sm btn-outline" disabled style="opacity:0.6;">Anunciando...</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 2 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-thumb">🎓</div>
+          <div class="card-info">
+            <h3>Curso de Marketing Digital</h3>
+            <p>Curso · 2.500 MT</p>
+          </div>
+        </div>
+        <div class="link-box">
+          <input type="text" value="nomartemz.com/mola/curso-marketing" readonly>
+          <button onclick="copiarLink(this)">Copiar</button>
+        </div>
+        <div class="card-footer">
+          <span class="badge esgotado">Esgotado</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-sm btn-visitar" onclick="alert('Abriria a página do produto')">Visitar página</button>
+            <button class="btn-sm btn-primary" onclick="mostrarSecao('anuncios')">Anunciar novamente</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 3 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-thumb">📦</div>
+          <div class="card-info">
+            <h3>Pack Templates Canva</h3>
+            <p>Outro · 350 MT</p>
+          </div>
+        </div>
+        <div class="link-box">
+          <input type="text" value="nomartemz.com/mola/pack-canva" readonly>
+          <button onclick="copiarLink(this)">Copiar</button>
+        </div>
+        <div class="card-footer">
+          <span class="badge disponivel">Disponível</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-sm btn-visitar" onclick="alert('Abriria a página do produto')">Visitar página</button>
+            <button class="btn-sm btn-primary" onclick="mostrarSecao('anuncios')">Anunciar</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ===== ANÚNCIOS ===== -->
@@ -670,14 +725,46 @@
       <p style="font-size:0.8rem;color:#C4B5FD;margin-bottom:14px;">O anúncio será visto pelos jogadores da NomarteMZ.</p>
       <div class="form-group" id="f-produto">
         <label>Selecionar produto</label>
-        <select></select>
+        <select><option>Como Ganhar Online em Moçambique</option><option>Curso de Marketing Digital</option><option>Pack Templates Canva</option></select>
       </div>
       <div class="section-title">Escolha o plano</div>
         <div class="carrossel planos-pagina"></div>
       <button class="btn-publicar" onclick="irCheckout()"><i class="fas fa-rocket"></i> Lançar Anúncio</button>
 
       <div class="section-title" style="margin-top:24px;">Anúncios ativos</div>
-      <p class="vazio">Ainda não tem anúncios.</p>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-thumb">📢</div>
+          <div class="card-info"><h3>Como Ganhar Online</h3><p>Plano Básico · 200 MT</p></div>
+        </div>
+        <div class="metricas">
+          <div>👁️<strong>483</strong><small>Visualizações</small></div>
+          <div>👆<strong>37</strong><small>Cliques</small></div>
+        </div>
+        <div class="barra"><i style="width:48%"></i></div>
+        <p class="resta">483 de 1.000 visualizações · faltam 517</p>
+        <div class="card-footer"><span class="badge no-ar">No ar</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-thumb">🎓</div>
+          <div class="card-info"><h3>Curso de Marketing Digital</h3><p>Plano Popular · 500 MT</p></div>
+        </div>
+        <div class="metricas">
+          <div>👁️<strong>1.240</strong><small>Visualizações</small></div>
+          <div>👆<strong>97</strong><small>Cliques</small></div>
+        </div>
+        <div class="barra"><i style="width:48%"></i></div>
+        <p class="resta">97 de 200 visitas · faltam 103</p>
+        <div class="card-footer"><span class="badge no-ar">No ar</span></div>
+      </div>
+    </div>
+
+    <div class="section" id="pagina">
+      <button class="btn-voltar" style="margin:0 0 10px;" onclick="location.hash=''; mostrarSecao('produtos')">← Os meus produtos</button>
+      <div id="pv-previa" class="previa" hidden><span>Pré-visualização · ainda não publicada</span><button type="button" onclick="voltarConfirmacao()">← Voltar à confirmação</button></div>
+      <div class="link-box" id="pv-linkbox" style="margin-bottom:12px;"><input type="text" id="pv-link" readonly><button onclick="copiarLink(this)">Copiar link</button></div>
+      <div id="pv-host" style="margin:0 -16px;"></div>
     </div>
 
     <!-- ===== CHECK-OUT ===== -->
@@ -705,8 +792,8 @@
     <div class="section" id="vendas">
       <div class="saldo-grande">
         <div class="lbl">Total de vendas</div>
-        <div class="valor">0 MT</div>
-        <div class="sub">Ainda sem vendas este mês</div>
+        <div class="valor">1.250 MT</div>
+        <div class="sub">+ 320 MT este mês</div>
       </div>
 
       <button class="btn-publicar" style="background:linear-gradient(90deg,#2D6A4F,#1B4D3E);box-shadow:0 4px 15px rgba(45,106,79,0.3);">
@@ -714,7 +801,32 @@
       </button>
 
       <div class="section-title">Histórico de vendas</div>
-      <p class="vazio">Ainda não há vendas.</p>
+      <div class="card" style="padding:8px 14px;">
+        <div class="transacao">
+          <div class="trans-icon"><i class="fas fa-arrow-down"></i></div>
+          <div class="trans-info">
+            <h4>Como Ganhar Online</h4>
+            <p>Hoje · 14:32</p>
+          </div>
+          <div class="trans-valor">+890 MT</div>
+        </div>
+        <div class="transacao">
+          <div class="trans-icon"><i class="fas fa-arrow-down"></i></div>
+          <div class="trans-info">
+            <h4>Curso Marketing Digital</h4>
+            <p>Ontem · 09:15</p>
+          </div>
+          <div class="trans-valor">+2.500 MT</div>
+        </div>
+        <div class="transacao">
+          <div class="trans-icon"><i class="fas fa-arrow-down"></i></div>
+          <div class="trans-info">
+            <h4>Pack Templates Canva</h4>
+            <p>20 Dez · 11:40</p>
+          </div>
+          <div class="trans-valor">+350 MT</div>
+        </div>
+      </div>
     </div>
 
     <!-- ===== REGRAS ===== -->
@@ -1649,8 +1761,7 @@
       if (!p) { alert('Produto não encontrado'); return; }
       renderVenda(p);
       modoPrevia(false);
-      const meu = !SOLO && auth.currentUser && auth.currentUser.uid === p.dono;
-      document.getElementById('pv-linkbox').hidden = !meu;
+      const meu = auth.currentUser && auth.currentUser.uid === p.dono;
       document.querySelector('#pagina > .btn-voltar').hidden = !meu;
       document.querySelectorAll('.top-bar, .bottom-nav').forEach(x => x.style.display = meu ? '' : 'none');
       document.getElementById('pv-link').value = location.origin + location.pathname + '#p=' + id;
@@ -1665,7 +1776,6 @@
       card.querySelector('h3').textContent = p.nome;
       card.querySelector('p').textContent = p.tipo + ' · ' + p.preco + ' MT';
       card.querySelector('button').onclick = () => abrirPagina(p.id);
-      document.getElementById('sem-produtos')?.remove();
       document.querySelector('#produtos .btn-publicar').after(card);
       document.querySelectorAll('#f-produto select').forEach(s => s.add(new Option(p.nome)));
     }
@@ -1715,7 +1825,6 @@
       const cards = [...document.querySelectorAll('.planos-pagina .plano')];
       const i = cards.findIndex(c => c.classList.contains('selected'));
       if (i < 0) { alert('Escolha um plano'); return; }
-      if (!document.querySelector('#f-produto select').value) { alert('Publique primeiro um produto'); return; }
       const [nome, valor] = PLANOS[i];
       document.getElementById('co-produto').textContent = document.querySelector('#f-produto select').value;
       document.getElementById('co-plano').textContent = nome;

@@ -1737,6 +1737,7 @@ async function carregarSaques(filtro){
       html+=' · '+String(s.metodo||"").toUpperCase();
       if(s.telefone)html+=' · Tel: <strong style="color:#fff">'+s.telefone+'</strong>';
       if(s.nomeTitular)html+=' · '+s.nomeTitular;
+      if(s.destino)html+=' · <strong style="color:#fff">'+String(s.destino).replace(/[&<>"]/g,'')+'</strong>';
       if(s.emailPaypal)html+=' · PayPal: <strong style="color:#fff">'+s.emailPaypal+'</strong>';
       html+='<br>UID: <code style="font-size:0.65rem">'+(s.userId||"")+'</code>';
       if(s.numeroSaque)html+=' · Saque #'+s.numeroSaque;

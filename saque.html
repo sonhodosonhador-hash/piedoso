@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
+<script src="js/i18n.js"></script>
   <!-- Favicon NomarteMZ -->
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -648,7 +649,7 @@ body{padding-bottom:90px!important}
                              onerror="this.style.display='none'; this.parentElement.querySelector('.metodo-icone-fallback').style.display='flex';">
                         <div class="metodo-icone-fallback" style="width:50px;height:50px;border-radius:12px;background:#0066CC;display:none;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">💙</div>
                         <div class="metodo-info">
-                            <div class="metodo-nome">M-Mola</div>
+                            <div class="metodo-nome">e-Mola</div>
                             <div class="metodo-desc">Receba na sua carteira M-Mola em até 72h</div>
                         </div>
                         <div class="metodo-taxa">Taxa 20%</div>
@@ -667,6 +668,9 @@ body{padding-bottom:90px!important}
                     </div>
                 </div>
 
+                <div class="campos-section" id="camposIntl"><div class="campo-grupo">
+                    <label class="campo-label" id="labelIntl"></label>
+                    <input class="campo-input" id="campoIntl" autocomplete="off"></div></div>
                 <!-- Campos M-Pesa / M-Mola -->
                 <div class="campos-section" id="camposMobile">
                     <div class="campo-grupo">
@@ -764,6 +768,7 @@ body{padding-bottom:90px!important}
         // Inicialização
         document.addEventListener("DOMContentLoaded", () => {
             verificarAutenticacao();
+            prepararRegiao();
             configurarMetodosPagamento();
             configurarCampos();
         });
@@ -866,6 +871,26 @@ body{padding-bottom:90px!important}
             exemploValorRecebe.textContent = `${exemploRecebe.toFixed(2)} USD`;
         }
 
+        // Métodos conforme o país escolhido no login
+        function prepararRegiao() {
+            if (!NMZ.intl) return;
+            const q = s => document.querySelector(s);
+            q('[data-metodo="mpesa"]').remove();
+            q('[data-metodo="mmola"]').remove();
+            const pp = q('[data-metodo="paypal"]');
+            [['visa','Visa'],['mastercard','Mastercard'],['crypto','Crypto (USDT)']].forEach(function(m){
+                const d = document.createElement('div');
+                d.className = 'metodo-opcao'; d.dataset.metodo = m[0]; d.dataset.taxa = '5';
+                d.innerHTML = '<img class="metodo-icone-img" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@15/icons/' + (m[0]==='crypto'?'tether':m[0]) + '.svg" style="background:#fff;padding:8px" onerror="this.remove()"><div class="metodo-info"><div class="metodo-nome">' + m[1] + '</div></div><div class="metodo-taxa">Taxa 5%</div>';
+                pp.parentElement.appendChild(d);
+            });
+            pp.classList.add('selecionado');
+            metodoSelecionado = 'paypal'; taxaSelecionada = 5;
+            document.getElementById('saldoMZN').parentElement.style.display = 'none';
+            circleValorMZN.style.display = 'none';
+            explicacaoMetodo.innerHTML = '<p>Confirme bem os dados antes de pedir o saque. Envio em até 72h úteis.</p>';
+        }
+
         // Configurar métodos de pagamento
         function configurarMetodosPagamento() {
             const opcoes = document.querySelectorAll('.metodo-opcao');
@@ -885,7 +910,16 @@ body{padding-bottom:90px!important}
                     taxaSelecionada = parseInt(opcao.dataset.taxa);
                     
                     // Mostrar/esconder campos apropriados
-                    if (metodoSelecionado === 'paypal') {
+                    const camposIntl = document.getElementById('camposIntl');
+                    camposIntl.classList.remove('visivel');
+                    if (['visa','mastercard','crypto'].includes(metodoSelecionado)) {
+                        camposMobile.classList.remove('visivel');
+                        camposPaypal.classList.remove('visivel');
+                        camposIntl.classList.add('visivel');
+                        explicacaoMetodo.innerHTML = '<p>Confirme bem os dados antes de pedir o saque. Envio em até 72h úteis.</p>';
+                        document.getElementById('campoIntl').value = '';
+                        document.getElementById('labelIntl').textContent = metodoSelecionado === 'crypto' ? 'Endereço USDT (rede TRC-20)' : 'Email para receber o link seguro';
+                    } else if (metodoSelecionado === 'paypal') {
                         camposMobile.classList.remove('visivel');
                         camposPaypal.classList.add('visivel');
                         
@@ -914,7 +948,7 @@ body{padding-bottom:90px!important}
                         } else if (metodoSelecionado === 'mmola') {
                             explicacaoMetodo.innerHTML = `
                                 <p>
-                                    💙 <strong>M-Mola:</strong> Insira seu número M-Mola (ex: 82XXXXXXX) e nome completo 
+                                    💙 <strong>e-Mola:</strong> Insira seu número e-Mola (ex: 82XXXXXXX) e nome completo 
                                     do titular. O valor será creditado em até 72h úteis. 
                                     Taxa de processamento: <strong>20%</strong>.
                                 </p>
@@ -928,7 +962,7 @@ body{padding-bottom:90px!important}
             });
             
             // Iniciar com M-Pesa selecionado
-            camposMobile.classList.add('visivel');
+            (NMZ.intl ? camposPaypal : camposMobile).classList.add('visivel');
         }
 
         // Configurar validação dos campos
@@ -997,7 +1031,11 @@ body{padding-bottom:90px!important}
             let valido = true;
             let dadosPagamento = {};
             
-            if (metodoSelecionado === 'paypal') {
+            if (['visa','mastercard','crypto'].includes(metodoSelecionado)) {
+                const destino = document.getElementById('campoIntl').value.trim();
+                valido = metodoSelecionado === 'crypto' ? /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(destino) : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(destino);
+                dadosPagamento = { tipo: metodoSelecionado, destino: destino };
+            } else if (metodoSelecionado === 'paypal') {
                 // Validar PayPal
                 const emailPaypal = document.getElementById('campoEmailPaypal').value.trim();
                 const erroEmailPaypal = document.getElementById('erroEmailPaypal');
@@ -1051,7 +1089,9 @@ body{padding-bottom:90px!important}
             let mensagemConfirmacao = `Confirmar saque de $${saldoAtual.toFixed(2)} USD?\n\n`;
             mensagemConfirmacao += `Método: ${metodoSelecionado.toUpperCase()}\n`;
             
-            if (metodoSelecionado === 'paypal') {
+            if (dadosPagamento.destino) {
+                mensagemConfirmacao += `${dadosPagamento.destino}\n`;
+            } else if (metodoSelecionado === 'paypal') {
                 mensagemConfirmacao += `Email: ${dadosPagamento.email}\n`;
             } else {
                 mensagemConfirmacao += `Telefone: ${dadosPagamento.telefone}\n`;
@@ -1096,7 +1136,7 @@ body{padding-bottom:90px!important}
                 if (dadosPagamento.tipo === 'paypal') {
                     descricao = 'Saque via PayPal para ' + dadosPagamento.email;
                 } else {
-                    descricao = 'Saque via ' + String(dadosPagamento.tipo).toUpperCase() + ' para ' + dadosPagamento.telefone;
+                    descricao = 'Saque via ' + String(dadosPagamento.tipo).toUpperCase() + ' para ' + (dadosPagamento.destino || dadosPagamento.telefone);
                 }
                 
                 const registroSaque = {
@@ -1146,6 +1186,7 @@ body{padding-bottom:90px!important}
                 if (dadosPagamento.tipo === 'paypal') {
                     saqueDoc.emailPaypal = dadosPagamento.email || '';
                 } else {
+                    saqueDoc.destino = dadosPagamento.destino || '';
                     saqueDoc.telefone = dadosPagamento.telefone || '';
                     saqueDoc.nomeTitular = dadosPagamento.nome || '';
                 }

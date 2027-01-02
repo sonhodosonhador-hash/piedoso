@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
+<script src="js/i18n.js"></script>
   <!-- Favicon NomarteMZ -->
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -214,6 +215,7 @@
             <h1>Bem-vindo à <span>NomarteMZ</span></h1>
             <p>Entre e comece a ganhar dinheiro online.</p>
 
+            <select id="nmzCountry" style="width:100%;padding:14px;border-radius:14px;margin-bottom:14px;font-size:16px"><option value="">Escolha o seu país</option><option value="MZ">Moçambique</option><option value="AO">Angola</option><option value="PT">Portugal</option><option value="BR">Brasil</option><option value="CV">Cabo Verde</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="ZA">South Africa</option><option value="IN">India</option><option value="XX">Other country</option></select>
             <button class="google-btn" id="googleLogin">
                 <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google"> Entrar com Google
             </button>
@@ -688,5 +690,14 @@
         };
     </script>
 <script src="js/assistente-widget.js" defer></script>
+<script>
+(function(){var s=document.getElementById('nmzCountry');s.value=NMZ.country||'';
+s.onchange=function(){if(s.value)NMZ.setCountry(s.value)};
+function guard(e){if(!s.value){e.preventDefault();e.stopImmediatePropagation();s.style.outline='3px solid #FFB800';s.focus()}}
+document.addEventListener('click',function(e){if(e.target.closest('#googleLogin,#loginBtn,#registerBtn'))guard(e)},true);
+document.addEventListener('submit',guard,true);
+function pick(){try{if(s.value)sessionStorage.setItem('nmz_pick',s.value)}catch(e){}}
+document.addEventListener('click',pick);document.addEventListener('submit',pick);})();
+</script>
 </body>
 </html>
